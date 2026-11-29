@@ -1,0 +1,9 @@
+# --- Abhängigkeiten & Pakete ---
+.venv/
+data/
+notes.txt
+links.txt
+
+
+
+
