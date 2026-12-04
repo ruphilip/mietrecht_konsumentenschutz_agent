@@ -26,7 +26,8 @@ class GeneratedQA(BaseModel):
         description="Präzise Referenzantwort ausschliesslich auf Basis des Artikels inklusive Artikelzitat."
     )
     question_type: str = Field(
-        description="Entweder 'faktenfrage' oder 'alltagsfall'."
+        description="Entweder 'faktenfrage' oder 'alltagsfall'. Nur diese beiden Werte verwenden.",
+        pattern=r"^(faktenfrage|alltagsfall)$"
     )
 
 
@@ -114,16 +115,16 @@ def generate_dataset(
 
         prompt = f"""Erstelle {questions_per_article} unterschiedliche Testfragen für ein RAG-Evaluations-Dataset auf Basis dieses Schweizer Gesetzesartikels:
 
-Gesetz: {kurztitel} (SR {sr})
-Artikel: {art_nr}
-Text:
-{text}
+        Gesetz: {kurztitel} (SR {sr})
+        Artikel: {art_nr}
+        Text:
+        {text}
 
-Regeln:
-1. Eine Frage soll eine konkrete Rechts-/Faktenfrage sein, die zweite ein praxisnahes Alltagsbeispiel in natürlicher Sprache.
-2. Nenne in der Frage NICHT die Artikelnummer (z. B. nicht 'Was steht in Art. 5?'), damit die semantische Suche echt getestet wird.
-3. Die 'ground_truth'-Antwort darf NUR Informationen aus dem obigen Artikel verwenden.
-"""
+        Regeln:
+        1. Eine Frage soll eine konkrete Rechts-/Faktenfrage sein, die zweite ein praxisnahes Alltagsbeispiel in natürlicher Sprache.
+        2. Nenne in der Frage NICHT die Artikelnummer (z. B. nicht 'Was steht in Art. 5?'), damit die semantische Suche echt getestet wird.
+        3. Die 'ground_truth'-Antwort darf NUR Informationen aus dem obigen Artikel verwenden.
+        """
 
         batch = _chat_structured_no_think(ollama, prompt)
 
@@ -146,14 +147,14 @@ Regeln:
     negative_cases = [
         {
             "id": "neg_001",
-            "question_type": "out_of_scope",
+            "question_type": "nicht im Gesetzestext",
             "question": "Wie hoch ist der aktuelle Mehrwertsteuersatz (Normalsatz) in der Schweiz?",
             "expected_articles": [],
             "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten.",
         },
         {
             "id": "neg_002",
-            "question_type": "out_of_scope",
+            "question_type": "nicht im Gesetzestext",
             "question": "Welche Geschwindigkeitslimite gilt innerorts für Elektro-Trottinette?",
             "expected_articles": [],
             "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten.",

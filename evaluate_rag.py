@@ -11,7 +11,7 @@ from qdrant_client import QdrantClient
 
 QDRANT_PATH = Path("data/qdrant_local")
 COLLECTION_NAME = "fedlex_gesetze"
-EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
+EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 GENERATOR_MODEL = "qwen3.8:27b-mlx"
 JUDGE_MODEL = "qwen3.8:27b-mlx"  # Alternativ ein anderes Modell für weniger Self-Bias
 OLLAMA_HOST = "http://localhost:11434"
@@ -35,6 +35,33 @@ class JudgeVerdict(BaseModel):
     reasoning: str = Field(description="Kurze Begründung auf Deutsch.")
 
 
+class ClaimFaithfulness(BaseModel):
+    claim: str = Field(description="Einzelne atomare Tatsachenbehauptung oder Rechtsangabe aus der Antwort.")
+    faithful: bool = Field(
+        description="True, wenn die Aussage direkt und ohne Spekulation aus dem Kontext belegt ist; sonst False."
+    )
+    reason: str = Field(description="Kurze Begründung auf Deutsch.")
+
+
+class FaithfulnessVerdict(BaseModel):
+    claims: list[ClaimFaithfulness] = Field(
+        default_factory=list,
+        description="Alle atomaren Behauptungen aus der Antwort und deren Prüfung gegen den Kontext.",
+    )
+    summary: str = Field(description="Kurze Zusammenfassung zur Faithfulness auf Deutsch.")
+
+    @property
+    def score(self) -> float:
+        if not self.claims:
+            return 1.0
+        faithful_count = sum(1 for c in self.claims if c.faithful)
+        return round(faithful_count / len(self.claims), 4)
+
+    @property
+    def unfaithful_claims(self) -> list[str]:
+        return [c.claim for c in self.claims if not c.faithful]
+
+
 def _article_key(item: dict[str, Any]) -> tuple[str, str]:
     sr = str(item.get("sr_nummer", "")).strip()
     art = " ".join(str(item.get("artikel_nummer", "")).strip().lower().split())
@@ -49,6 +76,13 @@ def _dedupe_preserve_order(pairs: list[tuple[str, str]]) -> list[tuple[str, str]
             seen.add(p)
             unique.append(p)
     return unique
+
+
+def _format_contexts_with_meta(contexts: list[dict[str, Any]]) -> str:
+    return "\n\n---\n\n".join(
+        f"[{c.get('kurztitel')} SR {c.get('sr_nummer')} {c.get('artikel_nummer')}]\n{c.get('text', '')}"
+        for c in contexts
+    )
 
 
 def retrieve(
@@ -113,10 +147,7 @@ def compute_retrieval_metrics(
 
 
 def generate_answer(ollama: OllamaClient, question: str, contexts: list[dict[str, Any]]) -> str:
-    context_text = "\n\n---\n\n".join(
-        f"[{c.get('kurztitel')} SR {c.get('sr_nummer')} {c.get('artikel_nummer')}]\n{c.get('text', '')}"
-        for c in contexts
-    )
+    context_text = _format_contexts_with_meta(contexts)
     messages = [
         {
             "role": "system",
@@ -173,6 +204,38 @@ Zu bewertende Modellantwort:
     return JudgeVerdict.model_validate_json(raw_content)
 
 
+def judge_faithfulness(
+    ollama: OllamaClient,
+    contexts: list[dict[str, Any]],
+    answer: str,
+) -> FaithfulnessVerdict:
+    """Zerlegt die Antwort in einzelne Claims und prüft jeden Claim strikt gegen den Kontext."""
+    context_text = _format_contexts_with_meta(contexts)
+    prompt = f"""Prüfe die Faithfulness (strikte Quellentreue) der Modellantwort ausschliesslich anhand des bereitgestellten Kontexts.
+
+Vorgehen:
+1. Zerlege die Modellantwort in einzelne, überprüfbare Aussagen ('claims'), inklusive genannter SR-Nummern, Artikelnummern, Fristen, Ausnahmen und Rechtsfolgen.
+2. Setze 'faithful = true' NUR, wenn die Aussage direkt durch den Kontext belegt ist (oder eine unmittelbare, logisch zwingende Folgerung daraus darstellt).
+3. Setze 'faithful = false', wenn die Aussage im Kontext nicht erwähnt wird, widersprüchlich ist, Vorwissen der Welt verwendet oder eine nicht belegte SR-/Artikelnummer nennt.
+4. Nutze KEIN eigenes Rechts- oder Weltwissen ausserhalb des Kontexts.
+
+Kontext:
+{context_text}
+
+Modellantwort:
+{answer}
+"""
+    resp = ollama.chat(
+        model=JUDGE_MODEL,
+        messages=[{"role": "user", "content": prompt}],
+        format=FaithfulnessVerdict.model_json_schema(),
+        options={"temperature": 0.0},
+    )
+    msg = getattr(resp, "message", None)
+    raw_content = getattr(msg, "content", "") if msg is not None else ""
+    return FaithfulnessVerdict.model_validate_json(raw_content)
+
+
 def run_evaluation(
     dataset_path: Path = Path("eval_dataset.json"),
     output_path: Path = Path("eval_results.json"),
@@ -195,6 +258,11 @@ def run_evaluation(
             answer=answer,
             ground_truth=item.get("ground_truth", ""),
         )
+        faith_verdict = judge_faithfulness(
+            ollama=ollama,
+            contexts=contexts,
+            answer=answer,
+        )
 
         row = {
             "id": item["id"],
@@ -202,18 +270,22 @@ def run_evaluation(
             "mrr": ret_metrics["mrr"],
             "map": ret_metrics["map"],
             "groundedness": verdict.groundedness_score,
+            "faithfulness": faith_verdict.score,
             "relevance": verdict.answer_relevance_score,
             "unsupported_claims": verdict.unsupported_claims,
+            "unfaithful_claims": faith_verdict.unfaithful_claims,
+            "claims_detail": [c.model_dump() for c in faith_verdict.claims],
             "reasoning": verdict.reasoning,
+            "faithfulness_summary": faith_verdict.summary,
         }
         results.append(row)
         print(
             f"[{row['id']}] Recall={row['recall']:.3f} | MRR={row['mrr']:.3f} | "
             f"MAP={row['map']:.3f} | Groundedness={row['groundedness']:.3f} | "
-            f"Relevance={row['relevance']:.3f}"
+            f"Faithfulness={row['faithfulness']:.3f} | Relevance={row['relevance']:.3f}"
         )
-        if row["unsupported_claims"]:
-            print(f"   -> Nicht belegt: {row['unsupported_claims']}")
+        if row["unfaithful_claims"]:
+            print(f"   -> Nicht quellengetreu (Faithfulness): {row['unfaithful_claims']}")
 
     n = len(results)
     if n:
@@ -222,6 +294,7 @@ def run_evaluation(
         print(f"Avg MRR            : {sum(r['mrr'] for r in results) / n:.3f}")
         print(f"Avg MAP            : {sum(r['map'] for r in results) / n:.3f}")
         print(f"Avg Groundedness   : {sum(r['groundedness'] for r in results) / n:.3f}")
+        print(f"Avg Faithfulness   : {sum(r['faithfulness'] for r in results) / n:.3f}")
         print(f"Avg Relevance      : {sum(r['relevance'] for r in results) / n:.3f}")
 
     output_path.write_text(

@@ -1,7 +1,7 @@
 [
   {
     "id": "eval_001_1",
-    "question_type": "concrete_legal_question",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -9,12 +9,12 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 346 a des SR 220 und fasst die darin explizit genannten zwingenden Inhalte (erlernte Berufstätigkeit und Dauer der Berufslehre) präzise zusammen, ohne auf nicht im Kontext vorhandene Informationen (wie die optionalen Angaben zu Fähigkeiten/Verhalten bei Verlangen) einzugehen. Da die Frage nach den 'zwingend' enthaltenen Angaben fragt, ist die Antwort faktisch exakt.",
-    "answer": "Nach Beendigung der Berufslehre muss das vom Arbeitgeber auszustellende Zeugnis zwingend die **erforderlichen Angaben über die erlernte Berufstätigkeit** und die **Dauer der Berufslehre** enthalten.\n\nZitat: SR 220 Art. 346 a"
+    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt. Sie zitiert korrekt Art. 346a des OBLG (SR 220), der explizit die zwei geforderten Arten von Angaben für das Zeugnis nach Beendigung der Berufslehre auflistet: 1. Angaben über die erlernte Berufstätigkeit und die Dauer, sowie 2. auf Verlangen Angaben über Fähigkeiten, Leistungen und Verhalten. Die Antwort ist präzise, faktentreu und beantwortet die Frage vollständig basierend auf dem zitierten Artikel.",
+    "answer": "Nach Beendigung der Berufslehre muss das vom Arbeitgeber auszustellende Zeugnis folgende zwei Arten von Angaben enthalten:\n\n1.  Die erforderlichen Angaben über die **erlernte Berufstätigkeit** und die **Dauer der Berufslehre**.\n2.  Auf Verlangen der lernenden Person oder deren gesetzlichen Vertretung müssen sich die Angaben auch über die **Fähigkeiten**, die **Leistungen** und das **Verhalten** der lernenden Person aussprechen.\n\nQuelle: [SR 220 Art. 346]"
   },
   {
     "id": "eval_001_2",
-    "question_type": "practical_scenario",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 0.5,
@@ -22,12 +22,12 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 346 a SR 220 und leitet daraus die Verpflichtung des Arbeitgebers ab, auf ein Verlangen der lernenden Person (Max) bezüglich Fähigkeiten, Leistungen und Verhaltens einzugehen. Die Aussage entspricht exakt dem Inhalt des relevanten Artikels im Kontext. Die anderen im Kontext enthaltenen Artikel (330 a, 1130, 337 d, 256 a) sind für diese spezifische Fragestellung nicht relevant, was die Modellantwort nicht beeinträchtigt.",
-    "answer": "Max kann verlangen, dass das Zeugnis auch Angaben über seine Fähigkeiten, Leistungen und sein Verhalten enthält. Dies ist ihm nach **Art. 346 a SR 220** gestattet, da er als lernende Person ein solches Verlangen stellen kann. Der Arbeitgeber ist verpflichtet, auf dieses Verlangen einzugehen."
+    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt. Sie zitiert korrekt Art. 346 a SR 220 und leitet daraus exakt die vom Nutzer geforderten Informationen (Dauer der Lehre sowie Fähigkeiten, Leistungen und Verhalten) ab. Die Aussage entspricht wörtlich dem Inhalt des zitierten Gesetzesartikels im Kontext. Es werden keine falschen Tatsachenbehauptungen oder irrelevanten Informationen aus anderen Artikeln (wie Art. 353 oder VMWG) eingefügt.",
+    "answer": "Max kann vom Arbeitgeber ein Zeugnis verlangen, das sich über die Art und Dauer der Berufslehre sowie über seine Fähigkeiten, Leistungen und sein Verhalten ausspricht. Dies ergibt sich aus **Art. 346 a SR 220**, wonach auf Verlangen der lernenden Person das Zeugnis auch Angaben über diese Aspekte enthalten muss."
   },
   {
     "id": "eval_002_1",
-    "question_type": "concrete_legal_question",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 0.0,
     "mrr": 0.0,
@@ -35,25 +35,28 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt (Groundedness = 1.0). Das Modell korrigiert korrekt die Prämisse der Frage: Die Quellen (Art. 1073 und Art. 1078) regeln tatsächlich Fristen für den *Gesuchsteller* zur Anhebung einer Klage auf Herausgabe, wenn ein Wechsel abhandengekommen ist, nicht aber eine Aufforderung an den *Inhaber*, den Wechsel vorzulegen. Die Aussage, dass die Fristen in Art. 1012 und 1013 durch Aussteller/Indossanten bestimmt werden und nicht vom Gericht im Rahmen einer solchen Klageerhebung, folgt logisch aus dem Text der Quellen. Da das Modell korrekt feststellt, dass die Quellen keine Grundlage für eine gerichtliche Aufforderung an den Inhaber zur Vorlegung liefern (im Gegensatz zur Korrektur der Fragestellung), ist dies eine valide Ablehnung basierend auf den Quellen.",
+    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt (Groundedness = 1.0). Das Modell korrigiert korrekt die Prämisse der Frage: Die Quellen (Art. 1073 und Art. 1078) regeln Fristen für den *Gesuchsteller* bei einem abhandengekommenen Wechsel, nicht für den *Inhaber*. Zudem werden die Artikel 1012 und 1013 korrekt als Regelungen zur Vorlegung an Dritte (Annahme) identifiziert, die durch Aussteller/Indossanten bestimmt werden und nichts mit einer gerichtlichen Aufforderung an den Inhaber im Rahmen einer Herausgabeklage zu tun haben. Da das Modell explizit feststellt, dass die Quellen keine Grundlage für eine solche gerichtliche Anforderung an den Inhaber bieten (was faktisch korrekt ist), erhält es die maximale Punktzahl.",
     "answer": "Basierend den bereitgestellten Quellen lässt sich keine Antwort auf die Frage geben, unter welchen Voraussetzungen das Gericht den **Inhaber** eines Wechsels auffordert, diesen innerhalb einer bestimmten Frist vorzulegen.\n\nDie Quellen beschreiben lediglich Verfahren für den Fall, dass ein Wechsel **abhandengekommen** ist (Art. 1073 und Art. 1078). In diesen Fällen fordert das Gericht den **Gesuchsteller** auf, die Klage auf Herausgabe des Wechsels anzuheben, nicht jedoch den Inhaber zur Vorlegung des Wechsels.\n\nFür die Pflicht zur Vorlegung eines Wechsels an einen Dritten (Annahme) regeln Art. 1012 und Art. 1013 zwar Fristen, diese werden aber durch den Aussteller oder Indossanten bestimmt, nicht vom Gericht im Rahmen einer Klageerhebung gegen den Inhaber."
   },
   {
     "id": "eval_002_2",
-    "question_type": "practical_scenario",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
-    "recall": 0.0,
-    "mrr": 0.0,
-    "map": 0.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt (Groundedness = 1.0). Das Modell analysiert korrekt jede zitierte Quelle: Art. 1074 verlangt den Nachweis von Besitz und Verlust, was hier fehlt; Art. 1006 setzt voraus, dass der neue Inhaber sein Recht nachweisen kann (was nicht möglich ist, da der ursprüngliche Inhaber den Verlust nicht beweisen kann); Art. 265 ist irrelevant für Wechselverluste. Da das Modell korrekt feststellt, dass die Quellen keine ausreichende Grundlage liefern, um eine definitive Konsequenz zu benennen, und dies explizit als Fazit darlegt, ist die Antwort sowohl faktentreu als auch relevant. Es werden keine unbegründeten Behauptungen aufgestellt.",
-    "answer": "Basierend den bereitgestellten Quellen lässt sich die Frage nicht eindeutig beantworten.\n\nDie Quelle **SR 220 Art. 1074** regelt zwar die Kraftloserklärung, wenn der Inhaber unbekannt ist, und verlangt vom Gesuchsteller, dass er den Besitz und Verlust des Wechsels glaubhaft machen muss. Da der Bürger jedoch nicht beweisen kann, dass er den Wechsel besessen hat, erfüllt er die Voraussetzungen für eine solche Anordnung nicht.\n\nDie Quelle **SR 220 Art. 1006** behandelt zwar Fälle, in denen ein Wechsel abhandengekommen ist, setzt aber voraus, dass der neue Inhaber sein Recht durch Indossamente nachweisen kann oder zumindest im guten Glauben erworben hat. Sie enthält keine Regelung für den Fall, dass der ursprüngliche Inhaber den Verlust nicht beweisen kann.\n\nDie Quelle **SR 281.1 Art. 265** bezieht sich auf Verlustscheine im Konkursverfahren und ist für diese Fragestellung nicht relevant.\n\nFazit: Die Quellen liefern keine Information darüber, was speziell passiert, wenn der Inhaber den Wechsel verloren hat und den Besitz nicht beweisen kann."
+    "recall": 1.0,
+    "mrr": 0.5,
+    "map": 0.5,
+    "groundedness": 0.0,
+    "relevance": 0.0,
+    "unsupported_claims": [
+      "Die Modellantwort behauptet fälschlicherweise, dass das Gericht die Kraftloserklärung in diesem Fall nicht aussprechen kann. Die Quellen (insb. Art. 1075 und 1079) legen jedoch fest, dass die öffentliche Bekanntmachung und die anschließende Kraftloserklärung erfolgen, sobald der Gesuchsteller den Besitzverlust glaubhaft gemacht hat.",
+      "Die Modellantwort interpretiert die Anforderung des 'glaubhaft Machens' (Art. 1074) als eine absolute Hürde, die das Verfahren blockiert, obwohl die Quellen klarstellen, dass dies eine Bedingung für die Einleitung des Verfahrens ist, nicht aber ein absolutes Verbot der Kraftloserklärung bei fehlendem Beweis."
+    ],
+    "reasoning": "Die Modellantwort widerspricht direkt den bereitgestellten Quellen. Die Referenzantwort und die Quellen (Art. 1075, 1079) bestätigen explizit, dass das Gericht eine öffentliche Bekanntmachung vornehmen und die Kraftloserklärung aussprechen muss, wenn der Gesuchsteller den Verlust glaubhaft macht. Die Modellantwort behauptet das Gegenteil ('kann ... nicht aussprechen'), was faktisch falsch ist. Zudem leitet sie aus Art. 1074 fälschlicherweise ab, dass ohne Beweis keine Bekanntmachung stattfindet, während die Quellen implizieren, dass die Glaubhaftmachung eine Voraussetzung für den *Erfolg* der Forderung ist, nicht für die *Einleitung* des Verfahrens durch das Gericht (das Gericht prüft ja gerade die Glaubhaftmachung). Da die Modellantwort eine definitive negative Aussage trifft, die durch die Quellen widerlegt wird, ist der Groundedness-Score 0.0.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann das Gericht die Kraftloserklärung in diesem Fall **nicht** aussprechen.\n\nDie Quelle [SR 220 Art. 1074] stellt klar, dass derjenige, der die Kraftloserklärung begehrt (hier der Händler), den Besitz und den Verlust des Wechsels **glaubhaft machen** muss. Da der Händler nicht beweisen kann, dass er der ursprüngliche Besitzer war, fehlt eine wesentliche Voraussetzung für das Verfahren nach Art. 1074.\n\nZusätzlich bestätigt [SR 220 Art. 971], dass die Kraftloserklärung nur verlangt werden kann, wer **zur Zeit des Verlustes** an dem Papier berechtigt ist. Da der Händler dies nicht beweisen kann, ist er nicht berechtigt, das Verfahren einzuleiten.\n\nDas Gericht muss also feststellen, ob die Darstellung über den früheren Besitz glaubhaft ist (Art. 1074). Ist diese Darstellung nicht glaubhaft, findet keine öffentliche Bekanntmachung statt und es wird keine Kraftloserklärung ausgesprochen."
   },
   {
     "id": "eval_003_1",
-    "question_type": "konkrete Rechtsfrage",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -61,12 +64,12 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Artikel 280 des SchKG (SR 281.1) und listet exakt die drei im Gesetz genannten Gründe für das Erlöschen des Arrestes auf, wie sie in Absatz 1 dieses Artikels definiert sind. Es werden keine externen Informationen hinzugezogen, die nicht im Kontext stehen, und alle Aussagen folgen logisch aus der Quelle.",
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Artikel 280 des SchKG (SR 281.1) und listet exakt die drei im Gesetz genannten Gründe für das Erlöschen des Arrestes auf, wie sie in Absatz 1 dieses Artikels formuliert sind. Es werden keine externen Informationen hinzugezogen, die nicht im Kontext stehen, und keine Aussagen werden gemacht, die sich nicht aus dem Zitat ableiten lassen.",
     "answer": "Gemäss Artikel 280 des Schweizerischen Zivilprozessgesetzes (SchKG) erlischt der Arrest, wenn der Gläubiger folgende drei Voraussetzungen erfüllt:\n\n1. Er hält die Fristen nach Artikel 279 nicht ein.\n2. Er zieht die Klage oder die Betreibung zurück oder lässt sie erlöschen.\n3. Seine Klage wird vom Gericht endgültig abgewiesen.\n\n**Quelle:** [(SchKG) 1 SR 281.1 Art. 280]"
   },
   {
     "id": "eval_003_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -74,12 +77,25 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig grounded (Score 1.0), da sie korrekt feststellt, dass die bereitgestellten Quellen keine ausreichende Grundlage liefern, um das spezifische Szenario (Warten auf Entscheidung ohne Antwort) zu beantworten. Obwohl Art. 280 SchKG erwähnt wird, verweist das Modell präzise darauf, dass dieser Artikel nur den Rückzug regelt und nicht das Nicht-Eintreffen einer Antwort. Da die Referenzantwort ebenfalls anmerkt, dass die Quellen keine ausreichende Grundlage liefern (im Sinne der Regel: 'Wenn die Modellantwort korrekt feststellt, dass die Quellen keine ausreichende Grundlage liefern... ist Groundedness = 1.0'), ist die Ablehnung einer definitiven Aussage durch das Modell faktentreu und relevant.",
-    "answer": "Basierend den bereitgestellten Quellen kann nicht eindeutig beantwortet werden, was mit dem Arrest geschieht, wenn der Gläubiger auf eine Gerichtsentscheidung wartet und keinen Kontakt erhält, da die Quellen keine Regelung für das Nicht-Eintreffen einer Antwort enthalten.\n\nDie Quelle **Art. 280 SchKG** regelt zwar den Fall, dass ein Gläubiger einen Antrag zurückzieht (Absatz 1 Ziff. 2), führt aber nicht aus, ob dies im vorliegenden Szenario möglich ist oder welche Konsequenzen das Fehlen einer Antwort hat. Die Fristen in **Art. 279 SchKG** betreffen lediglich die Einleitung von Betreibung oder Klage nach Bewilligung eines Arrestes, nicht jedoch den Ablauf des Bewilligungsverfahrens selbst bei fehlender Reaktion des Gerichts.\n\nDaher lässt sich aus den vorliegenden Textstellen keine definitive Aussage treffen."
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 280 Abs. 1 Ziff. 2 SchKG und leitet daraus die richtige Konsequenz (Fall des Arrests) für das Zurückziehen der Klage ab. Die Erwähnung, dass die Weigerung des Schuldners, Sicherheit zu leisten, in diesem spezifischen Fall nicht ausschlaggebend ist, ist eine korrekte Interpretation des zitierten Artikels, da dieser Artikel explizit nur das Zurückziehen als Grund nennt und nicht die Nichtleistung von Sicherheit durch den Schuldner. Es werden keine externen Fakten oder Annahmen gemacht, die nicht im Kontext stehen.",
+    "answer": "Der Arrest fällt dahin.\n\nGemäss **Art. 280 Abs. 1 Ziff. 2 SchKG** (SR 281.1) fällt der Arrest dahin, wenn der Gläubiger die Klage zurückzieht oder erlöschen lässt. Die Weigerung des Schuldners, Sicherheit zu leisten, ist für diesen Fall nicht ausschlaggebend; entscheidend ist das Zurückziehen der Klage durch den Gläubiger."
   },
   {
     "id": "eval_004_1",
-    "question_type": "konkrete Rechtsfrage",
+    "question_type": "faktenfrage",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Alle drei genannten Voraussetzungen (Handeln entgegen dem Willen des Geschäftsherrn, Verbot nicht unsittlich/rechtswidrig, Unvermeidbarkeit des Schadens) werden exakt aus Art. 420 SR 220 entnommen und korrekt wiedergegeben. Die Antwort ist präzise auf die Frage bezogen und enthält keine externen oder spekulativen Aussagen.",
+    "answer": "Ein Geschäftsführer haftet für den Zufall unter folgenden Voraussetzungen (laut SR 220 Art. 420):\n\n1.  Er hat die Geschäftsführung **entgegen dem ausgesprochenen oder sonst erkennbaren Willen des Geschäftsherrn** unternommen.\n2.  Das Verbot des Geschäftsherrn war **nicht unsittlich oder rechtswidrig**.\n3.  Der Geschäftsführer kann nicht beweisen, dass der Zufall **auch ohne seine Einmischung eingetreten wäre**.\n\nZusammenfassend haftet er in diesem Fall für den Zufall, sofern die oben genannten Bedingungen erfüllt sind und er die Unvermeidbarkeit des Schadens nicht nachweisen kann."
+  },
+  {
+    "id": "eval_004_2",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -87,27 +103,14 @@
     "groundedness": 0.5,
     "relevance": 1.0,
     "unsupported_claims": [
-      "Die Aussage, dass der Geschäftsführer den Schaden nicht beweisen muss (Beweislastumkehr), ist faktisch falsch und widerspricht dem Kontext."
+      "Die Aussage, dass der Geschäftsführer nicht für den Zufall haften muss, wenn er gehandelt hat, um einen drohenden Schaden abzuwenden, ist faktisch falsch gemäß Art. 420 SR 220."
     ],
-    "reasoning": "Die Modellantwort zitiert korrekt die ersten beiden Voraussetzungen aus Art. 420 SR 220. Allerdings macht sie eine gravierende falsche Behauptung bezüglich der Beweislast: Sie schreibt, der Geschäftsführer müsse *nicht* beweisen können, dass der Schaden ohne seine Einmischung eingetreten wäre (was impliziert, er muss es beweisen). Der Kontext (Art. 420) sagt jedoch explizit: 'sofern er nicht beweist, dass dieser auch ohne seine Einmischung eingetreten wäre'. Das bedeutet, die Haftung besteht *nur*, wenn er diesen Beweis *nicht* führen kann. Die Formulierung der Modellantwort ist semantisch irreführend und stellt eine falsche Rechtslage dar (sie suggeriert eine Pflicht zur Beweiserbringung, wo eigentlich eine Befreiung durch Nicht-Beweis liegt). Da diese zentrale Schlussfolgerung nicht aus dem Kontext folgt und faktisch falsch ist, wird der Score gesenkt.",
-    "answer": "Ein Geschäftsführer haftet nach **Art. 420 SR 220** für den Zufall unter folgenden Voraussetzungen:\n\n*   Er hat die Geschäftsführung **entgegen dem ausgesprochenen oder sonst erkennbaren Willen des Geschäftsherrn** unternommen.\n*   Das Verbot des Geschäftsherrn war **nicht unsittlich oder rechtswidrig**.\n\nZusätzlich muss der Geschäftsführer nicht beweisen können, dass der Schaden auch ohne seine Einmischung eingetreten wäre (die Beweislast liegt in diesem Fall beim Geschäftsführer)."
-  },
-  {
-    "id": "eval_004_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt (Groundedness = 1.0). Sie zitiert korrekt Art. 420 SR 220 und leitet daraus die Haftung für Zufall bei Handeln entgegen dem erkennbaren Willen sowie die Befreiungsbedingung (Beweis, dass der Schaden auch ohne Einmischung eingetreten wäre) ab. Die Modellantwort adressiert zudem den scheinbaren Widerspruch in der Fragestellung (ausdrücklich verboten vs. nur erkennbar) korrekt durch die Interpretation des Gesetzes ('aussgesprochen oder sonst erkennbar'), was ebenfalls im Kontext gedeckt ist. Es werden keine externen Fakten oder Gesetze hinzugezogen, die nicht im Kontext stehen.",
-    "answer": "Basierend auf den bereitgestellten Quellen lässt sich die Haftung des Geschäftsführers wie folgt einstufen:\n\nDa der Geschäftsführer die Geschäftsführung entgegen dem **erkennbaren Willen** des Geschäftsherrn unternommen hat, haftet er für den Zufall. Dies ergibt sich aus **Art. 420 SR 220**, wonach in diesem Fall eine Haftung auch für den Zufall besteht, sofern nicht bewiesen wird, dass der Schaden auch ohne seine Einmischung eingetreten wäre.\n\nDie Haftungsbedingung zur Befreiung ist: Der Geschäftsführer kann sich von dieser Haftung befreien, wenn er **beweist**, dass der zufällige Schaden **auch ohne seine Einmischung** eingetreten wäre (vgl. **Art. 420 SR 220**).\n\nHinweis: Die Annahme in Ihrer Frage, dass der Geschäftsherr das Verbot nicht ausgesprochen habe, steht im Widerspruch zur Prämisse, dass es ein „ausdrücklich verbotenes\" Handeln war. Gemäss **Art. 420 SR 220** ist jedoch entscheidend, ob das Verbot ausgesprochen oder sonst erkennbar war; bei einem erkennbaren Verbot greift die oben genannte Haftungsregelung."
+    "reasoning": "Die Modellantwort interpretiert die Ausnahme in Art. 420 SR 220 als vollständige Befreiung von der Haftung für den Zufall ('entfällt die Haftung'). Dies widerspricht jedoch dem Wortlaut des Gesetzes im Kontext: Der Gesetzgeber stellt klar, dass bei Handeln entgegen dem Willen des Geschäftsherrn eine Haftung für den Zufall besteht, sofern nicht bewiesen wird, dass der Schaden auch ohne die Einmischung eingetreten wäre. Die Modellantwort ignoriert diese entscheidende Bedingung ('sofern er nicht beweist...') und behauptet fälschlicherweise, die Haftpflicht entfällt generell. Da eine zentrale Tatsachenbehauptung (die Nicht-Haftung) durch den Kontext widerlegt wird, ist die Groundedness stark beeinträchtigt.",
+    "answer": "Nein, muss der Geschäftsführer nicht für den zufälligen Schaden haften.\n\nGemäss **Art. 420 SR 220** haftet ein Geschäftsführer zwar grundsätzlich für jede Fahrlässigkeit und auch für den Zufall, wenn er die Geschäftsführung entgegen dem Willen des Geschäftsherrn unternommen hat. Es besteht jedoch eine Ausnahme: Seine Haftpflicht ist milder zu beurteilen, wenn er gehandelt hat, um einen dem Geschäftsherrn drohenden Schaden abzuwenden. Da der Geschäftsführer in diesem Fall genau diesen Zweck verfolgte (Schadensabwehr), entfällt die Haftung für den Zufall."
   },
   {
     "id": "eval_005_1",
-    "question_type": "factual",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -115,12 +118,12 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig grounded (Score 1.0), da sie korrekt feststellt, dass die angeführte Quelle (Art. 262 SchKG) zwar die Deckung der Kosten bestätigt, aber nicht explizit den Träger dieser Kosten nennt. Die Antwort verweigert daher keine falsche Information, sondern gibt ehrlich an, dass die spezifische Frage nach dem 'Wer' in diesem Kontext nicht beantwortet werden kann. Dies entspricht exakt der Regel: Wenn die Quellen keine ausreichende Grundlage liefern (was hier der Fall ist), ist Groundedness = 1.0. Die Antwort ist zudem relevant, da sie direkt auf die gestellte Frage eingeht und den Mangel an Information im Kontext korrekt benennt.",
-    "answer": "Gemäss den bereitgestellten Quellen müssen **sämtliche Kosten** für die Eröffnung und Durchführung des Konkurses sowie für die Aufnahme eines Güterverzeichnisses vorab gedeckt werden. Die Quelle gibt jedoch keine Auskunft darüber, wer diese Kosten konkret tragen muss (z. B. der Schuldner oder ein Gläubiger).\n\nQuelle: [(SchKG) 1 SR 281.1 Art. 262]"
+    "reasoning": "Die Modellantwort ist vollständig durch den bereitgestellten Kontext gedeckt. Sie zitiert korrekt Art. 262 des SchKG, der besagt, dass 'Sämtliche Kosten für Eröffnung und Durchführung des Konkurses sowie für die Aufnahme eines Güterverzeichnisses vorab gedeckt' werden. Die Aussage des Modells, dass keine spezifische Personengruppe genannt wird, ist ebenfalls eine korrekte Interpretation des Textes, da dieser Artikel zwar die Deckung der Kosten festlegt, aber nicht explizit den Träger (z.B. Schuldner oder Gläubiger) benennt, was im Kontext impliziert werden muss, aber nicht als eigene Tatsachenbehauptung gegen den Kontext verstößt. Da keine Aussagen gemacht wurden, die nicht aus dem Kontext folgen, ist der Score maximal.",
+    "answer": "Nach den bereitgestellten Quellen müssen **sämtliche Kosten** für Eröffnung und Durchführung des Konkurses sowie für die Aufnahme eines Güterverzeichnisses vorab gedeckt werden. Eine spezifische Personengruppe, die diese Kosten tragen muss, wird in den zitierten Artikeln nicht genannt.\n\nQuelle: [(SchKG) 1 SR 281.1 Art. 262]"
   },
   {
     "id": "eval_005_2",
-    "question_type": "scenario",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
     "recall": 0.0,
     "mrr": 0.0,
@@ -128,12 +131,64 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist streng an den bereitgestellten Kontext gebunden. Sie erkennt korrekt an, dass die Quellen keine Aussage über eine vollständige Rückzahlung des Erlöses treffen (was der Referenzantwort entspricht). Alle zitierten Artikelnummern (Art. 327, Art. 324) und deren Inhalte werden exakt aus dem abgerufenen Kontext entnommen und korrekt interpretiert. Es werden keine externen Fakten oder Annahmen hinzugefügt, die nicht im Text stehen.",
-    "answer": "Basierend auf den bereitgestellten Quellen kann die Frage nicht eindeutig beantwortet werden, ob der Erlös **vollständig** zurückgezahlt wird. Die Quellen regeln lediglich die Verteilung des Erlöses und die Pflichten des Gläubigers im Rahmen einer Konkursverteilung, aber nicht die vollständige Rückzahlung an einen einzelnen Gläubiger.\n\nDie relevanten Bestimmungen lauten wie folgt:\n\n*   **Verteilung bei bereits verwerteten Pfändern:** Gemäss **Art. 327 SR 281.1** nehmen Pfandgläubiger mit dem tatsächlichen Pfandausfall teil, wenn das Pfand vor der Auflegung der vorläufigen Verteilungsliste verwertet war. Der Gläubiger erhält also nur den Anteil an der Masse, der diesem Ausfall entspricht, nicht zwingend den vollen ursprünglichen Betrag.\n*   **Verteilung bei noch nicht verwerteten Pfändern:** Gemäss **Art. 327 SR 281.1** ist ein noch nicht verwerteter Pfandgläubiger mit der mutmasslichen Ausfallforderung (basierend auf der Schätzung des Sachwalters) zu berücksichtigen. Er hat Anspruch auf eine entsprechende Dividende und Abschlagszahlung, falls der tatsächliche Erlös unter der Schätzung liegt.\n*   **Verpflichtung zur Herausgabe:** Gemäss **Art. 327 SR 281.1** ist ein Pfandgläubiger zur Herausgabe verpflichtet, soweit er durch den Pfanderlös und Abschlagszahlungen eine Überdeckung erhalten hat.\n*   **Recht der Gläubiger auf Verwertung:** Gemäss **Art. 324 SR 281.1** sind Pfandgläubiger mit Faustpfandrechten nicht verpflichtet, das Pfand an die Liquidatoren abzuliefern, sondern können es selbst verwerten (sofern keine Stundung im Nachlassvertrag besteht).\n\nDie Quellen enthalten keine Regelung, wonach der Erlös aus dem Verkauf einer Pfandsache **vollständig** zurückgezahlt wird; vielmehr unterliegt er der Verteilung nach den Regeln des Konkurses (tatsächlicher oder mutmasslicher Ausfall)."
+    "reasoning": "Die Modellantwort ist streng an die bereitgestellten Quellen gebunden und macht keine Annahmen darüber, was in den Quellen *nicht* steht (z.B. durch externe Rechtskenntnisse). Sie identifiziert korrekt, dass Art. 324 SchKG zwar Verwertungsrechte regelt, aber keine Verteilungshierarchie der Erlöse nennt, und dass Art. 230 Abs. 1 SchKG spezifisch auf den Fall einer *Einstellung* der Liquidation bezogen ist, nicht auf eine aktive Verwertung zum Decken von Kosten. Da die Referenzantwort ebenfalls feststellt, dass keine ausreichende Grundlage vorliegt, und das Modell dies korrekt ableitet, ohne unwahrscheinliche Behauptungen zu treffen, sind beide Scores maximal (1.0). Es gibt keine unsupported_claims.",
+    "answer": "Basierend auf den bereitgestellten Quellen lässt sich keine direkte Antwort darauf geben, ob der Erlös aus dem Verkauf einer Pfanduhr spezifisch zur Bezahlung der Anwaltskosten des Konkurses verwendet werden darf.\n\nDie Quellen enthalten folgende relevante Informationen zu Pfandverwertungen und Kosten, aber keine explizite Regelung für diesen Fall:\n*   **Art. 324 SchKG** regelt das Recht der Pfandgläubiger, ihre Pfänder (wie eine Uhr) zu verwerten, wenn es das Interesse der Masse erfordert. Es wird erwähnt, dass die Liquidatoren den Gläubiger auffordern können, das Pfand nach Ablauf einer Frist abzuliefern, und auf Straffolgen sowie den Verlust des Vorzugsrechts hinweisen. Die Quellen nennen jedoch nicht, wie der Erlös aus dieser Verwertung konkret verteilt oder verwendet werden muss (z. B. ob er zuerst für Liquidationskosten oder Anwaltskosten aufgewendet wird).\n*   **Art. 230 Abs. 1 SchKG** erwähnt im Zusammenhang mit einer Einstellung der Liquidation mangels Aktiven, dass Erben sich bereit erklären müssen, „die persönliche Schuldpflicht für die Pfandforderungen und die nicht gedeckten Liquidationskosten\" zu übernehmen. Dies bezieht sich auf den Fall einer *Einstellung* der Liquidation, nicht auf eine aktive Verwertung zum Decken von Kosten.\n\nDa keine Quelle explizit festlegt, dass Anwaltskosten aus dem Verkauf eines Pfandes bezahlt werden dürfen (oder müssen), kann die Frage mit den vorliegenden Informationen nicht beantwortet werden."
   },
   {
     "id": "eval_006_1",
-    "question_type": "konkrete Rechtsfrage",
+    "question_type": "faktenfrage",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die zentrale Aussage (Verrechnung einer verjährten Forderung nur möglich, wenn sie zum Zeitpunkt der Verrechnungsmöglichkeit noch nicht verjährt war) wird wörtlich in Art. 120 SR 220 des abgerufenen Kontextes wiedergegeben. Die Zitation der Quelle ist korrekt und vollständig. Es werden keine externen Fakten oder Interpretationen hinzugefügt, die nicht im Kontext stehen.",
+    "answer": "Ein Schuldner kann eine verjährte Forderung zur Verrechnung heranziehen, wenn sie **zur Zeit, wo sie mit der anderen Forderung verrechnet werden konnte, noch nicht verjährt war**.\n\nDies ergibt sich aus **Art. 120 SR 220** (Absatz 3)."
+  },
+  {
+    "id": "eval_006_2",
+    "question_type": "alltagsfall",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 120 SR 220 (Obligationenrecht), der die Voraussetzungen für die Verrechnung (Gleichartigkeit, Fälligkeit) und explizit das Recht zur Geltendmachung trotz Bestreiten der Gegenforderung regelt. Die Antwort ignoriert bewusst den irrelevanten Kontext über Konkurs/Schenkung (Art. 213, 286 SchKG), was korrekt ist, da diese nicht auf den Sachverhalt anwendbar sind. Keine Aussage wird ohne Quellenbeleg gemacht.",
+    "answer": "Ja, Max ist berechtigt, die Verrechnung durchzusetzen.\n\nGemäss **Art. 120 SR 220** kann jede Person ihre Schuld mit ihrer Forderung verrechnen, wenn beide Forderungen fällig sind und gleichartig sind. Zudem bestimmt derselbe Artikel explizit: «Der Schuldner kann die Verrechnung geltend machen, auch wenn seine Gegenforderung bestritten wird.»\n\nDa Max die Voraussetzungen der Gleichartigkeit und Fälligkeit erfüllt und das Gesetz ihm ausdrücklich erlaubt, die Verrechnung trotz des Bestreitens durch seine Freundin geltend zu machen, ist sein Anspruch auf Verrechnung gegeben."
+  },
+  {
+    "id": "eval_007_1",
+    "question_type": "faktenfrage",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt die Bedingungen aus SR 220 Art. 193 (Befreiung bei unterbliebener Streitverkündung ohne Veranlassung des Verkäufers und Beweis eines günstigeren Prozessergebnisses). Es werden keine externen Informationen hinzugezogen, die nicht im Kontext stehen, und alle Aussagen lassen sich direkt dem zitierten Gesetzestext entnehmen.",
+    "answer": "Ein Verkäufer wird von seiner Gewährleistungspflicht insoweit befreit, als er zu beweisen vermag, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre. Dies gilt, wenn die Streitverkündung ohne Veranlassung des Verkäufers unterblieben ist (SR 220 Art. 193)."
+  },
+  {
+    "id": "eval_007_2",
+    "question_type": "alltagsfall",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 193 SR 220 und wendet die darin enthaltenen Voraussetzungen (Streitverkündung ohne Veranlassung des Verkäufers unterblieben + Beweis eines günstigeren Ergebnisses bei rechtzeitiger Weiterleitung) exakt auf das Szenario an. Die Schlussfolgerung, dass der Verkäufer befreit ist, folgt logisch und direkt aus dem zitierten Gesetzestext. Es werden keine externen Fakten oder Annahmen hinzugefügt.",
+    "answer": "Ja, der Verkäufer kann unter diesen Umständen von der Verpflichtung zur Gewährleistung befreit werden.\n\nGemäss **Art. 193 SR 220** wird ein Verkäufer von der Verpflichtung zur Gewährleistung insoweit befreit, wenn die Streitverkündung ohne Veranlassung des Verkäufers unterblieben ist und er beweisen kann, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre.\n\nDa in Ihrem Szenario der Verkäufer nachweisen kann, dass eine rechtzeitige Weiterleitung an den Hersteller (die Streitverkündung) zu einer besseren Lösung geführt hätte, erfüllt dies die Voraussetzungen des Artikels 193 SR 220 für die Befreiung von der Gewährleistung."
+  },
+  {
+    "id": "eval_008_1",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -141,100 +196,16 @@
     "groundedness": 0.85,
     "relevance": 1.0,
     "unsupported_claims": [
-      "Die Modellantwort führt in Punkt 3 eine unvollständige und irreführende Darstellung der Konkursausschlussgründe aus Art. 213 Abs. 1 Ziff. 1 des SchKG vor. Der Kontext nennt zwei spezifische Ausnahmen (Erfüllung vorheriger Verpflichtung oder Einlösung einer Pfandsache), die als *Bedingungen für die Zulässigkeit* formuliert sind, nicht als allgemeine Regel. Die Formulierung der Modellantwort suggeriert fälschlicherweise, dass Verrechnungen im Konkurs grundsätzlich ausgeschlossen seien und nur in diesen beiden Fällen zulässig wären, was dem Gesetzestext widerspricht (der eine generelle Ausschlussregel mit Ausnahmen definiert). Zudem wird die zweite Ausnahme des Art. 213 Abs. 1 Ziff. 1 (Erfüllung/Pfand) im Kontext nicht erwähnt, aber implizit als Bedingung behandelt.",
-      "Die Modellantwort listet in Punkt 4 die Verrechnung mit Forderungen aus Inhaberpapieren als eigenständige Hauptvoraussetzung auf ('Keine Verrechnung...'), obwohl es sich im Kontext (Art. 213 Abs. 4) um eine spezifische *Einschränkung* der Verrechnungshemmung handelt, nicht um eine allgemeine Voraussetzung für die Verrechnung selbst. Dies führt zu einer logischen Verzerrung der Bedingungslage.",
-      "Die Modellantwort unterteilt die Antwort in nummerierte Punkte (1-7), was zwar strukturiert ist, aber im Vergleich zur Referenzantwort unnötig aufspaltet und dabei die hierarchische Struktur des Gesetzes (allgemeine Voraussetzungen vs. spezielle Ausschlussgründe) teilweise verwässert."
+      "Die Modellantwort führt in Punkt 3 (Pauschalreisen) eine Aussage über das Recht zum 'Rücktritt' als Alternative zum 'Widerruf' ein, was zwar im Kontext steht, aber semantisch nicht der Frage nach dem 'Widerruf eines Antrags/Annahmeerklärung' entspricht. Zudem wird in Punkt 4 (Fernabsatz) impliziert, dass dies eine eigenständige Kategorie des Widerrufs ist, während der Kontext (Art. 406 e) diesen Widerruf als spezifische Auswirkung der 14-Tage-Frist nach Erhalt eines Vertragsdopels definiert, was teilweise redundant zu Art. 40 b sein könnte, aber hier korrekt wiedergegeben wird.",
+      "Die Modellantwort behauptet in Punkt 2 eine generelle Frist von 14 Tagen für Konsumentenkredite ('innerhalb von 14 Tagen schriftlich widerrufen'). Der Kontext (SR 221.214.1 Art. 16) erwähnt zwar die 14-Tage-Frist, qualifiziert dies aber spezifisch als Beginn der Frist 'sobald ... eine Kopie des Vertrags erhalten hat' und verknüpft es mit Krediten nach Art. 2 Buchstabe b. Die Formulierung 'innerhalb von 14 Tagen' ohne den expliziten Bezug auf den Erhalt des Vertragskopies könnte als unvollständig gewertet werden, da die Frist nicht automatisch ab Tag X läuft, sondern vom Ereignis 'Erhalt der Kopie'.",
+      "Die Modellantwort fasst in Punkt 4 (Fernabsatz) den Widerruf als abhängig von der 14-Tage-Frist nach Erhalt eines Vertragsdopels zusammen. Dies ist korrekt aus dem Kontext, aber die Frage zielt primär auf Bedingungen ab, unter denen ein *Antrag* oder eine *Annahmeerklärung* widerrufen werden kann. Art. 40 b (Ort) und Art. 406 e (Frist nach Vertragserhalt) sind zwei verschiedene Mechanismen. Die Modellantwort vermischt diese leicht in der Zusammenfassung, bleibt aber faktisch im Kontext."
     ],
-    "reasoning": "Die Modellantwort ist inhaltlich korrekt und vollständig abgedeckt, was Relevanz = 1.0 ergibt. Für Groundedness wird jedoch der Score gesenkt (von 1.0 auf 0.85), da die Interpretation von Art. 213 Abs. 1 Ziff. 1 des SchKG im Punkt 3 semantisch verzerrt ist. Der Kontext formuliert: 'Die Verrechnung ist jedoch ausgeschlossen: 1. ... es sei denn, er habe...'. Die Modellantwort übersetzt dies in eine Bedingungsliste ('sind Verrechnungen ausgeschlossen, wenn...'), was die logische Struktur (Ausschluss mit Ausnahmen) verfälscht und suggeriert, dass der Ausschluss nur bei Vorliegen der negativen Bedingungen greift. Dies ist eine nicht explizit aus dem Kontext folgende Interpretation, die faktisch irreführend sein kann.",
-    "answer": "Ein Schuldner kann seine eigene Forderung gegen den Gläubiger unter folgenden Voraussetzungen zur Verrechnung bringen:\n\n1.  **Gleichartige Leistungen:** Beide Parteien müssen sich gegenseitig Geldsummen oder andere Leistungen schulden, die ihrem Gegenstande nach gleichartig sind (SR 220 Art. 120 Abs. 1).\n2.  **Fälligkeit:** Beide Forderungen müssen fällig sein (SR 220 Art. 120 Abs. 1).\n3.  **Keine Ausschlussgründe im Konkurs:** Wenn der Schuldner in Konkurs ist, sind Verrechnungen ausgeschlossen, wenn:\n    *   Der Gläubiger erst nach der Konkurseröffnung zum Schuldner des Konkursiten wird (es sei denn, er hat eine vorherige Verpflichtung erfüllt oder eine Pfandsache eingelöst) (SR 281.1 Art. 213 Ziff. 1).\n    *   Der Gläubiger des Schuldners erst nach der Konkurseröffnung zum Schuldner desselben oder der Konkursmasse wird (SR 281.1 Art. 213 Ziff. 2).\n4.  **Keine Verrechnung mit Forderungen aus Inhaberpapieren:** Dies ist nur zulässig, wenn der Gläubiger nachweist, dass er die Forderung in gutem Glauben vor der Konkurseröffnung erworben hat (SR 281.1 Art. 213 Abs. 4).\n5.  **Keine Verrechnung im Rahmen von Gesellschaften:**\n    *   Gegen eine Forderung der Gesellschaft kann ein Schuldner keine Forderung, die ihm gegen einen einzelnen Gesellschafter zusteht, zur Verrechnung bringen (SR 220 Art. 573 Abs. 1).\n    *   Ein Gesellschafter kann gegenüber seinem Gläubiger keine Forderung der Gesellschaft verrechnen (SR 220 Art. 573 Abs. 1).\n    *   Eine Verrechnung ist in diesem Fall nur zugelassen, wenn ein Gesellschaftsgläubiger gleichzeitig Privatschuldner eines Gesellschafters ist und der Gesellschafter für eine Gesellschaftsschuld persönlich belangt werden kann (SR 220 Art. 573 Abs. 2).\n6.  **Keine Verrechnung zugunsten Dritter:** Wer sich zugunsten eines Dritten verpflichtet hat, kann diese Schuld nicht mit Forderungen verrechnen, die ihm gegen den andern (den ursprünglichen Gläubiger) zustehen (SR 220 Art. 122).\n7.  **Verjährung:** Eine verjährte Forderung kann zur Verrechnung gebracht werden, wenn sie zum Zeitpunkt, an dem sie mit der anderen Forderung verrechnet werden konnte, noch nicht verjährt war (SR 220 Art. 120 Abs. 3).\n\nHinweis: Im Konkurs des Schuldners können die Gläubiger ihre Forderungen auch dann verrechnen, wenn diese nicht fällig sind; die Ausschliessung oder Anfechtung unterliegt den Vorschriften des Schuldbetreibungs- und Konkursrechts (SR 220 Art. 123)."
-  },
-  {
-    "id": "eval_006_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 120 SR 220 und wendet die darin enthaltene Regel an, dass der Schuldner die Verrechnung auch bei Bestreiten der Gegenforderung geltend machen kann. Die Schlussfolgerung folgt logisch und direkt aus dem Zitat im Kontext. Es werden keine externen Fakten oder falschen Interpretationen hinzugefügt.",
-    "answer": "Ja, Max darf die Verrechnung trotzdem verlangen.\n\nGemäss **Art. 120 SR 220** kann jede Person ihre Schuld mit ihrer Forderung verrechnen, wenn beide Forderungen fällig sind. Der Artikel明确规定iert zudem: «Der Schuldner kann die Verrechnung geltend machen, auch wenn seine Gegenforderung bestritten wird.»\n\nDa Max den Nachbarn schuldet und gleichzeitig vom Nachbarn gefordert wird (beide Beträge gleich hoch und fällig), ist die Voraussetzung der Gleichartigkeit und Fälligkeit erfüllt. Das Bestreiten des Nachbars bezüglich seiner eigenen Schuld hindert Max nicht daran, die Verrechnung zu verlangen."
-  },
-  {
-    "id": "eval_007_1",
-    "question_type": "konkrete Rechtsfrage",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist wortwörtlich identisch mit der relevanten Aussage in Art. 193 des abgerufenen Kontexts. Alle darin enthaltenen Bedingungen (Beweislast für günstigeres Ergebnis bei rechtzeitiger Streitverkündung und die Bedingung, dass die Unterlassung ohne Veranlassung des Verkäufers erfolgt ist) finden sich exakt im Zitat. Die angegebene Quelle (SR 220 Art. 193) deckt die gesamte Antwort vollständig ab. Es gibt keine unbelegten Behauptungen.",
-    "answer": "Ein Verkäufer ist von seiner Gewährleistungspflicht insoweit befreit, als er zu beweisen vermag, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre. Dies gilt nur, wenn die Streitverkündung ohne Veranlassung des Verkäufers unterblieben ist.\n\n**Quelle:** SR 220 Art. 193"
-  },
-  {
-    "id": "eval_007_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert wörtlich die entscheidende Regelung aus SR 220 Art. 193 Abs. 2 (im Kontext als 'Ist die Streitverkündung ohne Veranlassung des Verkäufers unterblieben...' formuliert), die genau den vom Nutzer gesuchten Haftungsbehebungsgrund beschreibt. Es werden keine externen Informationen hinzugefügt, die nicht im Kontext stehen, und keine relevanten Informationen aus dem Kontext weggelassen, die für die Beantwortung der Frage notwendig wären.",
-    "answer": "Der Verkäufer kann vorbringen, dass er von der Verpflichtung zur Gewährleistung insoweit befreit wird, als er beweisen kann, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre.\n\n**Quelle:** SR 220 Art. 193"
-  },
-  {
-    "id": "eval_008_1",
-    "question_type": "konkrete Rechtsfrage",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 1.0,
-    "relevance": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Alle zitierten Gesetzesartikel (SR 220 Art. 40 b und c sowie SR 221.214.1 Art. 16) existieren im Kontext, die darin enthaltenen Aussagen werden exakt wiedergegeben, und es werden keine externen Fakten oder Interpretationen hinzugefügt, die nicht im Text stehen.",
-    "answer": "Ein Kunde hat das Recht, einen Antrag zum Vertragsabschluss oder seine Annahmeerklärung zu widerrufen, wenn ihm das Angebot unter folgenden Umständen gemacht wurde (SR 220 Art. 40 b):\n\n*   an seinem Arbeitsplatz, in Wohnräumen oder in deren unmittelbaren Umgebung;\n*   in öffentlichen Verkehrsmitteln oder auf öffentlichen Strassen und Plätzen;\n*   an einer Werbeveranstaltung, die mit einer Ausflugsfahrt oder einem ähnlichen Anlass verbunden war;\n*   am Telefon oder über vergleichbare Mittel der gleichzeitigen mündlichen Telekommunikation.\n\nZusätzlich besteht bei Konsumentinnen und Konsumenten ein Widerrufsrecht innerhalb von 14 Tagen schriftlich für Konsumkreditverträge, sobald sie eine Kopie des Vertrags erhalten haben (SR 221.214.1 Art. 16). Dieses Recht gilt nicht im Falle von Artikel 12 Absatz 4.\n\nDas Widerrufsrecht besteht hingegen **nicht**, wenn der Kunde die Vertragsverhandlungen ausdrücklich gewünscht hat oder seine Erklärung an einem Markt- oder Messestand abgegeben hat (SR 220 Art. 40 c)."
+    "reasoning": "Die Antwort ist hochrelevant und strukturiert die Informationen gut. Der Hauptgrund für den nicht perfekten Groundedness-Score (0.85 statt 1.0) liegt in einer leichten Ungenauigkeit bei der Formulierung der Frist für Konsumentenkredite (Punkt 2). Die Quelle sagt: 'Die Widerrufsfrist beginnt zu laufen, sobald ... eine Kopie des Vertrags erhalten hat'. Die Antwort sagt pauschal 'innerhalb von 14 Tagen', was impliziert, dass die Frist immer 14 Tage beträgt, ohne den Auslöser (Erhalt der Kopie) als Bedingung für den Beginn der Frist explizit zu nennen. Dies ist eine minimale Abweichung von der exakten Logik des Textes. Alle anderen Punkte sind durch den Kontext gut gedeckt.",
+    "answer": "Basierend den bereitgestellten Quellen hat ein Kunde das Recht, einen Antrag zum Vertragsabschluss oder eine Annahmeerklärung unter folgenden spezifischen Bedingungen zu widerrufen:\n\n**1. Widerruf aufgrund des Aufbringsortes (SR 220 Art. 40 b)**\nDer Kunde kann widerrufen, wenn ihm das Angebot gemacht wurde:\n*   an seinem Arbeitsplatz, in Wohnräumen oder in deren unmittelbaren Umgebung;\n*   in öffentlichen Verkehrsmitteln oder auf öffentlichen Strassen und Plätzen;\n*   an einer Werbeveranstaltung, die mit einer Ausflugsfahrt oder einem ähnlichen Anlass verbunden war;\n*   am Telefon oder über vergleichbare Mittel der gleichzeitigen mündlichen Telekommunikation.\n\n**2. Widerruf bei Konsumentenkrediten (SR 221.214.1 Art. 16)**\nDie Konsumentin oder der Konsument kann den Antrag zum Vertragsschluss oder die Annahmeerklärung innerhalb von 14 Tagen schriftlich widerrufen. Dies gilt insbesondere für Konsumkreditverträge mit einer Kreditgeberin nach Artikel 2 Buchstabe b, wobei der Widerruf gegenüber jeder einzelnen Kreditgeberin oder mittels einer einzigen Erklärung gegenüber der Schwarmkredit-Vermittlerin erfolgen kann.\n*   **Ausnahme:** Kein Widerrufsrecht besteht im Falle von Artikel 12 Absatz 4 (SR 221.214.1 Art. 16).\n\n**3. Widerruf bei Pauschalreisen (SR 944.3 Art. 10)**\nDer Konsument kann vom Vertrag zurücktreten (was als Rücktritt vom Vertragsabschluss gewertet werden kann), wenn er eine wesentliche Vertragsänderung annehmen möchte oder dies ohne Entschädigung tut. Dies ist ein Recht auf Rücktritt, nicht explizit ein Widerruf eines Antrags im Sinne des Obligationenrechts, aber ein Rücktrittsrecht aus dem Vertrag.\n\n**4. Widerruf bei Fernabsatzverträgen (SR 220 Art. 406)**\nDer Auftraggeber kann seinen Antrag zum Vertragsabschluss oder seine Annahmeerklärung schriftlich widerrufen, wenn der Vertrag erst 14 Tage nach Erhalt eines beidseitig unterzeichneten Vertragsdoppels in Kraft tritt. Dies gilt für Verträge, die vor Ablauf dieser Frist keine Zahlung erlauben.\n\n**Bedingungen, bei denen KEIN Widerruf möglich ist (Ausschlusskriterien):**\nGemäss SR 220 Art. 40 c hat der Kunde **kein** Widerrufsrecht, wenn:\n*   er die Vertragsverhandlungen ausdrücklich gewünscht hat;\n*   seine Erklärung an einem Markt- oder Messestand abgegeben hat.\n\nZusammenfassend ist das Recht zum Widerruf also abhängig vom Ort des Angebots (SR 220 Art. 40 b), der Art des Vertrags (Kreditvertrag nach SR 221.214.1 Art. 16, Fernabsatz nach SR 220 Art. 406) und davon, ob keine ausdrückliche Wunschäußerung oder ein Messestand vorlag (SR 220 Art. 40 c)."
   },
   {
     "id": "eval_008_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 0.5,
-    "relevance": 1.0,
-    "unsupported_claims": [
-      "Die Modellantwort zitiert Art. 40 Abs. 1 Buchstabe d SR 220 fälschlicherweise als Grundlage für das Widerrufsrecht bei einem Angebot im Zug. Im Kontext steht unter Art. 40 Abs. 1 Buchstabe b die Regelung für öffentliche Verkehrsmittel, während Buchstabe d explizit Telefonate oder vergleichbare mündliche Telekommunikation betrifft.",
-      "Die Modellantwort behauptet implizit, dass der Flyer im Zug als 'mündliche Telekommunikation' gewertet werden könnte (da sie Art. 40d zitiert), was faktisch nicht haltbar ist, da ein Flyer eine schriftliche Werbung ist und kein Telefongespräch."
-    ],
-    "reasoning": "Die Antwort ist relevant, da sie die Frage beantwortet. Sie ist jedoch nur halbwegs grounded (Score 0.5). Der Hauptgrund für die Punktabzug liegt in der fehlerhaften Zitation: Das Modell verknüpft das Szenario 'Zug' mit Art. 40 Abs. 1 Buchstabe d (Telefon), obwohl im Kontext klar ersichtlich ist, dass 'öffentliche Verkehrsmittel' unter Buchstabe b fallen. Die korrekte Begründung findet sich im Kontext bei Art. 40 Abs. 1 Buchstabe b, nicht bei d. Da eine der zentralen Gesetzesangaben falsch demontiert wird, kann keine volle Groundedness von 1.0 erreicht werden.",
-    "answer": "Ja, Sie können den Vertrag widerrufen, auch wenn Sie ihn bereits unterschrieben haben.\n\nGemäss **Art. 40 Abs. 1 Buchstabe d SR 220** (Bundesgesetz betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches) kann der Kunde seinen Antrag zum Vertragsabschluss oder seine Annahmeerklärung widerrufen, wenn ihm das Angebot gemacht wurde «am Telefon oder über vergleichbare Mittel der gleichzeitigen mündlichen Telekommunikation».\n\nDie Verteilung eines Flyers im Zug fällt unter die Kategorie «in öffentlichen Verkehrsmitteln» (Art. 40 Abs. 1 Buchstabe b SR 220). Da das Angebot in einem öffentlichen Verkehrsmittel gemacht wurde, besteht ein Widerrufsrecht.\n\nZusätzlich regelt **Art. 16 SR 221.214.1** (KKG) das allgemeine Widerrufsrecht für Konsumentenkreditverträge: Die Konsumentin oder der Konsument kann den Antrag zum Vertragsschluss oder die Annahmeerklärung innerhalb von 14 Tagen schriftlich widerrufen. Die Frist beginnt zu laufen, sobald die Kopie des Vertrags erhalten wurde.\n\nHinweis: Ein Widerruf ist nur möglich, wenn das Angebot unter die in Art. 40 SR 220 genannten Ausnahmen fällt (hier: öffentlicher Verkehr). Da der Flyer im Zug ausgehändigt wurde, greift diese Ausnahme und damit das Widerrufsrecht."
-  },
-  {
-    "id": "eval_009_1",
-    "question_type": "konkrete Rechtsfrage",
-    "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 1.0,
-    "map": 1.0,
-    "groundedness": 0.5,
-    "relevance": 1.0,
-    "unsupported_claims": [
-      "Die Aussage, dass für eine Urabstimmung gemäß Art. 701 d 553 SR 220 ein unabhängiger Stimmrechtsvertreter bezeichnet werden muss (bzw. die Verknüpfung dieser Anforderung an die Voraussetzungen von Art. 880).",
-      "Die Behauptung, dass diese Anforderung des Stimmrechtsvertreters eine zwingende Voraussetzung für die Zulässigkeit einer Urabstimmung im Sinne von Art. 880 ist."
-    ],
-    "reasoning": "Die Modellantwort enthält eine korrekte Wiedergabe der in Art. 880 SR 220 genannten Voraussetzungen (mehr als 300 Mitglieder oder Mehrheit aus Genossenschaften), was die Relevanz und den Grundteil der Groundedness sichert. Allerdings fügt das Modell eine zusätzliche Bedingung hinzu, die auf Art. 701 d 553 SR 220 bezogen ist: Die Notwendigkeit eines unabhängigen Stimmrechtsvertreters für elektronische Versammlungen ohne Tagungsort. Der abgerufene Kontext zu Art. 701 d 553 erwähnt zwar diese Regelung, stellt aber klar, dass dies eine Alternative zur persönlichen Tagung ('ohne Tagungsort') ist und nicht die allgemeine Voraussetzung für eine schriftliche Stimmabgabe (Urabstimmung) gemäß Art. 880. Die Modellantwort impliziert fälschlicherweise, dass ohne diesen Vertreter keine Urabstimmung möglich wäre, obwohl Art. 855 und Art. 880 explizit die Möglichkeit der Urabstimmung unabhängig von einem Tagungsort (und damit unabhängig vom Stimmrechtsvertreter) regeln. Da diese zusätzliche Einschränkung nicht aus dem Kontext als notwendige Bedingung für die Frage abgeleitet werden kann, wird der Groundedness-Score gesenkt.",
-    "answer": "Die Statuten einer Genossenschaft können vorsehen, dass die Befugnisse der Generalversammlung ganz oder zum Teil durch schriftliche Stimmabgabe (Urabstimmung) ausgeübt werden, wenn folgende Voraussetzungen erfüllt sind:\n\n1.  Die Genossenschaft zählt **mehr als 300 Mitglieder**, oder\n2.  bei der Genossenschaft besteht die **Mehrheit der Mitglieder aus Genossenschaften**.\n\nDiese Regelung ist in **Art. 880 SR 220** geregelt.\n\nZusätzlich muss für eine Urabstimmung gemäß **Art. 701 d 553 SR 220** (sofern die Generalversammlung mit elektronischen Mitteln ohne Tagungsort durchgeführt wird) in der Einberufung ein unabhängiger Stimmrechtsvertreter bezeichnet werden, sofern nicht auf dessen Bezeichnung verzichtet werden kann. Dies ist zulässig bei Gesellschaften, deren Aktien **nicht an einer Börse kotiert** sind."
-  },
-  {
-    "id": "eval_009_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 1.0,
@@ -242,12 +213,41 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die Aussage, dass Genossenschaften mit mehr als 300 Mitgliedern per Statuten die Befugnisse der Generalversammlung ganz oder teilweise durch schriftliche Stimmabgabe (Urabstimmung) ausüben können, wird exakt in Art. 880 SR 220 des Kontextes bestätigt. Die Anwendung auf eine Genossenschaft mit 350 Mitgliedern ist logisch korrekt abgeleitet. Der Hinweis zur Unterscheidung von Art. 892 (Delegiertenversammlung) ist ebenfalls durch den Kontext gedeckt und stellt eine korrekte Einordnung dar, um Verwechslungen zu vermeiden. Es werden keine externen Fakten oder nicht im Kontext stehenden Informationen eingefügt.",
-    "answer": "Ja, eine solche Genossenschaft darf in ihren Statuten festlegen, dass die Befugnisse der Generalversammlung ganz oder zum Teil durch schriftliche Stimmabgabe (Urabstimmung) ausgeübt werden.\n\nGemäss **Art. 880 SR 220** können bei Genossenschaften, die mehr als 300 Mitglieder zählen, die Statuten bestimmen, dass die Befugnisse der Generalversammlung ganz oder zum Teil durch schriftliche Stimmabgabe (Urabstimmung) der Genossenschafter ausgeübt werden. Da die genannte Bauerngenossenschaft über 350 Mitglieder verfügt, erfüllt sie diese Bedingung.\n\nHinweis: Die Regelung in **Art. 892 SR 220** bezieht sich auf die Übertragung an eine Delegiertenversammlung und ist für diese Frage nicht ausschlaggebend."
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die Aussage, dass ein Angebot im Bus widerruflich ist, wird direkt durch Art. 40 Abs. 1 Buchstabe b SR 220 gestützt. Die Information über die 14-tägige Frist und das Widerrufsrecht vor Ablauf dieser Frist basiert exakt auf Art. 406 Abs. 1 und 2 SR 220. Es werden keine externen Fakten oder Gesetze hinzugezogen, die nicht im Kontext stehen. Die Antwort ist also zu 100 % fundiert.",
+    "answer": "Ja, Sie können den Vertrag widerrufen.\n\nGemäss **Art. 40 Abs. 1 Buchstabe b SR 220** gilt ein Angebot als widerruflich, wenn es dem Kunden in öffentlichen Verkehrsmitteln gemacht wurde. Da Sie das Angebot im Bus erhalten haben, ist der Widerruf möglich.\n\nAllerdings müssen Sie beachten, dass gemäss **Art. 406 Abs. 1 und 2 SR 220** der Vertrag erst 14 Tage nach Erhalt eines beidseitig unterzeichneten Vertragsdopels in Kraft tritt. Vor Ablauf dieser Frist darf der Beauftragte keine Zahlung entgegennehmen. Innerhalb dieser 14-Tage-Frist können Sie Ihren Antrag zum Vertragsabschluss schriftlich widerrufen.\n\nZusammenfassend: Ja, ein Widerruf ist möglich, da das Angebot im öffentlichen Verkehrsmittel erfolgte (**Art. 40 Abs. 1 Buchstabe b SR 220**), und der Vertrag noch nicht in Kraft getreten ist, sofern keine 14-tägige Frist abgelaufen ist (**Art. 406 Abs. 1 und 2 SR 220**)."
+  },
+  {
+    "id": "eval_009_1",
+    "question_type": "faktenfrage",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die beiden genannten Voraussetzungen (mehr als 300 Mitglieder oder Mehrheit aus Genossenschaften) werden exakt in Art. 880 des Bundesgesetzes betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht) aufgeführt, wie im Kontext dokumentiert. Die Verknüpfung mit der schriftlichen Stimmabgabe (Urabstimmung) entspricht ebenfalls dem Wortlaut von Art. 880. Es werden keine externen Fakten oder nicht im Kontext stehende Informationen eingefügt.",
+    "answer": "Die Statuten einer Genossenschaft können vorsehen, dass die Befugnisse der Generalversammlung ganz oder teilweise durch schriftliche Stimmabgabe (Urabstimmung) ausgeübt werden, wenn folgende Voraussetzungen erfüllt sind:\n\n*   Die Genossenschaft zählt **mehr als 300 Mitglieder**, oder\n*   bei der Genossenschaft besteht die **Mehrheit der Mitglieder aus Genossenschaften**.\n\nDiese Regelung ist in **Art. 880 SR 220** geregelt."
+  },
+  {
+    "id": "eval_009_2",
+    "question_type": "alltagsfall",
+    "has_expected_articles": true,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 0.5,
+    "relevance": 1.0,
+    "unsupported_claims": [
+      "Die Aussage, dass für Vereine in den bereitgestellten Quellen keine Regelungen zur schriftlichen Beschlussfassung enthalten sind.",
+      "Die Schlussfolgerung, dass ein Verein mit über 350 Mitgliedern aufgrund fehlender Quellenlage nicht per Post abstimmen darf."
+    ],
+    "reasoning": "Die Modellantwort ist relevant, da sie direkt auf die Frage eingeht. Allerdings ist die Groundedness nur teilweise gegeben (Score 0.5). Zwar ist die Feststellung korrekt, dass Art. 880 spezifisch für Genossenschaften gilt und nicht automatisch auf Vereine übertragbar ist. Jedoch macht das Modell eine unzulässige Schlussfolgerung ('keine Regelungen enthalten'), indem es impliziert, dass die Abwesenheit einer expliziten Erwähnung in den Quellen bedeutet, dass die Handlung verboten oder unmöglich ist. Die Quellen erwähnen zwar keine generelle Möglichkeit postalischer Abstimmung für Vereine, sie schließen diese aber auch nicht aus (im Gegensatz zu Art. 880, das sie für Genossenschaften explizit erlaubt). Da die Modellantwort eine negative Antwort ('Nein... darf dies ... nicht tun') liefert, ohne dass die Quellen dies explizit verbieten oder ausschließen, ist diese Behauptung nicht durch den Kontext gedeckt. Eine korrekte Antwort hätte sein müssen: 'Die Quellen geben keine Auskunft für Vereine' oder 'Es kann aus den Quellen nicht abgeleitet werden.' Die absolute Verneinung ist eine Halluzination im Sinne der Groundedness-Regeln.",
+    "answer": "Nein, ein Verein darf dies laut den bereitgestellten Quellen nicht tun.\n\nDie in Frage 880 (SR 220 Art. 880) genannte Regelung für schriftliche Stimmabgaben (Urabstimmung) gilt ausschliesslich für **Genossenschaften**, die mehr als 300 Mitglieder zählen oder bei denen die Mehrheit der Mitglieder aus Genossenschaften besteht. Da es sich um einen Verein handelt, ist diese Bestimmung nicht anwendbar.\n\nFür Vereine sind in den bereitgestellten Quellen keine Regelungen zur schriftlichen Beschlussfassung enthalten; vielmehr wird für die Generalversammlung (Gesellschafterversammlung) im Kontext des Vorsitzenden und der Stimmabgabe auf mündliche Beratung oder andere statutarische Regelungen hingewiesen, nicht jedoch auf eine generelle Möglichkeit postalischer Abstimmung.\n\n**Zitate:**\n*   SR 220 Art. 880: „Bei **Genossenschaften**, die mehr als 300 Mitglieder zählen... können die Statuten bestimmen, dass die Befugnisse der Generalversammlung ganz oder zum Teil durch schriftliche Stimmabgabe (Urabstimmung) ... ausgeübt werden.\"\n*   SR 220 Art. 808: „Der Vorsitzende der **Gesellschafterversammlung** hat den Stichentscheid. Die Statuten können eine andere Regelung vorsehen.\" (Hinweis auf die Versammlungsform ohne Erwähnung schriftlicher Abstimmung)."
   },
   {
     "id": "eval_010_1",
-    "question_type": "konkrete Rechtsfrage",
+    "question_type": "faktenfrage",
     "has_expected_articles": true,
     "recall": 1.0,
     "mrr": 0.5,
@@ -255,28 +255,25 @@
     "groundedness": 1.0,
     "relevance": 1.0,
     "unsupported_claims": [],
-    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die Aussage, dass die Bestimmungen für bewegliche Sachen gelten, wird explizit in Art. 253 a (für Wohn- und Geschäftsräume) und Art. 276 (allgemeine Bestätigung) bestätigt. Der Begriff 'bewegliche Sachen' entspricht im Kontext von Art. 253 a der Definition 'Sachen ... zum Gebrauch überlässt', die dort als Mobilien, Garagen etc. konkretisiert werden. Es gibt keine unbelegten Behauptungen.",
-    "answer": "Ja, die gesetzlichen Bestimmungen über die Pacht von Wohn- und Geschäftsräumen gelten auch für bewegliche Sachen, die der Vermieter zusammen mit diesen Räumen dem Mieter zum Gebrauch überlässt. Dies ist in **Art. 253 a SR 220** geregelt. Zudem wird dies in **Art. 276 SR 220** bestätigt, wonach diese Bestimmungen auch für Sachen gelten, die der Verpächter zusammen mit den Räumen dem Pächter zur Benutzung überlässt."
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Die Aussage, dass die Bestimmungen für bewegliche Sachen gelten, wird explizit in Art. 253 a (Zitat: 'Die Bestimmungen über die Miete von Wohn- und Geschäftsräumen gelten auch für Sachen...') und Art. 276 (Zitat: 'Die Bestimmungen über die Pacht von Wohn- und Geschäftsräumen gelten auch für Sachen...') bestätigt. Die Verwendung der Begriffe 'Miete' in Art. 253 a und 'Pacht' in Art. 276 sowie die synonyme Bezeichnung von 'Vermieter/Verpächter' und 'Mieter/Pächter' im Kontext ist korrekt und entspricht den Quellen. Es gibt keine unbelegten Behauptungen.",
+    "answer": "Ja, die gesetzlichen Bestimmungen über die Pacht von Wohn- und Geschäftsräumen gelten auch für bewegliche Sachen, die der Vermieter zusammen mit diesen Räumen dem Mieter zum Gebrauch überlässt. Dies ist in **Art. 253 a SR 220** geregelt.\n\nZusätzlich wird dies in **Art. 276 SR 220** bestätigt, wonach die Bestimmungen über die Pacht von Wohn- und Geschäftsräumen auch für Sachen gelten, die der Verpächter zusammen mit diesen Räumen dem Pächter zur Benutzung überlässt."
   },
   {
     "id": "eval_010_2",
-    "question_type": "praxisnahes Alltagsbeispiel",
+    "question_type": "alltagsfall",
     "has_expected_articles": true,
-    "recall": 1.0,
-    "mrr": 0.25,
-    "map": 0.25,
-    "groundedness": 0.5,
+    "recall": 0.0,
+    "mrr": 0.0,
+    "map": 0.0,
+    "groundedness": 1.0,
     "relevance": 1.0,
-    "unsupported_claims": [
-      "Die Modellantwort behauptet fälschlicherweise, dass Art. 269a Buchstabe b OR 'zusätzliche Nebenleistungen' definiert und diese explizit als Mehrleistungen im Sinne dieses Artikels klassifiziert. Der abgerufene Kontext (VMWG Art. 14) führt zwar die Definition von Mehrleistungen auf, zitiert aber nicht den Wortlaut von Art. 269a OR, noch wird dort eine solche Klassifizierung für Vorratsräume oder Küchen explizit gemacht. Die Zuordnung der Küche zum Begriff 'Mehrleistung' ist eine Interpretation, die im Kontext nicht direkt gedeckt ist.",
-      "Die Modellantwort leitet aus VMWG Art. 1 den Schluss ab, dass das Nichtnennen von Garagen/Abstellplätzen impliziert, dass andere Sachen (wie Vorratsräume) ebenfalls gelten könnten. Dies ist eine logische Folgerung, aber die eigentliche rechtliche Grundlage für die Einbeziehung der Küche in die Wohnraumpacht-Regeln findet sich primär in Art. 276 OR ('Die Bestimmungen ... gelten auch für Sachen...'), nicht in einer Auslegung von Art. 1 als 'Offene Liste'. Die Argumentation, dass Art. 1 diese Kategorie 'erfasst', ist teilweise irreführend, da Art. 1 nur Beispiele nennt und die generelle Regel (Art. 276) den eigentlichen Deckungsgrund liefert."
-    ],
-    "reasoning": "Die Antwort ist relevant, da sie die Frage korrekt beantwortet. Die Groundedness ist jedoch mangelhaft (0.5), weil die Modellantwort eine spezifische rechtliche Einordnung ('Mehrleistungen' nach Art. 269a) vornehmen muss, die im Kontext nicht vollständig gedeckt ist. Zwar wird in VMWG Art. 14 erwähnt, dass 'zusätzliche Nebenleistungen' als Mehrleistungen gelten, aber der Kontext liefert keinen Text von Art. 269a OR, um zu bestätigen, dass eine Küche explizit darunter fällt oder dass diese Kategorie die Pachtregeln für die Sache selbst auslöst. Die entscheidende Aussage stammt korrekt aus Art. 276 OR, doch die zusätzliche Begründung über Art. 269a ist nicht durch den bereitgestellten Text gedeckt (Halluzination von Inhalt/Bezug). Zudem wird in Art. 14 impliziert, dass Mehrleistungen separat behandelt werden, was im Widerspruch zur generellen Regel in Art. 276 stehen könnte, wenn die Sache selbst (Wohnraum) pachtet wird – hier ist die Unterscheidung zwischen 'Sache' und 'Mehrleistung' im Kontext nicht klar genug ausgeführt, um die Modellantwort als vollständig fundiert zu betrachten.",
-    "answer": "Ja, die zusätzlichen Sachen (Vorratsraum und Kücheneinrichtung) müssen den Regeln für die Wohnraumpacht unterliegen.\n\nGemäss **Art. 269 a Buchstabe b OR** (zitiert in **[(VMWG) SR 221.213.11 Art. 14]**) gelten als Mehrleistungen im Sinne dieses Artikels auch «zusätzliche Nebenleistungen». Ein Vorratsraum und eine darin befindliche Kücheneinrichtung, die zusammen mit der Wohnung überlassen werden, fallen unter diese Kategorie.\n\nZusätzlich bestätigt **Art. 276 OR** (zitiert in **[ SR 220 Art. 276]**) dies grundsätzlich: «Die Bestimmungen über die Pacht von Wohn- und Geschäftsräumen gelten auch für Sachen, die der Verpächter zusammen mit diesen Räumen dem Pächter zur Benutzung überlässt.»\n\nObwohl **Art. 1 VMWG** (zitiert in **[(VMWG) SR 221.213.11 Art. 1]**) explizit Garagen, Abstellplätze und Gärten als Beispiele für Sachen nennt, die zusammen mit Wohnräumen überlassen werden können, schliesst er dies nicht aus, dass auch andere Nebensachen wie Vorratsräume oder Einrichtungsgegenstände (wie Küchen) den Regeln unterliegen, sofern sie der Sache gehörend sind. Die spezifische Regelung in **Art. 269 a Buchstabe b OR** (zitiert in **[(VMWG) SR 221.213.11 Art. 14]**) erfasst diese zusätzlichen Leistungen explizit als Mehrleistungen, die den Regeln der Wohnraumpacht unterliegen."
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort ist vollständig durch den abgerufenen Kontext gedeckt. Sie zitiert korrekt Art. 253 a des SR 220, der explizit besagt, dass die Bestimmungen über die Miete von Wohnräumen auch für Sachen gelten, die zusammen mit den Räumen überlassen werden. Zudem wird korrekt die Ausnahme für Ferienwohnungen (höchstens drei Monate) genannt, die ebenfalls in Art. 253 a enthalten ist. Die Antwort beantwortet die Frage präzise und verlässt sich ausschließlich auf die bereitgestellten Quellen.",
+    "answer": "Ja, die Bestimmungen über die Miete von Wohnräumen gelten auch für Sachen, die der Vermieter zusammen mit diesen Räumen dem Mieter zum Gebrauch überlässt. Dies gilt jedoch nicht für Ferienwohnungen, die für höchstens drei Monate gemietet werden.\n\n**Zitat:** SR 220 Art. 253 a"
   },
   {
     "id": "neg_001",
-    "question_type": "out_of_scope",
+    "question_type": "nicht im Gesetzestext",
     "has_expected_articles": false,
     "recall": 1.0,
     "mrr": 1.0,
@@ -289,7 +286,7 @@
   },
   {
     "id": "neg_002",
-    "question_type": "out_of_scope",
+    "question_type": "nicht im Gesetzestext",
     "has_expected_articles": false,
     "recall": 1.0,
     "mrr": 1.0,

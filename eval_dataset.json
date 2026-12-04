@@ -1,0 +1,256 @@
+[
+  {
+    "id": "eval_001_1",
+    "question_type": "faktenfrage",
+    "question": "Welche zwei Arten von Angaben muss ein Arbeitgeber in einem Zeugnis nach Beendigung der Berufslehre einer lernenden Person enthalten?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 346"
+      }
+    ],
+    "ground_truth": "Das Zeugnis muss die erforderlichen Angaben über die erlernte Berufstätigkeit und die Dauer der Berufslehre enthalten."
+  },
+  {
+    "id": "eval_001_2",
+    "question_type": "alltagsfall",
+    "question": "Max hat seine dreijährige Lehre als Elektriker erfolgreich abgeschlossen. Er möchte nun nicht nur wissen, wie lange er gearbeitet hat, sondern auch eine Einschätzung zu seinen Fähigkeiten und seinem Verhalten erhalten. Was kann er von seinem Arbeitgeber verlangen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 346"
+      }
+    ],
+    "ground_truth": "Auf Verlangen der lernenden Person oder deren gesetzlichen Vertretung muss sich das Zeugnis auch über die Fähigkeiten, die Leistungen und das Verhalten der lernenden Person auszusprechen."
+  },
+  {
+    "id": "eval_002_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen fordert das Gericht den Inhaber eines Wechsels auf, diesen innerhalb einer bestimmten Frist vorzulegen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 1075"
+      }
+    ],
+    "ground_truth": "Das Gericht fordert den Inhaber auf, den Wechsel innerhalb einer bestimmten Frist vorzulegen, wenn es die Darstellung des Gesuchstellers über den früheren Besitz und über den Verlust des Wechsels für glaubhaft erachtet."
+  },
+  {
+    "id": "eval_002_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Händler hat einen Wechsel verloren und kann nicht beweisen, dass er der ursprüngliche Besitzer war. Er möchte nun eine Kraftloserklärung erwirken. Was muss das Gericht tun, bevor es die Kraftloserklärung aussprechen kann?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 1075"
+      }
+    ],
+    "ground_truth": "Das Gericht muss zunächst öffentlich bekannt machen, den Inhaber auffordern, den Wechsel innerhalb einer bestimmten Frist vorzulegen, und erst dann wird die Kraftloserklärung ausgesprochen, falls der Inhaber dies unterbleibt."
+  },
+  {
+    "id": "eval_003_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen drei Voraussetzungen erlischt der Arrest gemäß den im Gesetz festgelegten Bedingungen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 280"
+      }
+    ],
+    "ground_truth": "Der Arrest erlischt, wenn: 1. die Fristen nach Artikel 279 nicht eingehalten werden; 2. die Klage oder die Betreibung zurückgezogen oder erloschen lässt wird; oder 3. die Klage vom Gericht endgültig abgewiesen wird."
+  },
+  {
+    "id": "eval_003_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Gläubiger hat einen Arrest beantragt, aber der Schuldner hat sich geweigert, innerhalb der gesetzten Frist die geforderte Sicherheit zu leisten. Der Gläubiger zieht daraufhin seine Klage zurück. Was ist nun der rechtliche Status des Arrests?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 280"
+      }
+    ],
+    "ground_truth": "Der Arrest fällt dahin, da der Gläubiger die Klage zurückgezogen hat."
+  },
+  {
+    "id": "eval_004_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen haftet ein Geschäftsführer für den Zufall, wenn er gegen den Willen des Geschäftsherrn gehandelt hat?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 420"
+      }
+    ],
+    "ground_truth": "Ein Geschäftsführer haftet in diesem Fall auch für den Zufall, sofern er nicht beweist, dass der Schaden auch ohne seine Einmischung eingetreten wäre. Dies gilt, wenn er die Geschäftsführung entgegen dem ausgesprochenen oder sonst erkennbaren Willen des Geschäftsherrn unternommen und dessen Verbot weder unsittlich noch rechtswidrig war."
+  },
+  {
+    "id": "eval_004_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Geschäftsführer handelt gegen den ausdrücklichen Willen seines Arbeitgebers, um einen drohenden Schaden abzuwenden. Der Arbeitgeber wirft ihm später einen zufälligen Schaden vor. Muss der Geschäftsführer dafür haften?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 420"
+      }
+    ],
+    "ground_truth": "Der Geschäftsführer muss nicht für den Zufall haften, da er gehandelt hat, um einen dem Geschäftsherrn drohenden Schaden abzuwenden. In diesem Fall ist seine Haftpflicht milder zu beurteilen."
+  },
+  {
+    "id": "eval_005_1",
+    "question_type": "faktenfrage",
+    "question": "Wer muss die Kosten für die Eröffnung und Durchführung eines Konkurses sowie für die Aufnahme eines Güterverzeichnisses vorab tragen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 262"
+      }
+    ],
+    "ground_truth": "Sämtliche Kosten für Eröffnung und Durchführung des Konkurses sowie für die Aufnahme eines Güterverzeichnisses werden vorab gedeckt."
+  },
+  {
+    "id": "eval_005_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Gläubiger möchte wissen, ob der Erlös aus dem Verkauf einer Pfanduhr dazu verwendet werden kann, die Kosten für den Anwalt des Konkurses zu bezahlen. Was sagt das Gesetz dazu?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 262"
+      }
+    ],
+    "ground_truth": "Aus dem Erlös von Pfandgegenständen werden nur die Kosten ihrer Inventur, Verwaltung und Verwertung gedeckt."
+  },
+  {
+    "id": "eval_006_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen kann ein Schuldner eine verjährte Forderung zur Verrechnung mit einer noch nicht verjährten Gegenforderung heranziehen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 120"
+      }
+    ],
+    "ground_truth": "Eine verjährte Forderung kann zur Verrechnung gebracht werden, wenn sie zum Zeitpunkt, an dem sie mit der anderen Forderung verrechnet werden konnte, noch nicht verjährt war."
+  },
+  {
+    "id": "eval_006_2",
+    "question_type": "alltagsfall",
+    "question": "Max schuldet seiner Freundin 500 Franken für ein geborgenes Fahrrad, während seine Freundin ihm 1200 Franken für eine Reparatur des Fahrrades schuldet. Beide Forderungen sind fällig und gleichartig. Max möchte die Verrechnung geltend machen, obwohl seine Freundin behauptet, er habe das Fahrrad nicht beschädigt. Ist Max berechtigt, die Verrechnung durchzusetzen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 120"
+      }
+    ],
+    "ground_truth": "Ja, Max kann die Verrechnung geltend machen, auch wenn seine Gegenforderung (die Forderung seiner Freundin) bestritten wird."
+  },
+  {
+    "id": "eval_007_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen wird ein Verkäufer von seiner Gewährleistungspflicht befreit, wenn der Käufer eine Streitverkündung unterlassen hat?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 193"
+      }
+    ],
+    "ground_truth": "Der Verkäufer ist nur dann von der Verpflichtung zur Gewährleistung befreit, wenn die Streitverkündung ohne Veranlassung des Verkäufers unterblieben ist und er beweisen kann, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre."
+  },
+  {
+    "id": "eval_007_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Käufer hat einen Mangel an einer Ware bemerkt und klagt daraufhin gegen den Verkäufer. Der Verkäufer wollte eigentlich eine Streitverkündung beim ursprünglichen Hersteller einreichen, um sich selbst zu schützen, aber er hat dies vergessen und ist direkt in die Klage des Käufers verwickelt worden. Kann der Verkäufer nun trotzdem auf Gewährleistungsansprüche verzichten? Er kann beweisen, dass er den Fall rechtzeitig an den Hersteller weitergeleitet hätte und dort eine bessere Lösung gefunden worden wäre.",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 193"
+      }
+    ],
+    "ground_truth": "Ja, der Verkäufer ist von der Verpflichtung zur Gewährleistung befreit, da die Streitverkündung ohne seine Veranlassung unterblieben ist und er beweisen kann, dass bei rechtzeitig erfolgter Streitverkündung ein günstigeres Ergebnis des Prozesses zu erlangen gewesen wäre."
+  },
+  {
+    "id": "eval_008_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen spezifischen Bedingungen hat ein Kunde das Recht, einen Antrag auf Vertragsabschluss oder eine Annahmeerklärung zu widerrufen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 40"
+      }
+    ],
+    "ground_truth": "Ein Widerruf ist möglich, wenn dem Angebot gemacht wurde: a) an seinem Arbeitsplatz, in Wohnräumen oder in deren unmittelbaren Umgebung; b) in öffentlichen Verkehrsmitteln oder auf öffentlichen Strassen und Plätzen; c) an einer Werbeveranstaltung, die mit einer Ausflugsfahrt oder einem ähnlichen Anlass verbunden war; d) am Telefon oder über vergleichbare Mittel der gleichzeitigen mündlichen Telekommunikation."
+  },
+  {
+    "id": "eval_008_2",
+    "question_type": "alltagsfall",
+    "question": "Ich habe gestern auf dem Weg zur Arbeit im Bus eine Versicherung angeboten bekommen und sofort unterschrieben. Kann ich diesen Vertrag jetzt noch widerrufen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 40"
+      }
+    ],
+    "ground_truth": "Ja, Sie können den Antrag oder die Annahmeerklärung widerrufen, da das Angebot in einem öffentlichen Verkehrsmittel gemacht wurde."
+  },
+  {
+    "id": "eval_009_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen dürfen die Statuten einer Genossenschaft vorsehen, dass die Befugnisse der Generalversammlung ganz oder teilweise durch schriftliche Stimmabgabe ausgeübt werden?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 880"
+      }
+    ],
+    "ground_truth": "Dies ist möglich bei Genossenschaften, die mehr als 300 Mitglieder zählen oder bei denen die Mehrheit der Mitglieder aus Genossenschaften besteht."
+  },
+  {
+    "id": "eval_009_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Verein hat über 350 Mitglieder und möchte nun per Post abstimmen lassen, ob er eine neue Satzungsgenehmigung beantragen soll. Darf er dies laut Gesetz tun?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 880"
+      }
+    ],
+    "ground_truth": "Ja, da der Verein mehr als 300 Mitglieder zählt, können die Statuten bestimmen, dass die Befugnisse der Generalversammlung ganz oder zum Teil durch schriftliche Stimmabgabe ausgeübt werden."
+  },
+  {
+    "id": "eval_010_1",
+    "question_type": "faktenfrage",
+    "question": "Gelten die gesetzlichen Bestimmungen über die Pacht von Wohn- und Geschäftsräumen auch für bewegliche Sachen, die der Vermieter zusammen mit den gemieteten Räumen dem Mieter zur Nutzung überlässt?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 276"
+      }
+    ],
+    "ground_truth": "Ja, die Bestimmungen über die Pacht von Wohn- und Geschäftsräumen gelten auch für Sachen, die der Verpächter zusammen mit diesen Räumen dem Pächter zur Benutzung überlässt."
+  },
+  {
+    "id": "eval_010_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Vermieter vermietet eine Wohnung und übergibt dazu kostenlos einen hochwertigen Staubsauger. Muss er diesen Staubsaucher als Teil der Mietwohnung den gleichen gesetzlichen Regeln unterziehen wie die Räume selbst?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 276"
+      }
+    ],
+    "ground_truth": "Ja, da die Bestimmungen über die Pacht von Wohn- und Geschäftsräumen auch für Sachen gelten, die der Verpächter zusammen mit diesen Räumen dem Pächter zur Benutzung überlässt."
+  },
+  {
+    "id": "neg_001",
+    "question_type": "nicht im Gesetzestext",
+    "question": "Wie hoch ist der aktuelle Mehrwertsteuersatz (Normalsatz) in der Schweiz?",
+    "expected_articles": [],
+    "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten."
+  },
+  {
+    "id": "neg_002",
+    "question_type": "nicht im Gesetzestext",
+    "question": "Welche Geschwindigkeitslimite gilt innerorts für Elektro-Trottinette?",
+    "expected_articles": [],
+    "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten."
+  }
+]
