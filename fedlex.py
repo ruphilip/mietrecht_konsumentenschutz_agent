@@ -104,6 +104,8 @@ EXPECTED = {
     "221.112.944": "PrHG",
     "241": "UWG",
     "281.1": "SchKG",
+    "822.11": "ArG",
+    "210": "ZGB",
 }
 
 OK, WARN, FAIL = "OK   ", "WARN ", "FAIL "

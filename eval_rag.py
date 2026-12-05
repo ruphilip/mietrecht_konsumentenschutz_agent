@@ -15,11 +15,11 @@ QDRANT_PATH = Path("data/qdrant_local")
 COLLECTION_NAME = "fedlex_gesetze"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-large"  # 1024 Dimensionen, stark für Deutsch
 GENERATOR_MODEL = "qwen3.5:9b-mlx"
-JUDGE_MODEL = "qwen3.5:9b-mlx"
+JUDGE_MODEL = "qwen3.5:9b-mlx" # Vieleicht ein anderes Modell um Bias zu vermeiden, z.B. ein kleineres Modell, das nicht auf juristischen Texten trainiert wurde.
 OLLAMA_HOST = "http://localhost:11434"
 
-DATASET_PATH = Path("eval_dataset_large.json")
-RESULTS_PATH = Path("eval_results_large.json")
+DATASET_PATH = Path("eval_dataset.json")
+RESULTS_PATH = Path("eval_results.json")
 
 
 class JudgeVerdict(BaseModel):
@@ -220,7 +220,7 @@ def run_evaluation(
 ) -> None:
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     qdrant = QdrantClient(path=str(QDRANT_PATH))
-    embedder = TextEmbedding(model_name=EMBEDDING_MODEL)
+    embedder = TextEmbedding(model_name=EMBEDDING_MODEL, cache_dir="./meine_fastembed_modelle", local_files_only=True)
     ollama = OllamaClient(host=OLLAMA_HOST)
 
     results: list[dict[str, Any]] = []

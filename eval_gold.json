@@ -1,272 +1,334 @@
 [
   {
     "id": "lab_001",
+    "question_type": "Arbeitsrecht",
     "question": "Muss ich Überstunden machen, wenn mein Chef das verlangt?",
-    "question_original": "Kann ein Arbeitnehmer dazu verpflichtet werden, Überstunden zu leisten?",
-    "reference_answer": "Ja. Notwendige Überstunden sind zu leisten, soweit der Arbeitnehmer sie leisten kann und sie ihm nach Treu und Glauben zugemutet werden können.",
-    "gold_refs": "OR Art. 321c Abs. 1",
-    "gold_chunk_ids": ["OR-321c-1"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321c"
+      }
+    ],
+    "ground_truth": "Ja. Notwendige Überstunden sind zu leisten, soweit der Arbeitnehmer sie leisten kann und sie ihm nach Treu und Glauben zugemutet werden können."
   },
   {
     "id": "lab_002",
+    "question_type": "Arbeitsrecht",
     "question": "Paul hat letzten Monat Überstunden gemacht und möchte sie als freie Tage beziehen. Sein Chef will sie aber lieber auszahlen. Abgemacht haben sie dazu nichts. Kann Paul auf die Freizeit bestehen?",
-    "question_original": "Paul hat im vergangenen Monat Überstunden geleistet und möchte diese durch Freizeit kompensieren. Eine Vereinbarung über Freizeitkompensation besteht nicht. Der Arbeitgeber lehnt sie ab und will auszahlen. Kann Paul nach Art. 321c Abs. 2 OR einseitig Freizeitkompensation verlangen?",
-    "reference_answer": "Nein. Freizeitkompensation setzt das Einverständnis des Arbeitnehmers und des Arbeitgebers voraus. Ohne entsprechende Vereinbarung kann Paul sie nicht einseitig verlangen.",
-    "gold_refs": "OR Art. 321c Abs. 2",
-    "gold_chunk_ids": ["OR-321c-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321c"
+      }
+    ],
+    "ground_truth": "Nein. Freizeitkompensation setzt das Einverständnis des Arbeitnehmers und des Arbeitgebers voraus. Ohne entsprechende Vereinbarung kann Paul sie nicht einseitig verlangen."
   },
   {
     "id": "ren_001",
+    "question_type": "Mietrecht",
     "question": "Beim Einzug merke ich, dass der Parkettboden kaputt ist. Beim Auszug des Vormieters wurde ein Protokoll geschrieben. Kann ich verlangen, dass mir der Vermieter dieses Protokoll zeigt?",
-    "question_original": "Bei der Übergabe von Annas neuer Mietwohnung fällt ihr ein beschädigter Parkettboden auf. Bei der Rückgabe durch den Vormieter wurde ein Rückgabeprotokoll erstellt. Kann Anna bei der Übergabe verlangen, dass der Vermieter ihr dieses Protokoll zur Einsicht vorlegt?",
-    "reference_answer": "Ja. Wurde beim vorangegangenen Mietverhältnis ein Rückgabeprotokoll erstellt, muss der Vermieter es dem neuen Mieter auf dessen Verlangen bei der Übergabe zur Einsicht vorlegen.",
-    "gold_refs": "OR Art. 256a Abs. 1",
-    "gold_chunk_ids": ["OR-256a-1"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 256a"
+      }
+    ],
+    "ground_truth": "Ja. Wurde beim vorangegangenen Mietverhältnis ein Rückgabeprotokoll erstellt, muss der Vermieter es dem neuen Mieter auf dessen Verlangen bei der Übergabe zur Einsicht vorlegen."
   },
   {
     "id": "ren_002",
+    "question_type": "Mietrecht",
     "question": "In meiner Mietwohnung tropft ein Wasserrohr. Muss ich die Handwerker vom Vermieter reinlassen, damit sie das reparieren?",
-    "question_original": "Muss der Mieter die zur Behebung eines Wasserrohrlecks notwendigen Reparaturarbeiten des Vermieters dulden?",
-    "reference_answer": "Ja, der Mieter muss Arbeiten an der Sache dulden, wenn sie zur Beseitigung von Mängeln oder zur Behebung oder Vermeidung von Schäden notwendig sind.",
-    "gold_refs": "OR Art. 257h Abs. 1",
-    "gold_chunk_ids": ["OR-257h-1"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257h"
+      }
+    ],
+    "ground_truth": "Ja, der Mieter muss Arbeiten an der Sache dulden, wenn sie zur Beseitigung von Mängeln oder zur Behebung oder Vermeidung von Schäden notwendig sind."
   },
   {
     "id": "ren_003",
+    "question_type": "Mietrecht",
     "question": "Mein Vermieter will das Haus verkaufen und möchte mit möglichen Käufern meine Wohnung anschauen. Muss ich das erlauben und worauf muss er dabei achten?",
-    "question_original": "Der Vermieter möchte die Mietwohnung mit potenziellen Käufern besichtigen, weil er das Haus verkaufen will. Muss der Mieter eine solche Besichtigung dulden und unter welchen Voraussetzungen?",
-    "reference_answer": "Der Mieter muss eine für den Verkauf notwendige Besichtigung gestatten. Der Vermieter muss sie rechtzeitig ankündigen und auf die Interessen des Mieters Rücksicht nehmen.",
-    "gold_refs": "OR Art. 257h Abs. 2 und 3",
-    "gold_chunk_ids": ["OR-257h-2", "OR-257h-3"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257h"
+      }
+    ],
+    "ground_truth": "Der Mieter muss eine für den Verkauf notwendige Besichtigung gestatten. Der Vermieter muss sie rechtzeitig ankündigen und auf die Interessen des Mieters Rücksicht nehmen."
   },
   {
     "id": "ren_004",
+    "question_type": "Mietrecht",
     "question": "Unser Vermieter sagt uns am Donnerstag, dass am Montag ein alter Schaden im Bad repariert wird, der aber nicht gefährlich ist. Die Bauarbeiten dauern zwei Wochen und wir können die Wohnung kaum normal nutzen. Muss ich das so akzeptieren? Kann ich weniger Miete zahlen und für wie lange? Und was ist, wenn durch den Schaden etwas von mir kaputtgegangen ist?",
-    "question_original": "Der Vermieter kündigt am Donnerstag für den folgenden Montag notwendige Arbeiten zur Behebung eines dem Vermieter seit Längerem bekannten Badezimmermangels an. Eine akute Gefahr besteht nicht. Die Arbeiten dauern zwei Wochen und schränken den vertragsgemässen Gebrauch der Wohnung stark ein. Welche Pflichten gelten nach Art. 257h OR für die Ankündigung und Durchführung? Welche Ansprüche können dem Mieter nach Art. 259d und 259e OR wegen der Gebrauchsbeeinträchtigung und eines durch den Mangel verursachten Schadens zustehen? Für welchen Zeitraum kann eine Mietzinsherabsetzung verlangt werden?",
-    "reference_answer": "Notwendige Arbeiten zur Mängelbehebung muss der Mieter grundsätzlich dulden. Der Vermieter muss sie rechtzeitig ankündigen und die Interessen des Mieters berücksichtigen. Ob die konkrete Ankündigung rechtzeitig ist, hängt von den Umständen ab. Bei beeinträchtigtem oder vermindertem vertragsgemässem Gebrauch kann der Mieter eine verhältnismässige Mietzinsherabsetzung vom Zeitpunkt verlangen, in dem der Vermieter vom Mangel erfahren hat, bis zu dessen Behebung. Für einen durch den Mangel verursachten Schaden schuldet der Vermieter Schadenersatz, sofern er nicht beweist, dass ihn kein Verschulden trifft.",
-    "gold_refs": "OR Art. 257h Abs. 1 und 3; Art. 259d; Art. 259e",
-    "gold_chunk_ids": ["OR-257h-1", "OR-257h-3", "OR-259d", "OR-259e"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257h"
+      },
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 259d"
+      },
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 259e"
+      }
+    ],
+    "ground_truth": "Notwendige Arbeiten zur Mängelbehebung muss der Mieter grundsätzlich dulden. Der Vermieter muss sie rechtzeitig ankündigen und die Interessen des Mieters berücksichtigen. Ob die konkrete Ankündigung rechtzeitig ist, hängt von den Umständen ab. Bei beeinträchtigtem oder vermindertem vertragsgemässem Gebrauch kann der Mieter eine verhältnismässige Mietzinsherabsetzung vom Zeitpunkt verlangen, in dem der Vermieter vom Mangel erfahren hat, bis zu dessen Behebung. Für einen durch den Mangel verursachten Schaden schuldet der Vermieter Schadenersatz, sofern er nicht beweist, dass ihn kein Verschulden trifft."
   },
   {
     "id": "ren_005",
+    "question_type": "Mietrecht",
     "question": "Ich habe meine Wohnung gekündigt. Muss ich neue Interessenten in die Wohnung lassen, damit sie sie anschauen können?",
-    "question_original": "Muss der Mieter nach Art. 257h Abs. 2 OR eine Besichtigung der Wohnung zur Wiedervermietung nach der Kündigung gestatten und welche Voraussetzung nennt dieser Absatz?",
-    "reference_answer": "Ja, sofern dies für die Wiedervermietung notwendig ist.",
-    "gold_refs": "OR Art. 257h Abs. 2",
-    "gold_chunk_ids": ["OR-257h-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257h"
+      }
+    ],
+    "ground_truth": "Ja, sofern dies für die Wiedervermietung notwendig ist."
   },
   {
     "id": "lab_003",
+    "question_type": "Arbeitsrecht",
     "question": "In meinem Arbeitsvertrag steht kein Lohn und für meine Branche gibt es keine besonderen Lohnregeln. Wie viel Lohn muss mir mein Chef zahlen?",
-    "question_original": "Ein privatrechtlicher Arbeitsvertrag enthält keine Lohnhöhe. Es gibt weder einen anwendbaren Normalarbeitsvertrag noch einen Gesamtarbeitsvertrag. Welchen Lohn schuldet der Arbeitgeber nach Art. 322 Abs. 1 OR?",
-    "reference_answer": "Der Arbeitgeber schuldet den für die betreffende Arbeit üblichen Lohn. Das Fehlen einer vereinbarten Lohnhöhe beseitigt die Lohnpflicht nicht.",
-    "gold_refs": "OR Art. 322 Abs. 1",
-    "gold_chunk_ids": ["OR-322-1"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 322"
+      }
+    ],
+    "ground_truth": "Der Arbeitgeber schuldet den für die betreffende Arbeit üblichen Lohn. Das Fehlen einer vereinbarten Lohnhöhe beseitigt die Lohnpflicht nicht."
   },
   {
     "id": "lab_004",
+    "question_type": "Arbeitsrecht",
     "question": "Ich muss für einen Kundentermin ein Zugbillett kaufen. Im Arbeitsvertrag steht, dass ich solche Spesen selbst zahlen muss. Gilt das überhaupt, oder muss der Chef das übernehmen?",
-    "question_original": "Eine Arbeitnehmerin muss für einen dienstlich notwendigen Kundentermin Zugbillette kaufen. Der Arbeitsvertrag bestimmt, dass sie solche notwendigen Auslagen selbst trägt. Ist diese Abrede nach Art. 327a OR gültig und wer trägt die Auslagen?",
-    "reference_answer": "Nein. Der Arbeitgeber muss die durch die Ausführung der Arbeit notwendig entstehenden Auslagen ersetzen. Die Abrede, wonach die Arbeitnehmerin diese selbst trägt, ist nichtig.",
-    "gold_refs": "OR Art. 327a",
-    "gold_chunk_ids": ["OR-327a-1", "OR-327a-2", "OR-327a-3"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 327a"
+      }
+    ],
+    "ground_truth": "Nein. Der Arbeitgeber muss die durch die Ausführung der Arbeit notwendig entstehenden Auslagen ersetzen. Die Abrede, wonach die Arbeitnehmerin diese selbst trägt, ist nichtig."
   },
   {
     "id": "lab_005",
+    "question_type": "Arbeitsrecht",
     "question": "Ich bin 19 und arbeite ein ganzes Jahr in einer Firma. Im Vertrag steht nichts zu zusätzlichen Ferientagen. Wie viele Wochen Ferien stehen mir mindestens zu?",
-    "question_original": "Eine 19-jährige Arbeitnehmerin arbeitet während eines vollständigen Dienstjahres. Vertrag, NAV und GAV gewähren keine zusätzlichen Ferien. Wie viele Wochen Ferien muss ihr der Arbeitgeber nach Art. 329a Abs. 1 OR mindestens gewähren?",
-    "reference_answer": "Mindestens fünf Wochen. Für Arbeitnehmerinnen und Arbeitnehmer bis zum vollendeten 20. Altersjahr beträgt der gesetzliche Mindestanspruch fünf Wochen pro Dienstjahr.",
-    "gold_refs": "OR Art. 329a Abs. 1",
-    "gold_chunk_ids": ["OR-329a-1"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 329a"
+      }
+    ],
+    "ground_truth": "Mindestens fünf Wochen. Für Arbeitnehmerinnen und Arbeitnehmer bis zum vollendeten 20. Altersjahr beträgt der gesetzliche Mindestanspruch fünf Wochen pro Dienstjahr."
   },
   {
     "id": "lab_006",
+    "question_type": "Arbeitsrecht",
     "question": "Ich möchte von meinem Chef nur eine einfache Bestätigung, wie lange und als was ich dort arbeite. Darf er trotzdem meine Leistung und mein Verhalten darin bewerten?",
-    "question_original": "Ein Arbeitnehmer verlangt während des laufenden Arbeitsverhältnisses ausdrücklich nur eine Arbeitsbestätigung mit Art und Dauer der Anstellung. Darf der Arbeitgeber nach Art. 330a OR darauf bestehen, auch Leistung und Verhalten aufzunehmen?",
-    "reference_answer": "Nein. Auf besonderes Verlangen des Arbeitnehmers muss sich das Zeugnis auf Art und Dauer des Arbeitsverhältnisses beschränken. Dieser Anspruch besteht auch während des Arbeitsverhältnisses.",
-    "gold_refs": "OR Art. 330a",
-    "gold_chunk_ids": ["OR-330a-1", "OR-330a-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 330a"
+      }
+    ],
+    "ground_truth": "Nein. Auf besonderes Verlangen des Arbeitnehmers muss sich das Zeugnis auf Art und Dauer des Arbeitsverhältnisses beschränken. Dieser Anspruch besteht auch während des Arbeitsverhältnisses."
   },
   {
     "id": "lab_007",
+    "question_type": "Arbeitsrecht",
     "question": "Mir ist bei der Arbeit aus Versehen ein Gerät der Firma kaputtgegangen. Muss ich den Schaden bezahlen und wovon hängt das ab?",
-    "question_original": "Ein Arbeitnehmer beschädigt bei der Arbeit fahrlässig ein Gerät des Arbeitgebers. Welche Regel zur Verantwortlichkeit enthält Art. 321e OR und welche Umstände bestimmen das Mass seiner Sorgfalt?",
-    "reference_answer": "Der Arbeitnehmer ist für den absichtlich oder fahrlässig zugefügten Schaden verantwortlich. Das Sorgfaltsmass richtet sich nach dem einzelnen Arbeitsverhältnis. Zu berücksichtigen sind das Berufsrisiko, der für die Arbeit verlangte Bildungsgrad oder die verlangten Fachkenntnisse sowie die Fähigkeiten und Eigenschaften, die der Arbeitgeber kannte oder hätte kennen müssen.",
-    "gold_refs": "OR Art. 321e",
-    "gold_chunk_ids": ["OR-321e-1", "OR-321e-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321e"
+      }
+    ],
+    "ground_truth": "Der Arbeitnehmer ist für den absichtlich oder fahrlässig zugefügten Schaden verantwortlich. Das Sorgfaltsmass richtet sich nach dem einzelnen Arbeitsverhältnis. Zu berücksichtigen sind das Berufsrisiko, der für die Arbeit verlangte Bildungsgrad oder die verlangten Fachkenntnisse sowie die Fähigkeiten und Eigenschaften, die der Arbeitgeber kannte oder hätte kennen müssen."
   },
   {
     "id": "ren_006",
+    "question_type": "Mietrecht",
     "question": "Meine Wohnung kostet 1800 Franken im Monat. Der Vermieter will 7200 Franken Kaution in bar. Wie viel darf er höchstens verlangen und wo muss das Geld hin?",
-    "question_original": "Für eine Wohnung mit einem monatlichen Mietzins von 1800 Franken verlangt der Vermieter eine Barkaution von 7200 Franken. Welcher Höchstbetrag ist nach Art. 257e OR zulässig und wie muss die Geldsicherheit hinterlegt werden?",
-    "reference_answer": "Zulässig sind höchstens drei Monatszinse, also 5400 Franken. Der Vermieter muss die Geldsicherheit bei einer Bank auf einem Sparkonto hinterlegen, das auf den Namen des Mieters lautet.",
-    "gold_refs": "OR Art. 257e",
-    "gold_chunk_ids": ["OR-257e-1", "OR-257e-2", "OR-257e-3", "OR-257e-4"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257e"
+      }
+    ],
+    "ground_truth": "Zulässig sind höchstens drei Monatszinse, also 5400 Franken. Der Vermieter muss die Geldsicherheit bei einer Bank auf einem Sparkonto hinterlegen, das auf den Namen des Mieters lautet."
   },
   {
     "id": "ren_007",
+    "question_type": "Mietrecht",
     "question": "Ich bin mit der Miete im Rückstand. Was muss der Vermieter tun, bevor er mir kündigen darf, und wie schnell muss ich dann ausziehen?",
-    "question_original": "Nach Übernahme der Wohnung ist ein Mieter mit fälligem Mietzins im Rückstand. Welche Zahlungsfrist und welche Androhung muss der Vermieter nach Art. 257d OR zunächst schriftlich setzen? Mit welcher Frist und auf welchen Termin kann er kündigen, wenn keine Zahlung erfolgt?",
-    "reference_answer": "Der Vermieter muss schriftlich eine Zahlungsfrist von mindestens 30 Tagen setzen und die Kündigung bei unbenütztem Ablauf androhen. Erfolgt keine Zahlung, kann er mit einer Frist von mindestens 30 Tagen auf Ende eines Monats kündigen.",
-    "gold_refs": "OR Art. 257d",
-    "gold_chunk_ids": ["OR-257d-1", "OR-257d-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257d"
+      }
+    ],
+    "ground_truth": "Der Vermieter muss schriftlich eine Zahlungsfrist von mindestens 30 Tagen setzen und die Kündigung bei unbenütztem Ablauf androhen. Erfolgt keine Zahlung, kann er mit einer Frist von mindestens 30 Tagen auf Ende eines Monats kündigen."
   },
   {
     "id": "ren_008",
+    "question_type": "Mietrecht",
     "question": "Ich will meine Wohnung untervermieten und habe dem Vermieter alle Infos dazu gegeben. Die Bedingungen sind fair und er hat keine Nachteile dadurch. Darf er trotzdem Nein sagen, einfach weil er Untermiete generell nicht mag?",
-    "question_original": "Ein Wohnungsmieter legt die Bedingungen einer geplanten Untermiete vollständig offen. Diese sind im Vergleich zum Hauptmietvertrag nicht missbräuchlich und dem Vermieter entstehen keine wesentlichen Nachteile. Darf der Vermieter die Zustimmung nach Art. 262 Abs. 2 OR allein deshalb verweigern, weil er Untermieten grundsätzlich ablehnt?",
-    "reference_answer": "Nein. Art. 262 Abs. 2 OR lässt eine Verweigerung nur bei verweigerter Bekanntgabe der Bedingungen, missbräuchlichen Bedingungen oder wesentlichen Nachteilen für den Vermieter zu. Keiner dieser Gründe liegt im Sachverhalt vor. Eine grundsätzliche Ablehnung allein genügt daher nicht.",
-    "gold_refs": "OR Art. 262 Abs. 2",
-    "gold_chunk_ids": ["OR-262-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 262"
+      }
+    ],
+    "ground_truth": "Nein. Art. 262 Abs. 2 OR lässt eine Verweigerung nur bei verweigerter Bekanntgabe der Bedingungen, missbräuchlichen Bedingungen oder wesentlichen Nachteilen für den Vermieter zu. Keiner dieser Gründe liegt im Sachverhalt vor. Eine grundsätzliche Ablehnung allein genügt daher nicht."
   },
   {
     "id": "ren_009",
+    "question_type": "Mietrecht",
     "question": "Ich möchte früher aus der Wohnung ausziehen und habe einen passenden Nachmieter gefunden, der genug verdient und den Vertrag genau so übernimmt. Reicht diese eine Person, oder muss ich drei Leute vorschlagen?",
-    "question_original": "Eine Mieterin gibt die Wohnung vor dem vertraglichen Kündigungstermin zurück. Sie schlägt einen für den Vermieter zumutbaren und zahlungsfähigen Ersatzmieter vor, der den Vertrag zu denselben Bedingungen übernehmen will. Genügt nach Art. 264 Abs. 1 OR ein solcher Ersatzmieter für die Befreiung von ihren Verpflichtungen oder muss sie drei Personen vorschlagen?",
-    "reference_answer": "Ein geeigneter Ersatzmieter genügt. Er muss für den Vermieter zumutbar und zahlungsfähig sein sowie den Mietvertrag zu denselben Bedingungen übernehmen wollen. Das Gesetz verlangt nicht drei Vorschläge.",
-    "gold_refs": "OR Art. 264 Abs. 1",
-    "gold_chunk_ids": ["OR-264-1"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 264"
+      }
+    ],
+    "ground_truth": "Ein geeigneter Ersatzmieter genügt. Er muss für den Vermieter zumutbar und zahlungsfähig sein sowie den Mietvertrag zu denselben Bedingungen übernehmen wollen. Das Gesetz verlangt nicht drei Vorschläge."
   },
   {
     "id": "ren_010",
+    "question_type": "Mietrecht",
     "question": "Wie muss ein Vermieter den Mietvertrag für einen Laden oder ein Büro kündigen, und was muss auf der Kündigung stehen?",
-    "question_original": "Ein Vermieter will einen Geschäftsraummietvertrag ordentlich kündigen. Welche Form verlangt Art. 266l OR für seine Kündigung und welchen Hinweis muss das verwendete Formular enthalten?",
-    "reference_answer": "Die Kündigung muss schriftlich auf einem vom Kanton genehmigten Formular erfolgen. Das Formular muss angeben, wie der Mieter die Kündigung anfechten oder eine Erstreckung des Mietverhältnisses verlangen kann.",
-    "gold_refs": "OR Art. 266l",
-    "gold_chunk_ids": ["OR-266l-1", "OR-266l-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 266l"
+      }
+    ],
+    "ground_truth": "Die Kündigung muss schriftlich auf einem vom Kanton genehmigten Formular erfolgen. Das Formular muss angeben, wie der Mieter die Kündigung anfechten oder eine Erstreckung des Mietverhältnisses verlangen kann."
   },
   {
     "id": "lab_008",
+    "question_type": "Arbeitsrecht",
     "question": "Darf ich einfach einen Kollegen schicken, um meine Arbeit zu erledigen, wenn wir keine Vertretung abgemacht haben?",
-    "question_original": "Ein Arbeitnehmer möchte seine vertraglich übernommene Arbeit eigenmächtig durch einen Bekannten erledigen lassen. Eine Vertretung wurde nicht vereinbart und ergibt sich auch nicht aus den Umständen. Darf er dies nach Schweizer Arbeitsvertragsrecht?",
-    "reference_answer": "Nein. Der Arbeitnehmer muss die vertraglich übernommene Arbeit grundsätzlich persönlich leisten. Eine abweichende Vereinbarung oder Ausnahme aufgrund der Umstände liegt hier nicht vor.",
-    "gold_refs": "OR Art. 321",
-    "gold_chunk_ids": ["OR-321"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321"
+      }
+    ],
+    "ground_truth": "Nein. Der Arbeitnehmer muss die vertraglich übernommene Arbeit grundsätzlich persönlich leisten. Eine abweichende Vereinbarung oder Ausnahme aufgrund der Umstände liegt hier nicht vor."
   },
   {
     "id": "lab_009",
+    "question_type": "Arbeitsrecht",
     "question": "Ein Kunde gibt mir während meiner Arbeit Geld für meinen Arbeitgeber. Was muss ich damit machen?",
-    "question_original": "Ein Arbeitnehmer erhält bei seiner vertraglichen Tätigkeit für den Arbeitgeber von einem Kunden einen Geldbetrag. Welche Pflichten bestehen nach Art. 321b Abs. 1 OR gegenüber dem Arbeitgeber?",
-    "reference_answer": "Er muss über den erhaltenen Betrag Rechenschaft ablegen und ihn dem Arbeitgeber sofort herausgeben.",
-    "gold_refs": "OR Art. 321b Abs. 1",
-    "gold_chunk_ids": ["OR-321b-1"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321b"
+      }
+    ],
+    "ground_truth": "Er muss über den erhaltenen Betrag Rechenschaft ablegen und ihn dem Arbeitgeber sofort herausgeben."
   },
   {
     "id": "lab_010",
+    "question_type": "Arbeitsrecht",
     "question": "Was darf mir mein Chef bei der Arbeit vorschreiben, und muss ich mich daran halten?",
-    "question_original": "Welche Bereiche dürfen allgemeine Anordnungen und besondere Weisungen des Arbeitgebers nach Art. 321d OR betreffen und nach welchem Grundsatz hat der Arbeitnehmer sie zu befolgen?",
-    "reference_answer": "Sie dürfen die Ausführung der Arbeit und das Verhalten im Betrieb oder Haushalt betreffen. Der Arbeitnehmer hat sie nach Treu und Glauben zu befolgen.",
-    "gold_refs": "OR Art. 321d Abs. 1 und 2",
-    "gold_chunk_ids": ["OR-321d-1", "OR-321d-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 321d"
+      }
+    ],
+    "ground_truth": "Sie dürfen die Ausführung der Arbeit und das Verhalten im Betrieb oder Haushalt betreffen. Der Arbeitnehmer hat sie nach Treu und Glauben zu befolgen."
   },
   {
     "id": "lab_011",
+    "question_type": "Arbeitsrecht",
     "question": "Ich will arbeiten, aber mein Chef hat gerade keine Arbeit für mich. Bekomme ich trotzdem meinen Lohn, muss ich die Zeit später nacharbeiten, und was passiert, wenn ich in dieser Zeit woanders Geld verdiene?",
-    "question_original": "Ein arbeitsbereiter Arbeitnehmer kann wegen Annahmeverzugs des Arbeitgebers nicht arbeiten. Bleibt der Lohn nach Art. 324 OR geschuldet und muss er die ausgefallene Arbeit nachleisten? Wie ist ein währenddessen durch anderweitige Arbeit erzielter Verdienst zu behandeln?",
-    "reference_answer": "Der Arbeitgeber bleibt zur Lohnzahlung verpflichtet. Der Arbeitnehmer muss die ausgefallene Arbeit nicht nachleisten. Den Verdienst aus anderweitiger Arbeit muss er sich auf den Lohn anrechnen lassen.",
-    "gold_refs": "OR Art. 324 Abs. 1 und 2",
-    "gold_chunk_ids": ["OR-324-1", "OR-324-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 324"
+      }
+    ],
+    "ground_truth": "Der Arbeitgeber bleibt zur Lohnzahlung verpflichtet. Der Arbeitnehmer muss die ausgefallene Arbeit nicht nachleisten. Den Verdienst aus anderweitiger Arbeit muss er sich auf den Lohn anrechnen lassen."
   },
   {
     "id": "lab_012",
+    "question_type": "Arbeitsrecht",
     "question": "Ich arbeite Vollzeit mit einem festen Monatslohn. Kann ich dieses Jahr auf meine Ferien verzichten und mir stattdessen das Geld auszahlen lassen?",
-    "question_original": "Eine regelmässig vollzeitbeschäftigte Arbeitnehmerin mit festem Monatslohn will während des laufenden Arbeitsverhältnisses auf ihre Ferien verzichten und stattdessen Geld erhalten. Darf der Arbeitgeber die Ferien nach Art. 329d Abs. 2 OR auf diese Weise abgelten?",
-    "reference_answer": "Nein. Während des Arbeitsverhältnisses dürfen Ferien nicht durch Geldleistungen oder andere Vergünstigungen abgegolten werden.",
-    "gold_refs": "OR Art. 329d Abs. 2",
-    "gold_chunk_ids": ["OR-329d-2"],
-    "topic": "Arbeitsrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 329d"
+      }
+    ],
+    "ground_truth": "Nein. Während des Arbeitsverhältnisses dürfen Ferien nicht durch Geldleistungen oder andere Vergünstigungen abgegolten werden."
   },
   {
     "id": "ren_011",
+    "question_type": "Mietrecht",
     "question": "Mein Vermieter will plötzlich extra Geld für die Nebenkosten, obwohl im Mietvertrag nichts davon steht. Muss ich das zahlen?",
-    "question_original": "Ein Vermieter verlangt zusätzlich zum vereinbarten Mietzins die Bezahlung von Nebenkosten. Eine besondere Vereinbarung über diese Nebenkosten fehlt. Muss der Mieter sie nach Art. 257a Abs. 2 OR zusätzlich bezahlen?",
-    "reference_answer": "Nein. Der Mieter muss Nebenkosten nur bezahlen, wenn er dies mit dem Vermieter besonders vereinbart hat. Ohne eine solche Vereinbarung besteht die zusätzliche Zahlungspflicht nicht.",
-    "gold_refs": "OR Art. 257a Abs. 2",
-    "gold_chunk_ids": ["OR-257a-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257a"
+      }
+    ],
+    "ground_truth": "Nein. Der Mieter muss Nebenkosten nur bezahlen, wenn er dies mit dem Vermieter besonders vereinbart hat. Ohne eine solche Vereinbarung besteht die zusätzliche Zahlungspflicht nicht."
   },
   {
     "id": "ren_012",
+    "question_type": "Mietrecht",
     "question": "Ich will die Originalrechnungen zu meiner Nebenkostenabrechnung sehen. Der Vermieter meint, eine grobe Übersicht müsse reichen. Darf ich die Rechnungen verlangen?",
-    "question_original": "Eine Wohnungsmieterin verlangt Einsicht in die Belege zur Nebenkostenabrechnung. Der Vermieter verweigert dies mit der Begründung, die Zusammenfassung der Kosten müsse genügen. Hat sie nach Schweizer Mietrecht Anspruch auf Belegeinsicht?",
-    "reference_answer": "Ja. Der Vermieter muss ihr auf Verlangen Einsicht in die Belege gewähren. Eine blosse Zusammenfassung ersetzt dieses Einsichtsrecht nicht.",
-    "gold_refs": "OR Art. 257b Abs. 2",
-    "gold_chunk_ids": ["OR-257b-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 257b"
+      }
+    ],
+    "ground_truth": "Ja. Der Vermieter muss ihr auf Verlangen Einsicht in die Belege gewähren. Eine blosse Zusammenfassung ersetzt dieses Einsichtsrecht nicht."
   },
   {
     "id": "ren_013",
+    "question_type": "Mietrecht",
     "question": "In meiner Mietwohnung gibt es ein kleines Problem, das man durch einfaches Putzen beheben kann. Wer muss das machen und wer zahlt dafür?",
-    "question_original": "Ein Mangel an einer Mietwohnung lässt sich durch eine kleine Reinigung beheben, die für den gewöhnlichen Unterhalt erforderlich ist. Was bestimmt Art. 259 OR darüber, wer die Reinigung vornehmen und die Kosten tragen muss?",
-    "reference_answer": "Der Mieter muss solche kleinen, für den gewöhnlichen Unterhalt erforderlichen Reinigungen nach Ortsgebrauch auf eigene Kosten vornehmen.",
-    "gold_refs": "OR Art. 259",
-    "gold_chunk_ids": ["OR-259"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 259"
+      }
+    ],
+    "ground_truth": "Der Mieter muss solche kleinen, für den gewöhnlichen Unterhalt erforderlichen Reinigungen nach Ortsgebrauch auf eigene Kosten vornehmen."
   },
   {
     "id": "ren_014",
+    "question_type": "Mietrecht",
     "question": "Ich will den Mietvertrag für mein Geschäft an jemand anderen weitergeben. Muss der Vermieter zustimmen, wann darf er das ablehnen, und wie lange bin ich danach noch mitverantwortlich?",
-    "question_original": "Ein Geschäftsmieter möchte den Mietvertrag auf eine Drittperson übertragen. Welche Zustimmung verlangt Art. 263 OR und wann darf der Vermieter sie verweigern? Wie lange haftet der bisherige Mieter nach der genehmigten Übertragung höchstens solidarisch mit der Drittperson?",
-    "reference_answer": "Die Übertragung setzt die schriftliche Zustimmung des Vermieters voraus. Dieser darf sie nur aus wichtigem Grund verweigern. Nach der Übertragung haftet der bisherige Mieter solidarisch bis zum Zeitpunkt, an dem das Mietverhältnis gemäss Vertrag oder Gesetz endet oder beendet werden kann, höchstens aber zwei Jahre.",
-    "gold_refs": "OR Art. 263 Abs. 1–4",
-    "gold_chunk_ids": ["OR-263-1", "OR-263-2", "OR-263-3", "OR-263-4"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 263"
+      }
+    ],
+    "ground_truth": "Die Übertragung setzt die schriftliche Zustimmung des Vermieters voraus. Dieser darf sie nur aus wichtigem Grund verweigern. Nach der Übertragung haftet der bisherige Mieter solidarisch bis zum Zeitpunkt, an dem das Mietverhältnis gemäss Vertrag oder Gesetz endet oder beendet werden kann, höchstens aber zwei Jahre."
   },
   {
     "id": "ren_015",
+    "question_type": "Mietrecht",
     "question": "Aus sehr wichtigen Gründen kann ich unmöglich länger in meiner Mietwohnung bleiben. Wie schnell und auf wann darf ich kündigen, und wer entscheidet über die Kosten?",
-    "question_original": "Es liegen wichtige Gründe vor, die einer Mietvertragspartei die Vertragserfüllung unzumutbar machen. Welche Kündigungsfrist und welchen Kündigungszeitpunkt erlaubt Art. 266g OR? Wer bestimmt die vermögensrechtlichen Folgen?",
-    "reference_answer": "Die Partei kann mit der gesetzlichen Frist auf einen beliebigen Zeitpunkt kündigen. Das Gericht bestimmt die vermögensrechtlichen Folgen der vorzeitigen Kündigung unter Würdigung aller Umstände.",
-    "gold_refs": "OR Art. 266g Abs. 1 und 2",
-    "gold_chunk_ids": ["OR-266g-1", "OR-266g-2"],
-    "topic": "Mietrecht",
-    "source": "DanielaFshr/swiss-legal-ag-lu-qa@36961f0 (CDLA-Permissive-2.0)"
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 266g"
+      }
+    ],
+    "ground_truth": "Die Partei kann mit der gesetzlichen Frist auf einen beliebigen Zeitpunkt kündigen. Das Gericht bestimmt die vermögensrechtlichen Folgen der vorzeitigen Kündigung unter Würdigung aller Umstände."
   }
 ]

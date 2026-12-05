@@ -21,7 +21,7 @@ SELECT DISTINCT ?SR_Nummer ?Titel ?Abkuerzung ?SR_URI ?consolidation ?dateApplic
     FILTER(STR(?SR_Nummer) IN (
         "220", "221.213.11",
         "221.214.1", "944.0", "944.3", "942.211", "221.112.944", "241",
-        "281.1"
+        "281.1", "822.11", "210"
     ))
 
     ?ExprAbstract jolux:language <http://publications.europa.eu/resource/authority/language/DEU> ;

@@ -53,23 +53,6 @@ def _normalize_df(records: list[dict[str, Any]]) -> pd.DataFrame:
     rows: list[dict[str, Any]] = []
     for r in records:
         unsupported = _to_str_list(r.get("unsupported_claims"))
-        unfaithful = _to_str_list(r.get("unfaithful_claims"))
-
-        claims_detail_raw = r.get("claims_detail")
-        claims_detail: list[dict[str, Any]] = []
-        if isinstance(claims_detail_raw, list):
-            for c in claims_detail_raw:
-                if isinstance(c, dict):
-                    claims_detail.append(
-                        {
-                            "claim": str(c.get("claim", "")),
-                            "faithful": bool(c.get("faithful", False)),
-                            "reason": str(c.get("reason", "")),
-                        }
-                    )
-
-        if not unfaithful and claims_detail:
-            unfaithful = [c["claim"] for c in claims_detail if not c["faithful"] and c["claim"]]
 
         rec_id = str(r.get("id", ""))
         inferred_type = str(r.get("question_type") or r.get("topic") or "").strip()
@@ -84,10 +67,6 @@ def _normalize_df(records: list[dict[str, Any]]) -> pd.DataFrame:
                 inferred_type = "allgemein"
 
         groundedness = _to_float(r.get("groundedness"), 0.0)
-        faithfulness = _to_float(
-            r.get("faithfulness") if r.get("faithfulness") is not None else groundedness,
-            0.0,
-        )
         relevance = _to_float(r.get("relevance"), 0.0)
 
         rows.append(
@@ -99,16 +78,10 @@ def _normalize_df(records: list[dict[str, Any]]) -> pd.DataFrame:
                 "mrr": _to_float(r.get("mrr"), 0.0),
                 "map": _to_float(r.get("map", r.get("mrr")), 0.0),
                 "groundedness": groundedness,
-                "faithfulness": faithfulness,
                 "relevance": relevance,
                 "unsupported_claims": unsupported,
                 "unsupported_count": len(unsupported),
-                "unfaithful_claims": unfaithful,
-                "unfaithful_count": len(unfaithful),
-                "claims_detail": claims_detail,
-                "claims_total": len(claims_detail),
                 "reasoning": str(r.get("reasoning", "")),
-                "faithfulness_summary": str(r.get("faithfulness_summary", "")),
                 "answer": str(r.get("answer") or r.get("generated_answer") or ""),
             }
         )
@@ -117,7 +90,7 @@ def _normalize_df(records: list[dict[str, Any]]) -> pd.DataFrame:
 
 def main() -> None:
     st.set_page_config(page_title="RAG Eval Dashboard", layout="wide")
-    st.title("RAG Evaluation – Retrieval, Groundedness & Faithfulness")
+    st.title("RAG Evaluation – Retrieval, Groundedness & Relevance")
 
     discovered = _discover_result_files()
 
@@ -138,16 +111,8 @@ def main() -> None:
         st.header("Filter")
         only_in_scope = st.checkbox("Nur Fälle mit erwarteten Artikeln (In-Scope)", value=False)
         only_unsupported = st.checkbox("Nur Fälle mit `unsupported_claims`", value=False)
-        only_unfaithful = st.checkbox("Nur Fälle mit `unfaithful_claims`", value=False)
         max_groundedness = st.slider(
             "Max. Groundedness-Score",
-            min_value=0.0,
-            max_value=1.0,
-            value=1.0,
-            step=0.05,
-        )
-        max_faithfulness = st.slider(
-            "Max. Faithfulness-Score",
             min_value=0.0,
             max_value=1.0,
             value=1.0,
@@ -172,12 +137,7 @@ def main() -> None:
         filtered = filtered[filtered["has_expected_articles"]]
     if only_unsupported:
         filtered = filtered[filtered["unsupported_count"] > 0]
-    if only_unfaithful:
-        filtered = filtered[filtered["unfaithful_count"] > 0]
-    filtered = filtered[
-        (filtered["groundedness"] <= max_groundedness)
-        & (filtered["faithfulness"] <= max_faithfulness)
-    ]
+    filtered = filtered[filtered["groundedness"] <= max_groundedness]
 
     if filtered.empty:
         st.info("Keine Einträge passen zu den aktuellen Filterkriterien.")
@@ -187,21 +147,20 @@ def main() -> None:
     in_scope_df = filtered[filtered["has_expected_articles"]]
     ret_source = in_scope_df if not in_scope_df.empty else filtered
 
-    c1, c2, c3, c4, c5, c6, c7 = st.columns(7)
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
     c1.metric("Testfälle", len(filtered))
     c2.metric("Avg Recall", f"{ret_source['recall'].mean():.3f}")
     c3.metric("Avg MRR", f"{ret_source['mrr'].mean():.3f}")
     c4.metric("Avg MAP", f"{ret_source['map'].mean():.3f}")
     c5.metric("Avg Groundedness", f"{filtered['groundedness'].mean():.3f}")
-    c6.metric("Avg Faithfulness", f"{filtered['faithfulness'].mean():.3f}")
-    c7.metric("Avg Relevance", f"{filtered['relevance'].mean():.3f}")
+    c6.metric("Avg Relevance", f"{filtered['relevance'].mean():.3f}")
 
     st.divider()
 
     # Zusammenfassung nach Gruppe
     col_chart, col_table = st.columns([1.2, 1.0])
 
-    metric_cols = ["recall", "mrr", "map", "groundedness", "faithfulness", "relevance"]
+    metric_cols = ["recall", "mrr", "map", "groundedness", "relevance"]
     grouped = filtered.groupby("question_type", as_index=True)[metric_cols].mean().round(3)
 
     with col_chart:
@@ -211,10 +170,10 @@ def main() -> None:
     with col_table:
         st.subheader("Kennzahlen-Tabelle nach Gruppe")
         counts = filtered.groupby("question_type")["id"].count().rename("anzahl")
-        unfaith_sums = (
-            filtered.groupby("question_type")["unfaithful_count"].sum().rename("unfaithful_claims")
+        unsupported_sums = (
+            filtered.groupby("question_type")["unsupported_count"].sum().rename("unsupported_claims")
         )
-        summary_tbl = pd.concat([counts, unfaith_sums, grouped], axis=1)
+        summary_tbl = pd.concat([counts, unsupported_sums, grouped], axis=1)
         st.dataframe(summary_tbl, use_container_width=True)
 
     st.divider()
@@ -228,15 +187,12 @@ def main() -> None:
         "mrr",
         "map",
         "groundedness",
-        "faithfulness",
         "relevance",
         "unsupported_count",
-        "unfaithful_count",
-        "faithfulness_summary",
         "reasoning",
     ]
     st.dataframe(
-        filtered[display_cols].sort_values(by=["faithfulness", "groundedness", "map", "id"]),
+        filtered[display_cols].sort_values(by=["groundedness", "map", "id"]),
         use_container_width=True,
         hide_index=True,
     )
@@ -246,43 +202,22 @@ def main() -> None:
     chosen_id = st.selectbox("Testfall auswählen", options=filtered["id"].tolist())
     row = filtered[filtered["id"] == chosen_id].iloc[0]
 
-    m_col1, m_col2, m_col3, m_col4, m_col5, m_col6 = st.columns(6)
+    m_col1, m_col2, m_col3, m_col4, m_col5 = st.columns(5)
     m_col1.metric("Recall", f"{row['recall']:.3f}")
     m_col2.metric("MRR", f"{row['mrr']:.3f}")
     m_col3.metric("MAP", f"{row['map']:.3f}")
     m_col4.metric("Groundedness", f"{row['groundedness']:.3f}")
-    m_col5.metric("Faithfulness", f"{row['faithfulness']:.3f}")
-    m_col6.metric("Relevance", f"{row['relevance']:.3f}")
+    m_col5.metric("Relevance", f"{row['relevance']:.3f}")
 
-    c_left, c_right = st.columns(2)
-    with c_left:
-        st.markdown("**Faithfulness-Zusammenfassung (`faithfulness_summary`):**")
-        st.write(row["faithfulness_summary"] or "—")
-    with c_right:
-        st.markdown("**Groundedness-Begründung (`reasoning`):**")
-        st.write(row["reasoning"] or "—")
+    st.markdown("**Groundedness-Begründung (`reasoning`):**")
+    st.write(row["reasoning"] or "—")
 
-    u_left, u_right = st.columns(2)
-    with u_left:
-        st.markdown("**Nicht quellengetreue Claims (`unfaithful_claims`):**")
-        if row["unfaithful_claims"]:
-            for claim in row["unfaithful_claims"]:
-                st.error(claim)
-        else:
-            st.success("Alle Claims quellengetreu (`unfaithful_claims` leer).")
-
-    with u_right:
-        st.markdown("**Nicht belegte Aussagen (`unsupported_claims`):**")
-        if row["unsupported_claims"]:
-            for claim in row["unsupported_claims"]:
-                st.warning(claim)
-        else:
-            st.success("Keine `unsupported_claims` gemeldet.")
-
-    if row["claims_detail"]:
-        st.markdown("**Claim-für-Claim-Prüfung (`claims_detail`):**")
-        claims_df = pd.DataFrame(row["claims_detail"])
-        st.dataframe(claims_df, use_container_width=True, hide_index=True)
+    st.markdown("**Nicht belegte Aussagen (`unsupported_claims`):**")
+    if row["unsupported_claims"]:
+        for claim in row["unsupported_claims"]:
+            st.warning(claim)
+    else:
+        st.success("Keine `unsupported_claims` gemeldet.")
 
     if row["answer"]:
         with st.expander("Generierte Antwort anzeigen", expanded=False):
