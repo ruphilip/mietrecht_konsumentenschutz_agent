@@ -65,11 +65,11 @@ ORDER BY ?SR_Nummer
 
 
 if __name__ == "__main__":
-    #ok = run_checks(query_string, query_fn=query, store="F")
-    #print(ok)
+    ok = run_checks(query_string, query_fn=query, store="F")
+    print(ok)
 
-    df = query(query_string, "F")
-    print(df)
+    #df = query(query_string, "F")
+    #print(df)
 
-    #log = download_html(df, out_dir="data/fedlex_html")
-    #print(log)
+    log = download_html(df, out_dir="data/fedlex_html")
+    print(log)

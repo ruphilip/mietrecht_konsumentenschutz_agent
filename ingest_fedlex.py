@@ -4,17 +4,15 @@ import re
 import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Iterable
+from collections.abc import Iterable
 
 from bs4 import BeautifulSoup, Tag
 from fastembed import TextEmbedding
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
+from tqdm import tqdm
 
-DATA_DIR = Path("data/fedlex_html")
-QDRANT_PATH = Path("data/qdrant_local")  # Lokaler Ordner auf der Festplatte
-COLLECTION_NAME = "fedlex_gesetze"
-EMBEDDING_MODEL = "intfloat/multilingual-e5-large"  # 1024 Dimensionen, stark für Deutsch
+from config import COLLECTION_NAME, EMBEDDING_MODEL, HTML_DATA_DIR, QDRANT_PATH
 
 
 @dataclass
@@ -132,7 +130,7 @@ def _extract_article_body_and_footnotes(article: Tag) -> tuple[str, list[str]]:
     return "\n".join(lines), footnotes
 
 
-def parse_html_file(file_path: Path, base_dir: Path = DATA_DIR) -> list[LawChunk]:
+def parse_html_file(file_path: Path, base_dir: Path = HTML_DATA_DIR) -> list[LawChunk]:
     html_content = file_path.read_text(encoding="utf-8", errors="replace")
     soup = BeautifulSoup(html_content, "lxml")
 
@@ -196,14 +194,14 @@ def ensure_collection(client: QdrantClient, collection_name: str, vector_size: i
 
 
 def ingest_directory(
-    data_dir: Path = DATA_DIR,
+    data_dir: Path = HTML_DATA_DIR,
     qdrant_path: Path = QDRANT_PATH,
     collection_name: str = COLLECTION_NAME,
     model_name: str = EMBEDDING_MODEL,
 ) -> None:
     qdrant_path.mkdir(parents=True, exist_ok=True)
     client = QdrantClient(path=str(qdrant_path))
-    embedder = TextEmbedding(model_name=model_name)
+    embedder = TextEmbedding(model_name=model_name, cache_dir="./meine_fastembed_modelle", local_files_only=True)
 
     # Dimension dynamisch aus dem geladenen Modell bestimmen
     sample_vec = next(iter(embedder.embed(["test"])))
@@ -217,7 +215,7 @@ def ingest_directory(
     for file_path in html_files:
         all_chunks.extend(parse_html_file(file_path, data_dir))
 
-    for chunk_batch in batched(all_chunks, batch_size=64):
+    for chunk_batch in tqdm(batched(all_chunks, batch_size=64), total=len(all_chunks)//64 + 1, desc="Ingesting chunks"):
         # E5-Modelle profitieren beim Indexieren von "passage: "
         passages = [f"passage: {c.text}" for c in chunk_batch]
         vectors = [vec.tolist() for vec in embedder.embed(passages)]

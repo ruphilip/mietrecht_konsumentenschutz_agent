@@ -11,15 +11,16 @@ from ollama import Client as OllamaClient
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
 
-QDRANT_PATH = Path("data/qdrant_local")
-COLLECTION_NAME = "fedlex_gesetze"
-EMBEDDING_MODEL = "intfloat/multilingual-e5-large"  # 1024 Dimensionen, stark für Deutsch
-GENERATOR_MODEL = "qwen3.5:9b-mlx"
-JUDGE_MODEL = "qwen3.5:9b-mlx" # Vieleicht ein anderes Modell um Bias zu vermeiden, z.B. ein kleineres Modell, das nicht auf juristischen Texten trainiert wurde.
-OLLAMA_HOST = "http://localhost:11434"
-
-DATASET_PATH = Path("eval_dataset.json")
-RESULTS_PATH = Path("eval_results.json")
+from config import (
+    COLLECTION_NAME,
+    DATASET_PATH,
+    EMBEDDING_MODEL,
+    GENERATOR_MODEL,
+    JUDGE_MODEL,
+    OLLAMA_HOST,
+    QDRANT_PATH,
+    RESULTS_PATH,
+)
 
 
 class JudgeVerdict(BaseModel):

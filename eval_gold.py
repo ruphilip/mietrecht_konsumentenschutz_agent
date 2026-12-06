@@ -11,15 +11,16 @@ from ollama import Client as OllamaClient
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
 
-QDRANT_PATH = Path("data/qdrant_local")
-COLLECTION_NAME = "fedlex_gesetze"
-EMBEDDING_MODEL = "intfloat/multilingual-e5-large"  # 1024 Dimensionen, stark für Deutsch
-MODEL = "qwen3.5:9b-mlx"  # Ein einziges Modell für Antwortgenerierung & Gold-Abgleich
-OLLAMA_HOST = "http://localhost:11434"
-FASTEMBED_CACHE_DIR = "./meine_fastembed_modelle"
-
-DATASET_PATH = Path("eval_gold.json")
-RESULTS_PATH = Path("eval_results_gold.json")
+from config import (
+    COLLECTION_NAME,
+    DATASET_PATH_GOLD,
+    DEFAULT_OLLAMA_MODEL,
+    EMBEDDING_MODEL,
+    LOCAL_FASTEMBED_CACHE_DIR,
+    OLLAMA_HOST,
+    QDRANT_PATH,
+    RESULTS_PATH_GOLD,
+)
 
 
 class GoldComparisonVerdict(BaseModel):
@@ -78,7 +79,7 @@ def _ollama_chat_no_think(
     temperature: float = 0.0,
 ) -> str:
     kwargs: dict[str, Any] = {
-        "model": MODEL,
+        "model": DEFAULT_OLLAMA_MODEL,
         "messages": messages,
         "options": {"temperature": temperature, "num_ctx": 8192},
     }
@@ -229,15 +230,15 @@ Modellantwort:
 
 
 def run_evaluation(
-    dataset_path: Path = DATASET_PATH,
-    output_path: Path = RESULTS_PATH,
+    dataset_path: Path = DATASET_PATH_GOLD,
+    output_path: Path = RESULTS_PATH_GOLD,
     top_k: int = 5,
 ) -> None:
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     qdrant = QdrantClient(path=str(QDRANT_PATH))
     embedder = TextEmbedding(
         model_name=EMBEDDING_MODEL,
-        cache_dir=FASTEMBED_CACHE_DIR,
+        cache_dir=LOCAL_FASTEMBED_CACHE_DIR,
         local_files_only=True,
     )
     ollama = OllamaClient(host=OLLAMA_HOST)

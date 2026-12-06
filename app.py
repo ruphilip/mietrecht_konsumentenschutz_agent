@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Iterator
+from collections.abc import Iterator
 
 import streamlit as st
 from fastembed import TextEmbedding
@@ -10,20 +9,21 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 
 from check_ollama_and_models import check_ollama_and_models
-
-QDRANT_PATH = Path("data/qdrant_local")
-COLLECTION_NAME = "fedlex_gesetze"
-EMBEDDING_MODEL = "intfloat/multilingual-e5-large"  # 1024 Dimensionen, stark für Deutsch
-DEFAULT_OLLAMA_MODEL = "qwen3.5:9b-mlx"
-OLLAMA_HOST = "http://localhost:11434"
-
-MODE_STRICT = "Strikte Rechtsauskunft (nur Quellen)"
-MODE_DRAFTING = "Brief / Checkliste / Schreiben (praxisnah mit Gesetzesbezug)"
+from config import (
+    COLLECTION_NAME,
+    DEFAULT_OLLAMA_MODEL,
+    EMBEDDING_MODEL,
+    LOCAL_FASTEMBED_CACHE_DIR,
+    MODE_DRAFTING,
+    MODE_STRICT,
+    OLLAMA_HOST,
+    QDRANT_PATH,
+)
 
 
 @st.cache_resource
 def get_embedder(model_name: str) -> TextEmbedding:
-    return TextEmbedding(model_name=model_name)
+    return TextEmbedding(model_name=model_name, cache_dir=LOCAL_FASTEMBED_CACHE_DIR, local_files_only=True)
 
 
 @st.cache_resource
@@ -147,7 +147,7 @@ def build_prompt(
         system_prompt = (
             "Du bist ein präziser Assistent für Schweizer Gesetzestexte (Fedlex). "
             "Beantworte Fragen ausschliesslich auf Basis der bereitgestellten Quellen und des bisherigen Gesprächsverlaufs. "
-            "Zitiere jeweils den Kurztitel/SR-Nummer und den Artikel (z. B. PrHG, Art. 1). "
+            "Zitiere jeweils den Kurztitel/SR-Nummer und den Artikel. "
             "Wenn die Quellen keine ausreichende Antwort liefern, sage das klar."
         )
 
@@ -256,7 +256,7 @@ def _render_finished_thinking(container: st.delta_generator.DeltaGenerator, text
 
 def main() -> None:
     st.set_page_config(page_title="Schweizer Rechts-Assistent", layout="wide")
-    st.title("Schweizer Rechts-Assistent für den Alltag (Mietrecht & Konsumentenschutz)")
+    st.title("Schweizer Rechts-Assistent für den Alltag")
 
     with st.sidebar:
         st.header("Antwort-Modus")
@@ -290,7 +290,7 @@ def main() -> None:
             value=False,
         )
         embedding_model = st.text_input("FastEmbed Modell", value=EMBEDDING_MODEL)
-        top_k = st.slider("Anzahl Treffer (top_k)", min_value=1, max_value=12, value=5)
+        top_k = st.slider("Anzahl Treffer (top_k)", min_value=1, max_value=12, value=10)
         sr_filter = st.text_input("Filter SR-Nummer (optional)", placeholder="z. B. 221.112.944")
         lang_filter = st.selectbox(
             "Sprache",

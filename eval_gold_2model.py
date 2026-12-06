@@ -10,6 +10,7 @@ from fastembed import TextEmbedding
 from ollama import Client as OllamaClient
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
+from tqdm import tqdm
 
 QDRANT_PATH = Path("data/qdrant_local")
 COLLECTION_NAME = "fedlex_gesetze"
@@ -253,7 +254,7 @@ def run_evaluation(
     results: list[dict[str, Any]] = []
     total = len(dataset)
 
-    for idx, item in enumerate(dataset, start=1):
+    for idx, item in tqdm(enumerate(dataset, start=1), total=total, desc="Evaluating"):
         q_type = item.get("question_type", "unknown")
         expected = item.get("expected_articles", [])
 

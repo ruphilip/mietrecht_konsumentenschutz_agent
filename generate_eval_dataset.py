@@ -10,12 +10,14 @@ from ollama import Client as OllamaClient
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
 
-QDRANT_PATH = Path("data/qdrant_local")
-COLLECTION_NAME = "fedlex_gesetze"
-OLLAMA_MODEL = "qwen3.5:9b-mlx"
-OLLAMA_HOST = "http://localhost:11434"
-TEST_DATASET_PATH = Path("eval_dataset_large.json")
-NUM_ARTICLES = 10
+from config import (
+    COLLECTION_NAME,
+    DATASET_PATH,
+    DEFAULT_OLLAMA_MODEL,
+    NUM_ARTICLES,
+    OLLAMA_HOST,
+    QDRANT_PATH,
+)
 
 
 class GeneratedQA(BaseModel):
@@ -70,7 +72,7 @@ def _chat_structured_no_think(
 
     try:
         resp = ollama.chat(
-            model=OLLAMA_MODEL,
+            model=DEFAULT_OLLAMA_MODEL,
             messages=messages,
             format=schema,
             think=False,
@@ -78,7 +80,7 @@ def _chat_structured_no_think(
         )
     except TypeError:
         resp = ollama.chat(
-            model=OLLAMA_MODEL,
+            model=DEFAULT_OLLAMA_MODEL,
             messages=messages,
             format=schema,
             options=options,
@@ -90,7 +92,7 @@ def _chat_structured_no_think(
 
 
 def generate_dataset(
-    output_path: Path = TEST_DATASET_PATH,
+    output_path: Path = DATASET_PATH,
     max_articles: int = NUM_ARTICLES,
     questions_per_article: int = 2,
     seed: int = 42,

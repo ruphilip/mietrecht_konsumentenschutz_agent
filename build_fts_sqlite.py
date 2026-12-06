@@ -8,8 +8,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, Tag
 
-DATA_DIR = Path("data/fedlex_html")
-DB_PATH = Path("data/fedlex_fts/fedlex_fts.sqlite")
+from config import FTS_DB_PATH, HTML_DATA_DIR
 
 
 @dataclass
@@ -127,7 +126,7 @@ def _extract_article_body_and_footnotes(article: Tag) -> tuple[str, list[str]]:
     return "\n".join(lines), footnotes
 
 
-def parse_html_file(file_path: Path, base_dir: Path = DATA_DIR) -> list[ArticleRecord]:
+def parse_html_file(file_path: Path, base_dir: Path = HTML_DATA_DIR) -> list[ArticleRecord]:
     html_content = file_path.read_text(encoding="utf-8", errors="replace")
     soup = BeautifulSoup(html_content, "lxml")
 
@@ -258,8 +257,8 @@ def init_db(conn: sqlite3.Connection) -> None:
 
 
 def build_fts_database(
-    data_dir: Path = DATA_DIR,
-    db_path: Path = DB_PATH,
+    data_dir: Path = HTML_DATA_DIR,
+    db_path: Path = FTS_DB_PATH,
 ) -> None:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     html_files = sorted(
