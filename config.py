@@ -39,5 +39,5 @@ NUM_ARTICLES = 10
 # Volltextsuche (FTS) Konfiguration
 FTS_DB_PATH = Path("data/fedlex_fts/fedlex_fts.sqlite")
 
-# MCQ-Konfiguration
+# MCP-Konfiguration
 

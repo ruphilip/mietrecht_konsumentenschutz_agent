@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import re
 import uuid
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from collections.abc import Iterable
 
 from bs4 import BeautifulSoup, Tag
 from fastembed import TextEmbedding
