@@ -1,5 +1,7 @@
 import random
 import re
+import shutil
+import threading
 import time
 from datetime import date
 from pathlib import Path
@@ -8,10 +10,171 @@ import pandas as pd
 import requests
 import urllib3
 
+from config import (
+    EXPECTED,
+    FAIL,
+    FEDLEX_ENDPOINT,
+    G_ENDPOINT,
+    HTML_DATA_DIR,
+    L_ENDPOINT,
+    OK,
+    WARN,
+)
+
 # ----------------------------------------------------------------------------
 # Suppress the InsecureRequestWarning
 #---------------------------------------------------------------------------
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+#---------------------------------------------------------------------------
+# Delete folder function
+#---------------------------------------------------------------------------
+
+def delete_folder(path_str: str):
+    """Deletes the folder 'data/fedlex_html' if it exists."""
+    ordner = Path(path_str)
+
+    if ordner.exists() and ordner.is_dir():
+        shutil.rmtree(ordner)
+
+
+# ----------------------------------------------------------------------------
+# Query string to fetch the latest versions of specific Swiss laws from Fedlex
+#---------------------------------------------------------------------------
+
+HEUTE = date.today().isoformat()
+
+QUERY_STRING = f"""
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?SR_Nummer ?Titel ?Abkuerzung ?SR_URI ?consolidation ?dateApplicability
+                ?consoManif ?fileUrl WHERE {{
+
+    ?SR_URI rdf:type jolux:ConsolidationAbstract ;
+            jolux:classifiedByTaxonomyEntry ?TaxonomyEntry ;
+            jolux:isRealizedBy ?ExprAbstract .
+    ?TaxonomyEntry skos:notation ?SR_Nummer .
+
+    FILTER(STR(?SR_Nummer) IN (
+        "220", "221.213.11",
+        "221.214.1", "944.0", "944.3", "942.211", "221.112.944", "241",
+        "281.1", "822.11", "210"
+    ))
+
+    ?ExprAbstract jolux:language <http://publications.europa.eu/resource/authority/language/DEU> ;
+                  jolux:title ?Titel .
+    OPTIONAL {{ ?ExprAbstract jolux:titleShort ?Abkuerzung }}
+
+    # Neueste Version mit deutscher HTML-Datei
+    ?consolidation jolux:isMemberOf ?SR_URI ;
+                   jolux:dateApplicability ?dateApplicability ;
+                   jolux:isRealizedBy ?ExprCons .
+    ?ExprCons jolux:language <http://publications.europa.eu/resource/authority/language/DEU> ;
+              jolux:isEmbodiedBy ?consoManif .
+    ?consoManif jolux:userFormat <https://fedlex.data.admin.ch/vocabulary/user-format/html> ;
+                jolux:isExemplifiedBy ?fileUrl .
+
+    FILTER(?dateApplicability <= "{HEUTE}"^^xsd:date)
+
+    # (a) keine neuere Version desselben Eintrags
+    FILTER NOT EXISTS {{
+        ?newer jolux:isMemberOf ?SR_URI ;
+               jolux:dateApplicability ?d2 ;
+               jolux:isRealizedBy/jolux:isEmbodiedBy ?m2 .
+        ?m2 jolux:userFormat <https://fedlex.data.admin.ch/vocabulary/user-format/html> .
+        FILTER(?d2 <= "{HEUTE}"^^xsd:date &&
+               (?d2 > ?dateApplicability ||
+                (?d2 = ?dateApplicability && STR(?newer) > STR(?consolidation))))
+    }}
+
+    # (b) kein anderer Eintrag derselben SR-Nummer mit neuerer Version
+    #     (filtert alte/abgelöste Einträge wie VMWG 1972, KKG 1994, UWG 1945 weg)
+    FILTER NOT EXISTS {{
+        ?other jolux:classifiedByTaxonomyEntry ?TaxonomyEntry .
+        FILTER(?other != ?SR_URI)
+        ?c3 jolux:isMemberOf ?other ;
+            jolux:dateApplicability ?d3 .
+        FILTER(?d3 <= "{HEUTE}"^^xsd:date && ?d3 > ?dateApplicability)
+    }}
+}}
+ORDER BY ?SR_Nummer
+"""
+
+
+def queryT(query_string, store="F", numeric=False):
+    """
+    Sends a SPARQL query to a SPARQL endpoint and returns the results as a pandas DataFrame.
+    
+    Parameters:
+    - query_string: The SPARQL query string.
+    - store: The URL of the SPARQL endpoint (triple store) or some predefined abbrevations.
+    - numeric: If True, attempts to convert columns to numeric types where possible.
+    
+    Returns:
+    - A pandas DataFrame containing the query results.
+    """
+    headers = {
+        'Accept': 'application/sparql-results+json',
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    }
+
+    if store == "F":
+        address = FEDLEX_ENDPOINT
+    elif store == "G":
+        address = G_ENDPOINT
+    elif store == "L":
+        address = L_ENDPOINT
+    else:
+        address = store
+
+    payload = {'query': query_string}
+
+    # --- Status-Anzeige starten ---
+    stop_event = threading.Event()
+
+    def status_anzeige():
+        start = time.time()
+        while not stop_event.is_set():
+            sekunden = int(time.time() - start)
+            print(f"\rSPARQL-Abfrage läuft noch... ({sekunden}s)", end="", flush=True)
+            stop_event.wait(1.0)  # aktualisiert jede Sekunde
+
+    thread = threading.Thread(target=status_anzeige, daemon=True)
+    thread.start()
+
+    try:
+        response = requests.post(address, data=payload, headers=headers)
+    finally:
+        # Stoppt die Anzeige sicher – auch falls ein Fehler auftritt
+        stop_event.set()
+        thread.join()
+        print("\rSPARQL-Abfrage abgeschlossen.        ")
+    # --- Status-Anzeige Ende ---
+
+    response.encoding = 'utf-8'
+    response.raise_for_status()
+
+    results = response.json()
+    columns = results['head']['vars']
+    data = [
+        {var: binding.get(var, {}).get('value') for var in columns}
+        for binding in results['results']['bindings']
+    ]
+
+    df = pd.DataFrame(data, columns=columns)
+
+    if numeric:
+        for col in df.columns:
+            try:
+                df[col] = pd.to_numeric(df[col])
+            except ValueError:
+                pass
+
+    return df
+
 
 #---------------------------------------------------------------------------
 # SPARQL-Abfrage an einen Triple-Store senden und Ergebnis als DataFrame zurückgeben
@@ -36,11 +199,11 @@ def query(query_string, store="F", numeric=False):
 
     # three Swiss triplestores
     if store == "F":
-        address = 'https://fedlex.data.admin.ch/sparqlendpoint'
+        address = FEDLEX_ENDPOINT
     elif store == "G":
-        address = 'https://geo.ld.admin.ch/query'
+        address = G_ENDPOINT
     elif store == "L":
-        address = 'https://ld.admin.ch/query'
+        address = L_ENDPOINT
     else:
         address = store
 
@@ -80,41 +243,11 @@ def query(query_string, store="F", numeric=False):
     return df
 
 
-"""
-Prüft, ob der Fedlex-SPARQL-Endpoint läuft und ob die Abfrage plausible,
-korrekte Ergebnisse liefert (Vollständigkeit, Duplikate, Stichproben).
-
-Verwendung:
-    from check_fedlex import run_checks
-    run_checks(query_string, query_fn=query)      # query = deine Funktion
-"""
-
-
-FEDLEX_ENDPOINT = "https://fedlex.data.admin.ch/sparqlendpoint"
-
-# Erwartete Gesetze: SR-Nummer -> erwartetes Kürzel (DE).
-# Kürzel sind aus dem Gedächtnis, Abweichungen werden nur als WARNUNG gemeldet.
-EXPECTED = {
-    "220": "OR",
-    "221.213.11": "VMWG",
-    "221.214.1": "KKG",
-    "944.0": "KIG",
-    "944.3": "PRG",
-    "942.211": "PBV",
-    "221.112.944": "PrHG",
-    "241": "UWG",
-    "281.1": "SchKG",
-    "822.11": "ArG",
-    "210": "ZGB",
-}
-
-OK, WARN, FAIL = "OK   ", "WARN ", "FAIL "
-_results = []
-
 
 #---------------------------------------------------------------------------
 # Logging function to keep track of results
 #---------------------------------------------------------------------------
+_results = []
 def _log(level, msg):
     _results.append(level)
     print(f"[{level.strip():4}] {msg}")
@@ -262,6 +395,14 @@ def check_query_result(df, expected=EXPECTED, sample_size=5):
 # Lasse alle Checks laufen: API, Abfrage, Stichprobe
 # -------------------------------------------------------------------------
 def run_checks(query_string, query_fn, store="F", sample_size=5):
+    """
+    Prüft, ob der Fedlex-SPARQL-Endpoint läuft und ob die Abfrage plausible,
+    korrekte Ergebnisse liefert (Vollständigkeit, Duplikate, Stichproben).
+
+    Verwendung:
+        from check_fedlex import run_checks
+        run_checks(query_string, query_fn=query)      # query = deine Funktion
+    """
     print(f"=== Fedlex-Check {date.today()} ===")
     if not check_api_alive():
         print("\nAbbruch: API nicht erreichbar.")
@@ -287,15 +428,6 @@ def run_checks(query_string, query_fn, store="F", sample_size=5):
     return n_fail == 0
 
 
-"""
-Lädt die HTML-Dateien aus dem Fedlex-Filestore herunter, die in der
-DataFrame-Spalte `fileUrl` stehen.
-
-Verwendung:
-    from download_fedlex_html import download_html
-    meta = download_html(df, out_dir="data/fedlex_html")
-"""
-
 #---------------------------------------------------------------------------
 # Safe filename function to make names suitable for files (no spaces/special chars)
 #---------------------------------------------------------------------------
@@ -306,7 +438,7 @@ def _safe(name: str) -> str:
 #---------------------------------------------------------------------------
 # Download HTML files from Fedlex Filestore based on DataFrame with fileUrl
 #---------------------------------------------------------------------------
-def download_html(df, out_dir="data/fedlex_html", retries=3, pause=0.5, overwrite=False):
+def download_html(df, out_dir=HTML_DATA_DIR, retries=3, pause=0.5, overwrite=False):
     """
     Lädt für jede Zeile mit fileUrl die HTML-Datei und speichert sie als
     <SR-Nummer>_<Kürzel>.html. Gibt einen DataFrame mit dem Status pro Datei
@@ -358,3 +490,4 @@ def download_html(df, out_dir="data/fedlex_html", retries=3, pause=0.5, overwrit
     if len(failed):
         print("Fehlgeschlagen:\n", failed[["SR_Nummer", "status", "url"]].to_string(index=False))
     return log_df
+

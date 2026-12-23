@@ -1,0 +1,496 @@
+[
+  {
+    "id": "eval_001_1",
+    "question_type": "faktenfrage",
+    "question": "Welche drei Hauptformen der Unterhaltsleistung werden im Schweizerischen Zivilgesetzbuch für Kinder genannt?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 276"
+      }
+    ],
+    "ground_truth": "Pflege, Erziehung und Geldzahlung."
+  },
+  {
+    "id": "eval_001_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Vater möchte nicht zahlen, weil sein Sohn seit der Schule bereits einen eigenen Job hat und eigenes Einkommen verdient. Darf er die Unterhaltskosten nun komplett selbst tragen oder gibt es eine Ausnahme? Erklären Sie dies anhand der gesetzlichen Regelung zur Entlastung der Eltern.",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 276"
+      }
+    ],
+    "ground_truth": "Die Eltern sind von der Unterhaltspflicht in dem Mass befreit, als dem Kinde zugemutet werden kann, den Unterhalt aus seinem Arbeitserwerb zu bestreiten. Da das Kind hier eigenes Einkommen hat, ist eine entsprechende Entlastung möglich."
+  },
+  {
+    "id": "eval_002_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen vier Bedingungen endet das Amt eines Beistands oder einer Beiständin automatisch von Gesetzes wegen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 421"
+      }
+    ],
+    "ground_truth": "Das Amt endet: 1. mit Ablauf der festgelegten Amtsdauer ohne Bestätigung im Amt; 2. mit dem Ende der Beistandschaft; 3. mit dem Ende des Arbeitsverhältnisses als Berufsbeistand oder Berufsbeiständin; 4. wenn der Beistand verbeiständet, urteilsunfähig wird oder stirbt."
+  },
+  {
+    "id": "eval_002_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Berufsbeistand arbeitet seit fünf Jahren für eine Stiftung und hat keine neue Bestätigung vom Amt erhalten. Er ist weiterhin aktiv tätig, da die Stiftung ihm das Arbeitsverhältnis nicht gekündigt hat. Muss er sein Amt niederlegen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 421"
+      }
+    ],
+    "ground_truth": "Ja, das Amt endet mit Ablauf der von der Erwachsenenschutzbehörde festgelegten Amtsdauer, sofern keine Bestätigung im Amt erfolgt."
+  },
+  {
+    "id": "eval_003_1",
+    "question_type": "faktenfrage",
+    "question": "Welche drei Pflichten und Befugnisse regelt das Gesetz bezüglich der Ausübung einer Dienstbarkeit?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 737"
+      }
+    ],
+    "ground_truth": "Der Berechtigte ist befugt, alles zu tun, was zur Erhaltung und Ausübung der Dienstbarkeit nötig ist. Er ist jedoch verpflichtet, sein Recht in möglichst schonender Weise auszuüben. Der Belastete darf nichts vornehmen, was die Ausübung der Dienstbarkeit verhindert oder erschwert."
+  },
+  {
+    "id": "eval_003_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Nachbargrundstückseigentümer möchte eine neue Mauer errichten, die den Blick auf das angrenzende Grundstück behindert. Was kann der Eigentümer des angrenzenden Grundstücks tun und welche Einschränkung muss er dabei beachten?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 737"
+      }
+    ],
+    "ground_truth": "Der Eigentümer des angrenzenden Grundstücks (Berechtigte) ist befugt, alles zu tun, was zur Erhaltung und Ausübung der Dienstbarkeit nötig ist. Er ist jedoch verpflichtet, sein Recht in möglichst schonender Weise auszuüben. Der Nachbargrundstückseigentümer (Belastete) darf nichts vornehmen, was die Ausübung der Dienstbarkeit verhindert oder erschwert."
+  },
+  {
+    "id": "eval_004_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen erstreckt sich die Pfandhaft eines Grundpfandes auf Miet- oder Pachtzinsforderungen, und wann wird diese Haft gegenüber den Zinsschuldnern wirksam?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 806"
+      }
+    ],
+    "ground_truth": "Die Pfandhaft erstreckt sich auf Miet- oder Pachtzinsforderungen, die seit der Anhebung der Betreibung auf Verwertung des Grundpfandes oder seit der Eröffnung des Konkurses bis zur Verwertung auflaufen. Gegenüber den Zinsschuldnern ist diese Pfandhaft erst wirksam, nachdem ihnen von der Betreibung Mitteilung gemacht wurde oder der Konkurs veröffentlicht worden ist."
+  },
+  {
+    "id": "eval_004_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Vermieter hat eine Wohnung an einen Mieter vermietet. Der Gläubiger des Eigentümers führt nun eine Betreibung auf Verwertung des Grundpfandes durch, bevor die Mietzinsforderung fällig ist. Ein anderer Gläubiger versucht, diese noch nicht geforderten Mietzinse einzupfänden. Was passiert mit diesen Rechtsgeschäften gegenüber dem ersten Gläubiger?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 806"
+      }
+    ],
+    "ground_truth": "Sowohl das Rechtsgeschäft des Grundeigentümers über die noch nicht verfallenen Miet- oder Pachtzinsforderungen als auch die Pfändung durch andere Gläubiger sind gegenüber einem Grundpfandgläubiger, der vor der Fälligkeit der Zinsforderung eine Betreibung auf Verwertung des Unterpfandes angehoben hat, nicht wirksam."
+  },
+  {
+    "id": "eval_005_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Mindestanzahl an Personen muss die Verwaltung einer Genossenschaft umfassen und wer muss diese Mehrheit bilden?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 894"
+      }
+    ],
+    "ground_truth": "Die Verwaltung besteht aus mindestens drei Personen, wobei die Mehrheit aus Genossenschaftern bestehen muss."
+  },
+  {
+    "id": "eval_005_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Bauunternehmen (Handelsgesellschaft) möchte in den Vorstand einer lokalen Gartenbau-Genossenschaft gewählt werden. Ist das möglich, oder müssen andere Personen gewählt werden?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 894"
+      }
+    ],
+    "ground_truth": "Das Bauunternehmen kann als solche nicht als Mitglied der Verwaltung gewählt werden; an seiner Stelle können jedoch seine Vertreter gewählt werden."
+  },
+  {
+    "id": "eval_006_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Formvorschriften gelten für einen gültigen Verpfründungsvertrag, wenn keine Erbeinsetzung damit verbunden ist?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 522"
+      }
+    ],
+    "ground_truth": "Der Verpfründungsvertrag bedarf derselben Form wie der Erbvertrag."
+  },
+  {
+    "id": "eval_006_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Bürger möchte sein Haus an eine staatlich anerkannte Pfrundanstalt verpfänden, um seinen Lebensunterhalt zu sichern. Er hat bereits einen schriftlichen Vertrag mit der Anstalt abgeschlossen. Ist dieser Vertrag unter den üblichen Bedingungen gültig?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 522"
+      }
+    ],
+    "ground_truth": "Ja, wenn die Vereinbarung mit einer staatlich anerkannten Pfrundanstalt zu den von der zuständigen Behörde genehmigten Bedingungen abgeschlossen wird, genügt die schriftliche Vereinbarung."
+  },
+  {
+    "id": "eval_007_1",
+    "question_type": "faktenfrage",
+    "question": "Wie lange dauert die Verjährung der Ansprüche, die sich aus einem aufgelösten Verlöbnis ergeben?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 93"
+      }
+    ],
+    "ground_truth": "Ein Jahr nach der Auflösung."
+  },
+  {
+    "id": "eval_007_2",
+    "question_type": "alltagsfall",
+    "question": "Max und Lisa haben einander seit fünf Jahren geheiratet, aber sie trennen sich nun endgültig. Wenn Max von Lisa verlangt, dass sie ihm die Geschenke zurückgibt, die er ihr zum Geburtstag geschenkt hat, wie lange hat er Zeit, diese Forderung rechtlich durchzusetzen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 93"
+      }
+    ],
+    "ground_truth": "Da es sich um ein Verlöbnis handelt, verjähren die Ansprüche mit Ablauf eines Jahres nach der Auflösung. Max muss also innerhalb von einem Jahr nach der Trennung klagen."
+  },
+  {
+    "id": "eval_008_1",
+    "question_type": "faktenfrage",
+    "question": "Welche vier spezifischen Anforderungen müssen ein Wertrechteregister erfüllen, um den gesetzlichen Bestimmungen zu genügen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 973"
+      }
+    ],
+    "ground_truth": "Ein Wertrechteregister muss folgende Anforderungen erfüllen: 1. Es vermittelt den Gläubigern mittels technischer Verfahren die Verfügungsmacht über ihre Rechte (nicht aber dem Schuldner). 2. Seine Integrität ist durch angemessene technische und organisatorische Massnahmen gegen unbefugte Veränderungen geschützt. 3. Der Inhalt der Rechte, die Funktionsweise des Registers und die Registrierungsvereinbarung sind im Register oder in damit verknüpften Begleitdaten festgehalten. 4. Die Gläubiger können die sie betreffenden Informationen und Registereinträge einsehen sowie die Integrität des sie betreffenden Registerinhalts ohne Zutun Dritter überprüfen."
+  },
+  {
+    "id": "eval_008_2",
+    "question_type": "alltagsfall",
+    "question": "Max möchte sein Forderungsrecht an eine digitale Plattform übertragen, damit er es nicht mehr persönlich geltend machen muss. Er fragt einen Anwalt, ob dafür ein spezielles Register notwendig ist und wer die Verantwortung für dessen Funktion trägt. Was sagt das Gesetz dazu über die Definition eines solchen Registers und die Pflichten des Schuldners?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 973"
+      }
+    ],
+    "ground_truth": "Gemäss dem Gesetz ist ein solches Instrument ein 'Registerwertrecht', wenn es gemäss einer Vereinbarung der Parteien in einem Wertrechteregister eingetragen ist und nur über dieses Register geltend gemacht und übertragen werden kann. Der Schuldner hat dabei die Pflicht sicherzustellen, dass das Register dessen Zweck entsprechend organisiert ist und jederzeit gemäss der Registrierungsvereinbarung funktioniert."
+  },
+  {
+    "id": "eval_009_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Umständen endet die Nutzniessung automatisch, und wie lange kann sie bei juristischen Personen maximal dauern?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 749"
+      }
+    ],
+    "ground_truth": "Die Nutzniessung endet mit dem Tode des Berechtigten und für juristische Personen mit deren Auflösung. Sie kann jedoch für diese höchstens 100 Jahre dauern."
+  },
+  {
+    "id": "eval_009_2",
+    "question_type": "alltagsfall",
+    "question": "Ein gemeinnütziger Verein möchte eine Nutzniessung an einem Grundstück einrichten. Wie lange darf dieser Anspruch theoretisch bestehen bleiben, wenn der Verein eines Tages aufgelöst wird?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 749"
+      }
+    ],
+    "ground_truth": "Die Nutzniessung endet für juristische Personen mit deren Auflösung. Der Verein kann die Nutzniessung höchstens 100 Jahre nutzen."
+  },
+  {
+    "id": "eval_010_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Frist hat ein Gläubiger, um eine Klage auf Zahlung anzuheben, wenn der Rechtsvorschlag nur nach Hinterlegung des streitigen Betrages bewilligt wurde?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 184"
+      }
+    ],
+    "ground_truth": "Der Gläubiger muss binnen zehn Tagen die Klage auf Zahlung anheben."
+  },
+  {
+    "id": "eval_010_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Schuldner hat einen Rechtsvorschlag gestellt und den streitigen Betrag hinterlegt, woraufhin der Richter den Rechtsvorschlag bewilligt hat. Der Gläubiger reagiert jedoch nicht auf die Aufforderung des Gerichts. Was passiert nun mit dem hinterlegten Geld?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 184"
+      }
+    ],
+    "ground_truth": "Die Hinterlage wird zurückgegeben."
+  },
+  {
+    "id": "eval_011_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Pflichten hat ein Schuldner gegenüber aufgezeichneten Vermögensstücken, wenn eine Straffolge nach Art. 169 StGB vorliegt, und welche Ausnahme besteht für den Lebensunterhalt?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 164"
+      }
+    ],
+    "ground_truth": "Der Schuldner ist verpflichtet, dafür zu sorgen, dass die aufgezeichneten Vermögensstücke erhalten bleiben oder durch gleichwertige ersetzt werden. Er darf jedoch davon so viel verbrauchen, als nach dem Ermessen des Betreibungsbeamten zu seinem und seiner Familie Lebensunterhalt erforderlich ist."
+  },
+  {
+    "id": "eval_011_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Schuldner hat sein Auto verkauft, das im Vollstreckungsverfahren aufgezeichnet war, um Geld für die Miete der Familie zu bekommen. Was muss er tun und welche Rolle spielt dabei der Betreibungsbeamte?",
+    "expected_articles": [
+      {
+        "sr_nummer": "281.1",
+        "artikel_nummer": "Art. 164"
+      }
+    ],
+    "ground_truth": "Der Schuldner ist verpflichtet, dafür zu sorgen, dass das Fahrzeug erhalten bleibt oder durch ein gleichwertiges ersetzt wird, auch wenn er es verkauft hat. Er darf nur den Betrag verbrauchen, der nach dem Ermessen des Betreibungsbeamten für seinen und seiner Familie Lebensunterhalt erforderlich ist. Der Betreibungsbeamte muss den Schuldner auf diese Pflichten und die Straffolge ausdrücklich aufmerksam machen."
+  },
+  {
+    "id": "eval_012_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen gilt ein Kaufvertrag als genehmigt, wenn der Käufer die Sache vor der Prüfung erhalten hat?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 225"
+      }
+    ],
+    "ground_truth": "Der Kauf gilt als genehmigt, wenn der Käufer nicht innerhalb der vertragsmässigen oder üblichen Frist (oder sofort auf Aufforderung) die Nichtannahme erklärt oder die Sache zurückgibt. Zudem gilt der Kauf als genehmigt, wenn der Käufer den Preis ohne Vorbehalt ganz oder zum Teile bezahlt oder über die Sache in anderer Weise verfügt als es zur Prüfung nötig ist."
+  },
+  {
+    "id": "eval_012_2",
+    "question_type": "alltagsfall",
+    "question": "Max hat eine neue Kamera gekauft und sie vor der Abholung von einem Freund ausgeliehen, um das Bildmaterial zu prüfen. Der Verkäufer fordert ihn nun auf, die Ware zurückzugeben, da keine Frist mehr verstrichen ist. Max erklärt jedoch sofort, dass er den Kauf nicht genehmigt, weil er die Prüfung nicht abschließen konnte. Ist der Kaufvertrag in diesem Fall noch gültig oder gilt er als genehmigt?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 225"
+      }
+    ],
+    "ground_truth": "Der Kauf gilt als genehmigt, da Max über die Sache verfügt hat (Ausleihen an einen Freund), was mehr ist als nur zur Prüfung nötig. Die sofortige Erklärung der Nichtannahme reicht nicht aus, um den Verkauf rückgängig zu machen, sobald eine solche Verfügung erfolgt ist."
+  },
+  {
+    "id": "eval_013_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen kann ein Eigentümer oder Nutzungsberechtigter Schadenersatz verlangen, wenn Quellen oder Brunnen durch Bauten anderer abgegraben oder beeinträchtigt wurden?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 706"
+      }
+    ],
+    "ground_truth": "Schadenersatz kann verlangt werden, wenn Quellen und Brunnen in erheblicher Weise benutzt oder zum Zwecke der Verwertung gefasst worden sind und diese durch Bauten, Anlagen oder Vorkehrungen anderer Art zum Nachteil des Eigentümers oder Nutzungsberechtigten abgegraben, beeinträchtigt oder verunreinigt wurden. Ist der Schaden weder absichtlich noch fahrlässig zugefügt oder trifft den Beschädigten selbst ein Verschulden, bestimmt das Gericht nach seinem Ermessen, ob, in welchem Umfange und in welcher Weise Ersatz zu leisten ist."
+  },
+  {
+    "id": "eval_013_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Nachbar hat versehentlich durch den Bau eines neuen Garagens die Quelle auf meinem Grundstück so beeinträchtigt, dass mein Brunnen austrocknet. Ich habe jedoch selbst keine Fehler bei der Nutzung meines Grundstücks begangen und der Nachbargarage war nicht absichtlich geplant, um meine Quelle zu schädigen. Was kann ich nun verlangen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 706"
+      }
+    ],
+    "ground_truth": "Da der Schaden weder absichtlich noch fahrlässig zugefügt wurde und Sie als Beschädigter kein Verschulden aufweisen, bestimmt das Gericht nach seinem Ermessen, ob, in welchem Umfange und in welcher Weise Ersatz zu leisten ist."
+  },
+  {
+    "id": "eval_014_1",
+    "question_type": "faktenfrage",
+    "question": "In welchen Branchen ist es gesetzlich vorgeschrieben, dass der tatsächlich zu bezahlende Preis in Schweizerfranken stets mit dem Angebot bekanntgegeben werden muss?",
+    "expected_articles": [
+      {
+        "sr_nummer": "942.211",
+        "artikel_nummer": "Art. 10"
+      }
+    ],
+    "ground_truth": "Die Pflicht zur Preisbekanntgabe besteht für Dienstleistungen im Coiffeurgewerbe, Garagegewerbe (Serviceleistungen), Gastgewerbe und Hotellerie, Kosmetische Institute und Körperpflege, Fitnessinstitute sowie Sportanlagen, Taxigewerbe, Unterhaltungsgewerbe (Theater, Konzerte, Kinos etc.), Vermietung von Fahrzeugen/ Geräten, Wäschereien und Textilreinigungen, Parkieren, Fotobranche (standardisierte Leistungen), Kurswesen, Flug- und Pauschalreisen, Reisebuchungsleistungen, Fernmeldedienste, damit verbundene Informations- und Beratungsdienste über Fernmeldenetze, Bankdienstleistungen (Kontoeröffnung/-führung/-schliessung, Zahlungsverkehr, Kreditkarten, Währungsumtausch), Teilzeitnutzungsrechte an Immobilien, Dienstleistungen im Zusammenhang mit Arzneimitteln/Medizinprodukten sowie Tier- und Zahnärzten, Bestattungsinstitute und Notariatsdienstleistungen."
+  },
+  {
+    "id": "eval_014_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Kunde möchte ein Auto bei einer Garage reparieren lassen. Darf die Werkstatt den Kunden separat für die Serviceleistung berechnen, wenn der Pauschalpreis bereits bekanntgegeben wurde?",
+    "expected_articles": [
+      {
+        "sr_nummer": "942.211",
+        "artikel_nummer": "Art. 10"
+      }
+    ],
+    "ground_truth": "Nein, dies ist nicht erlaubt. Gemäss Artikel 10 muss im Angebot stets der tatsächlich zu bezahlende Preis in Schweizerfranken bekanntgegeben werden. Überwälzte öffentliche Abgaben sowie weitere nicht frei wählbare Zuschläge jeglicher Art (namentlich für Service oder Bearbeitung) müssen im Preis enthalten sein und dürfen separat nicht berechnet werden."
+  },
+  {
+    "id": "eval_015_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen ist eine Vereinbarung, die Gewährleistungspflicht des Verkäufers aufzuheben oder zu beschränken, nach Schweizer Recht ungültig?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 192"
+      }
+    ],
+    "ground_truth": "Eine solche Vereinbarung ist ungültig, wenn der Verkäufer das Recht eines Dritten absichtlich verschwiegen hat."
+  },
+  {
+    "id": "eval_015_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Käufer kauft ein Grundstück von einem Verkäufer. Der Käufer weiß nicht, dass eine Nachbarschaftsklage gegen das Grundstück läuft, die bereits vor dem Kauf anhängig war. Was ist nun bezüglich der Gewährleistungspflicht des Verkäufers?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 192"
+      }
+    ],
+    "ground_truth": "Da der Käufer zur Zeit des Vertragsabschlusses die Gefahr der Entwehrung kannte, hat der Verkäufer nur insofern Gewähr zu leisten, als er sich ausdrücklich dazu verpflichtet hat."
+  },
+  {
+    "id": "eval_016_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen kann ein Grundstückserwerber, der nicht persönlich für die darauf lastenden Schulden haftet, Grundpfandrechte ablösen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 828"
+      }
+    ],
+    "ground_truth": "Der Erwerber muss den Gläubigern die beabsichtigte Ablösung schriftlich mit halbjähriger Kündigung mitteilen. Dies gilt solange keine Betreibung erfolgt ist. Der Ablösungsbetrag wird unter die Gläubiger nach ihrem Range verteilt. Bei einem entgeltlichen Erwerb zahlt er den Erwerbspreis, bei unentgeltlichem Erwerb den Betrag, auf den er das Grundstück wertet."
+  },
+  {
+    "id": "eval_016_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Paar kauft eine Villa für 800'000 Franken. Die darauf lastende Hypothek beträgt jedoch 1'200'000 Franken, und die Eheleute haben keine persönliche Haftung übernommen. Sie planen den Kauf, aber es ist noch keine Betreibung eingereicht worden. Was können sie tun, um die überhöhte Last zu beseitigen, und wie müssen sie das vorgehen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 828"
+      }
+    ],
+    "ground_truth": "Da der Wert des Grundstückes (800'000 CHF) die Hypothek lastet (1'200'000 CHF) übersteigt, können sie als Erwerber ohne persönliche Haftung die Grundpfandrechte ablösen. Sie müssen den Gläubigern die beabsichtigte Ablösung schriftlich mit halbjähriger Kündigung mitteilen. Der Ablösungsbetrag wird unter die Gläubiger nach ihrem Range verteilt."
+  },
+  {
+    "id": "eval_017_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Behörden und Personen sind gemäß der aktuellen Rechtslage verpflichtet, Angaben zur Beurkundung des Personenstandes zu melden?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 40"
+      }
+    ],
+    "ground_truth": "Der Bundesrat bestimmt die Personen und Behörden, die verpflichtet sind, die zur Beurkundung des Personenstandes nötigen Angaben zu melden."
+  },
+  {
+    "id": "eval_017_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Bürger meldet versehentlich eine falsche Geburtsadresse an das zuständige Amt. Welche Konsequenzen können laut Gesetz für diesen Verstoß gegen die Meldepflicht drohen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 40"
+      }
+    ],
+    "ground_truth": "Verstösse gegen die Meldepflicht können mit Busse geahndet werden."
+  },
+  {
+    "id": "eval_018_1",
+    "question_type": "faktenfrage",
+    "question": "Welchem Rechtsstatus sind Vereine gleichzustellen, die noch keine eigene Persönlichkeit besitzen?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 62"
+      }
+    ],
+    "ground_truth": "den einfachen Gesellschaften"
+  },
+  {
+    "id": "eval_018_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Sportverein möchte sich als eigenständige Rechtspersönlichkeit registrieren lassen, hat aber noch keine erworben. Wie werden diese Vereinigungen im Schweizer Zivilgesetzbuch behandelt?",
+    "expected_articles": [
+      {
+        "sr_nummer": "210",
+        "artikel_nummer": "Art. 62"
+      }
+    ],
+    "ground_truth": "Sie sind den einfachen Gesellschaften gleichgestellt."
+  },
+  {
+    "id": "eval_019_1",
+    "question_type": "faktenfrage",
+    "question": "Welche Formvoraussetzung ist für die Gültigkeit einer Abtretung erforderlich?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 165"
+      }
+    ],
+    "ground_truth": "Die Abtretung bedarf zu ihrer Gültigkeit der schriftlichen Form."
+  },
+  {
+    "id": "eval_019_2",
+    "question_type": "alltagsfall",
+    "question": "Ein Freund möchte mir seine Forderung gegen einen Dritten abtreten, ohne dass wir einen Vertrag unterschreiben. Ist das möglich?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 165"
+      }
+    ],
+    "ground_truth": "Ja, die Verpflichtung zum Abschluss eines Abtretungsvertrages kann formlos begründet werden."
+  },
+  {
+    "id": "eval_020_1",
+    "question_type": "faktenfrage",
+    "question": "Unter welchen Voraussetzungen ist es einem Arbeitgeber gestattet, einen Teil des Lohnes eines Arbeitnehmers zurückzuhalten?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 323"
+      }
+    ],
+    "ground_truth": "Ein Arbeitgeber darf einen Teil des Lohnes zurückbehalten, sofern dies verabredet oder üblich ist oder durch einen Normalarbeitsvertrag oder einen Gesamtarbeitsvertrag bestimmt wird."
+  },
+  {
+    "id": "eval_020_2",
+    "question_type": "alltagsfall",
+    "question": "Ich bin seit einem Monat angestellt und mein Arbeitgeber behält pro Monatsabrechnung 15% meines Lohnes ein, da er angeblich eine hohe Anzahlung für meine Arbeitskleidung hat. Er hat mir dazu nichts schriftlich zugesichert. Ist dieser Rückbehalt rechtmäßig?",
+    "expected_articles": [
+      {
+        "sr_nummer": "220",
+        "artikel_nummer": "Art. 323"
+      }
+    ],
+    "ground_truth": "Nein, der Rückbehalt ist nicht rechtmäßig, da keine Vereinbarung oder übliche Praxis vorliegt und kein Normalarbeitsvertrag oder Gesamtarbeitsvertrag dies vorsieht. Ohne eine solche Grundlage gilt der zurückbehaltene Lohn als Sicherheit für Forderungen des Arbeitgebers aus dem Arbeitsverhältnis und nicht als Konventionalstrafe."
+  },
+  {
+    "id": "neg_001",
+    "question_type": "nicht im Gesetzestext",
+    "question": "Wie hoch ist der aktuelle Mehrwertsteuersatz (Normalsatz) in der Schweiz?",
+    "expected_articles": [],
+    "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten."
+  },
+  {
+    "id": "neg_002",
+    "question_type": "nicht im Gesetzestext",
+    "question": "Welche Geschwindigkeitslimite gilt innerorts für Elektro-Trottinette?",
+    "expected_articles": [],
+    "ground_truth": "Keine ausreichende Grundlage in den bereitgestellten Gesetzestexten."
+  }
+]

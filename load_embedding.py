@@ -1,6 +1,9 @@
 from fastembed import TextEmbedding
 
-model = TextEmbedding(
-    model_name="intfloat/multilingual-e5-large",
-    cache_dir="./meine_fastembed_modelle",
-)
+
+def load_embedding_model():
+    """Lädt das Embedding-Modell für die semantische Suche."""
+    TextEmbedding(
+        model_name="intfloat/multilingual-e5-large",
+        cache_dir="./meine_fastembed_modelle",
+    )

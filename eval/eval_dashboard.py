@@ -9,7 +9,7 @@ import streamlit as st
 
 
 def _discover_result_files() -> list[Path]:
-    files = sorted(Path(".").glob("eval_results*.json"))
+    files = sorted(Path("eval/result_data/").glob("eval_results*.json"))
     return [f for f in files if f.is_file()]
 
 

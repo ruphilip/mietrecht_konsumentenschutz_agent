@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from ollama import Client as OllamaClient
 
-DEFAULT_OLLAMA_HOST = "http://localhost:11434"
+from config import OLLAMA_HOST
 
 # Sinnvolle Kandidatenliste für Schweizer Rechts-RAG, Deutsch & Tool-Calling
 CANDIDATE_MODELS: list[str] = [
@@ -17,6 +17,7 @@ CANDIDATE_MODELS: list[str] = [
     "gemma4:12b",
     "gemma4:e4b",
     "llama3.1:8b",
+    "ornith-1.5:9b",
 ]
 
 
@@ -58,7 +59,7 @@ def _normalize_tag(name: str) -> str:
 
 def check_ollama_and_models(
     candidate_models: list[str] | None = None,
-    host: str = DEFAULT_OLLAMA_HOST,
+    host: str = OLLAMA_HOST,
     timeout: float = 3.0,
 ) -> OllamaStatus:
     """Prüft, ob Ollama läuft und welche Kandidatenmodelle lokal verfügbar sind."""

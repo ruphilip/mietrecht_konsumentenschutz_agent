@@ -1,0 +1,705 @@
+[
+  {
+    "id": "lab_001",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 321"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 822.11 Art. 13",
+      "SR 220 Art. 321",
+      "SR 822.11 Art. 26",
+      "SR 822.11 Art. 12",
+      "SR 822.11 Art. 36"
+    ],
+    "recall": 1.0,
+    "mrr": 0.5,
+    "map": 0.5,
+    "groundedness": 0.9,
+    "relevance": 1.0,
+    "unsupported_claims": [
+      "Die Modellantwort erwähnt die Einschränkung für Arbeitnehmer mit Familienpflichten (Art. 36 ArG), was zwar korrekt ist, aber nicht direkt zur Beantwortung der allgemeinen Frage 'Muss ich Überstunden machen, wenn mein Chef das verlangt?' beiträgt, da diese Einschränkung nur für einen Teil der Bevölkerung gilt und die allgemeine Verpflichtung aus Art. 321 OR nicht relativiert."
+    ],
+    "reasoning": "Die Modellantwort stimmt inhaltlich mit dem Goldstandard überein: Sie bestätigt die Pflicht zur Leistung notwendiger Überstunden unter den Bedingungen der Leistungsfähigkeit und Zumutbarkeit (Art. 321 c OR). Die Zitation von Art. 321 c SR 220 ist korrekt und belegt die Kernaussage vollständig. Die zusätzliche Erwähnung von Art. 12 ArG und Art. 36 ArG sind zwar im Kontext der Quellen vorhanden, aber für die direkte Beantwortung der Frage nicht zwingend erforderlich; dennoch senken sie den groundedness_score leicht, da sie als 'unnötige' Zusatzinformationen gewertet werden können, obwohl sie rechtlich korrekt sind. Es gibt keine unbelegten Behauptungen oder falschen Artikelzitationen.",
+    "answer": "Ja, Sie müssen Überstunden machen, wenn dies im Einverständnis mit Ihnen vereinbart wird oder wenn es notwendig ist und Sie die Leistung danach leisten können.\n\nGemäss **Art. 321 c OR (SR 220)** ist der Arbeitnehmer dazu verpflichtet, Überstundenarbeit zu leisten, soweit er sie zu leisten vermag und sie ihm nach Treu und Glauben zugemutet werden kann. Dies gilt, wenn gegenüber dem üblichen oder vertraglich bestimmten Umfang die Leistung von Überstunden notwendig ist.\n\nZusätzlich regelt **Art. 12 ArG (SR 822.11)**, dass die wöchentliche Höchstarbeitszeit ausnahmsweise überschritten werden darf, etwa wegen Dringlichkeit der Arbeit, ausserordentlichem Arbeitsandrang oder zur Vermeidung von Betriebsstörungen.\n\nEs gibt jedoch eine wichtige Einschränkung für Arbeitnehmer mit Familienpflichten: Gemäss **Art. 36 ArG (SR 822.11)** dürfen diese Personen nur mit ihrem ausdrücklichen Einverständnis zu Überzeitarbeit herangezogen werden."
+  },
+  {
+    "id": "lab_002",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": false,
+    "base_article_hit": false,
+    "matched_articles": [],
+    "missing_articles": [
+      "SR 220 Art. 321"
+    ],
+    "retrieved_articles": [
+      "SR 822.11 Art. 11",
+      "SR 822.11 Art. 36",
+      "SR 822.11 Art. 22",
+      "SR 220 Art. 329",
+      "SR 822.11 Art. 13"
+    ],
+    "recall": 0.0,
+    "mrr": 0.0,
+    "map": 0.0,
+    "groundedness": 0.0,
+    "relevance": 0.0,
+    "unsupported_claims": [
+      "Die Modellantwort behauptet fälschlicherweise, Paul könne auf Freizeit bestehen, obwohl der Goldstandard klar festhält, dass dies ohne Einverständnis beider Parteien nicht möglich ist.",
+      "Die Modellantwort zitiert zwar Art. 13 ArG korrekt, leitet daraus aber eine falsche Schlussfolgerung ab (dass die Freizeit 'bestanden' werden kann), da sie den fehlenden Konsens ignoriert und somit im Widerspruch zum Goldstandard steht."
+    ],
+    "reasoning": "Die Modellantwort ist inhaltlich falsch. Der Goldstandard besagt eindeutig: 'Freizeitkompensation setzt das Einverständnis des Arbeitnehmers und des Arbeitgebers voraus.' Da zwischen Paul und seinem Chef keine Abmachung getroffen wurde, kann Paul die Freizeit nicht einseitig verlangen; der Arbeitgeber muss den Lohnzuschlag zahlen. Die Modellantwort ignoriert diese zentrale Bedingung (Einigung) und kommt zu dem gegenteiligen Ergebnis ('Ja'), was eine direkte Verletzung des Goldstandards darstellt. Zudem ist die Zitation von Art. 13 ArG in diesem Kontext irreführend, da dieser Artikel nur den Lohnzuschlag regelt und die Möglichkeit der Freizeitkompensation unter der Bedingung einer Vereinbarung beschreibt, nicht aber einseitige Ansprüche begründet.",
+    "answer": "Ja, Paul kann auf die Freizeit bestehen, sofern er dies verlangt.\n\nGemäss **Art. 13 des Arbeitsgesetzes (ArG SR 822.11)** ist für Überzeitarbeit grundsätzlich ein Lohnzuschlag von mindestens 25 Prozent auszurichten. Eine Ausnahme hiervon besteht nur dann, wenn die Überzeitarbeit im Einverständnis mit dem einzelnen Arbeitnehmer innert eines angemessenen Zeitraums durch Freizeit von gleicher Dauer ausgeglichen wird; in diesem Fall ist kein Zuschlag auszurichten.\n\nDa zwischen Paul und seinem Chef keine Abmachung getroffen wurde, liegt kein solcher Ausgleich vor. Daher muss der Arbeitgeber für die geleistete Überzeitarbeit den gesetzlichen Lohnzuschlag zahlen und kann sie nicht einseitig als Freizeit behandeln."
+  },
+  {
+    "id": "ren_001",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 256"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 256",
+      "SR 220 Art. 278",
+      "SR 221.213.11 Art. 8",
+      "SR 220 Art. 267",
+      "SR 281.1 Art. 8"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie zitiert den korrekten Artikel (SR 220 Art. 256 a) und die entsprechende Vorschrift korrekt wieder. Die zusätzliche Information bezüglich Pachtverhältnissen (Art. 278 SR 220) ist durch den abgerufenen Kontext belegt und stellt eine sinnvolle, aber nicht vom Goldstandard geforderte Ergänzung dar, die keine Abstriche bei der Treue zum Goldstandard erfordert.",
+    "answer": "Ja, Sie können das Protokoll verlangen. Gemäss **Art. 256 a SR 220** muss der Vermieter dem neuen Mieter auf dessen Verlangen bei der Übergabe der Sache zur Einsicht ein Rückgabeprotokoll vorlegen, sofern dieses bei Beendigung des vorangegangenen Mietverhältnisses erstellt worden ist.\n\nHinweis: Diese Regelung gilt für Mietverhältnisse. Falls es sich um ein Pachtverhältnis handelt, wäre entsprechend **Art. 278 SR 220** zu prüfen."
+  },
+  {
+    "id": "ren_002",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 221.213.11 Art. 8",
+      "SR 220 Art. 267",
+      "SR 220 Art. 260"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich exakt mit dem Goldstandard überein: Sie bestätigt die Pflicht zur Duldung der Reparaturarbeiten (Art. 257 h OR) und verknüpft dies korrekt mit der Situation eines tropfenden Wasserrohrs als Mangel/Schaden. Die Zitation von Art. 257 h und Art. 257 g ist durch den abgerufenen Kontext vollständig belegt. Es gibt keine unbelegten Behauptungen oder Abweichungen vom Goldstandard.",
+    "answer": "Ja, Sie müssen den Mieterhandwerker zulassen.\n\nGemäss **Art. 257 h OR (SR 220)** muss der Mieter Arbeiten an der Sache dulden, wenn sie zur Beseitigung von Mängeln oder zur Behebung oder Vermeidung von Schäden notwendig sind. Ein tropfendes Wasserrohr fällt unter diese Definition eines Mangels/Schadens, der behoben werden muss.\n\nZusätzlich ist Ihnen gemäss **Art. 257 g OR (SR 220)** die Pflicht auferlegt, Mängel, die Sie nicht selbst zu beseitigen haben, dem Vermieter zu melden. Da es sich um eine Reparatur handelt, die Sie nicht eigenständig durchführen können, müssen Sie den Vermieter informieren, damit dieser die notwendigen Arbeiten veranlassen kann."
+  },
+  {
+    "id": "ren_003",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 220 Art. 287",
+      "SR 220 Art. 223",
+      "SR 220 Art. 267",
+      "SR 220 Art. 260"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein. Sie bestätigt die Pflicht zur Erlaubnis der Besichtigung für den Verkaufszweck und nennt korrekt die beiden wesentlichen Pflichten des Vermieters aus SR 220 Art. 257 h (rechtzeitige Anzeige und Rücksichtnahme auf Mieterinteressen). Die Zitation des Artikels ist korrekt, und es werden keine unbelegten Behauptungen gemacht.",
+    "answer": "Ja, Sie müssen dem Vermieter gestatten, die Wohnung zu besichtigen, wenn dies für den Verkauf notwendig ist (Art. 257 h).\n\nDer Vermieter muss dabei folgende Punkte beachten:\n*   Er muss Ihnen die Besichtigung **rechtzeitig anzeigen**.\n*   Er muss bei der Durchführung auf Ihre Interessen **Rücksicht nehmen** (Art. 257 h)."
+  },
+  {
+    "id": "ren_004",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": false,
+    "base_article_hit": false,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [
+      "SR 220 Art. 259"
+    ],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 220 Art. 260",
+      "SR 220 Art. 270"
+    ],
+    "recall": 0.5,
+    "mrr": 1.0,
+    "map": 0.5,
+    "groundedness": 0.6,
+    "relevance": 0.85,
+    "unsupported_claims": [
+      "Die Modellantwort zitiert Art. 257 h SR 220 für den Anspruch auf Mietminderung (Art. 259 d) und Schadenersatz (Art. 259 e). Dies ist eine falsche Zitation, da Art. 257 h nur die Pflicht zur Duldung regelt und die Ansprüche lediglich verweist. Die eigentliche Rechtsgrundlage für Mietminderung und Schadenersatz fehlt in den abgerufenen Quellen (Goldstandard erwartet SR 220 Art. 259).",
+      "Die Modellantwort behauptet, die Quellen gäben keine Auskunft zur Berechnungsdauer der Mietminderung. Dies ist irreführend, da der Goldstandard impliziert, dass die Herabsetzung vom Zeitpunkt des Erfahrens bis zur Behebung berechnet wird (hier: 2 Wochen ab Donnerstag/Monat), was logisch aus den Umständen ableitbar ist, auch wenn der genaue Artikeltext fehlt."
+    ],
+    "reasoning": "Die Modellantwort ist inhaltlich weitgehend korrekt und deckt die Kernfragen des Goldstandards gut ab (Duldungspflicht, Mietminderung bei Beeinträchtigung, Schadenersatz bei Verschulden). Allerdings enthält sie eine faktische Fehlzitation: Sie verweist für die Ansprüche auf Art. 259 (Mietminderung/Schadenersatz) auf Art. 257 h, obwohl diese Artikel im abgerufenen Kontext nicht enthalten sind und rechtlich unterschiedliche Normen darstellen. Da der Goldstandard explizit SR 220 Art. 259 als Grundlage nennt und die Quelle fehlt, wird dies als unbelegte Behauptung gewertet. Die Antwort ist dennoch relevant, da sie die Situation korrekt einordnet, auch wenn die Quellenlage unvollständig ist.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann Ihre Situation wie folgt beurteilt werden:\n\n**1. Muss die Reparatur akzeptiert werden?**\nJa, Sie müssen die Arbeiten dulden, da sie zur Beseitigung eines Schadens notwendig sind.\n*   **Rechtsgrundlage:** Art. 257 h SR 220 besagt: „Der Mieter muss Arbeiten an der Sache dulden, wenn sie zur Beseitigung von Mängeln oder zur Behebung oder Vermeidung von Schäden notwendig sind.\"\n\n**2. Kann weniger Miete gezahlt werden?**\nJa, Sie haben einen Anspruch auf Herabsetzung des Mietzinses.\n*   **Rechtsgrundlage:** Art. 257 h SR 220 erwähnt ausdrücklich: „allfällige Ansprüche des Mieters auf Herabsetzung des Mietzinses (Art. 259 d ) ... bleiben vorbehalten.\"\n\n**3. Für wie lange kann die Miete herabgesetzt werden?**\nDie Quellen geben keine Auskunft darüber, für welche Dauer oder in welchem Ausmass der Mietzins herabzusetzen ist. Art. 257 h SR 220 erwähnt nur den Anspruch auf Herabsetzung, definiert aber nicht die Berechnungsmethode oder die zeitliche Begrenzung (z. B. pro Tag oder pro Woche).\n*   **Hinweis:** Die Quellen erwähnen zwar eine Frist von 30 Tagen für Mietzinserhöhungen (Art. 270 b SR 220), aber keine entsprechende Frist oder Berechnungsgrundlage für Herabsetzungen bei Reparaturen.\n\n**4. Was ist, wenn durch den Schaden etwas von Ihnen kaputtgegangen ist?**\nSie haben einen Anspruch auf Schadenersatz.\n*   **Rechtsgrundlage:** Art. 257 h SR 220 erwähnt: „...und auf Schadenersatz (Art. 259 e ) bleiben vorbehalten.\"\n\n**Zusammenfassung der Lücken in den Quellen:**\nDie bereitgestellten Texte bestätigen, dass Sie die Arbeiten dulden müssen und Ansprüche auf Mietminderung sowie Schadenersatz haben, enthalten jedoch **keine Informationen** dazu:\n*   Wie genau die Höhe der Mietminderung zu berechnen ist.\n*   Ob es eine gesetzliche Obergrenze für die Dauer der Minderung gibt (die Quellen nennen nur die Dauer der Bauarbeiten von zwei Wochen als Faktum Ihrer Frage, nicht als rechtliche Grenze).\n*   Welche spezifischen Pflichten Sie während der Arbeiten haben (z. B. ob Sie den Schaden selbst melden müssen), abgesehen von der allgemeinen Sorgfaltspflicht in Art. 257 f SR 220.\n\nDa die Quellen keine Details zur Berechnung der Mietminderung oder zu spezifischen Schadensersatzansprüchen bei Beschädigung durch Dritte/Vermieter enthalten, kann diese Frage nicht beantwortet werden."
+  },
+  {
+    "id": "ren_005",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 221.213.11 Art. 2",
+      "SR 281.1 Art. 284",
+      "SR 220 Art. 261",
+      "SR 210 Art. 169"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 0.0,
+    "relevance": 0.0,
+    "unsupported_claims": [
+      "Die Behauptung, dass keine Antwort möglich ist, da die Regelung nicht enthalten ist, ist falsch. Die Quelle [SR 220 Art. 257] enthält explizit die Regelung für Besichtigungen nach einer Kündigung (Art. 257 Abs. 2: '...soweit dies für den Unterhalt, den Verkauf oder die Wiedervermietung notwendig ist')."
+    ],
+    "reasoning": "Die Modellantwort widerspricht dem Goldstandard fundamental. Der Goldstandard gibt eine klare Ja/Nein-Antwort ('Ja, sofern dies für die Wiedervermietung notwendig ist') basierend auf SR 220 Art. 257. Die Modellantwort verneint jedoch die Beantwortbarkeit und argumentiert fälschlicherweise, dass der Artikel keine Bestimmungen für die Situation nach einer Kündigung enthalte. Dies ignoriert vollständig den zweiten Satz von Art. 257 im abgerufenen Kontext, der genau diese Situation ('Wiedervermietung') regelt. Da die Modellantwort inhaltlich falsch ist und nicht durch die Quellen belegt werden kann (im Gegenteil: sie wird durch die Quelle widerlegt), erhält sie eine Punktzahl von 0.",
+    "answer": "Basierend auf den bereitgestellten Quellen ist keine Antwort möglich, da diese Regelung nicht enthalten ist.\n\nDie Quelle [OR SR 220 Art. 257] regelt zwar Besichtigungen durch den **Vermieter** während eines bestehenden Mietverhältnisses (Art. 257 Abs. 2), enthält aber keine Bestimmungen für die Situation nach einer Kündigung des Mieters oder für Besichtigungen durch potenzielle neue Mieter. Die anderen Quellen ([VMWG SR 221.213.11], [SchKG SR 281.1], [OR SR 220 Art. 261], [ZGB SR 210 Art. 169]) behandeln ebenfalls nicht die Pflicht eines gekündigten Mieters, neue Interessenten Zugang zu gewähren."
+  },
+  {
+    "id": "lab_003",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 322"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 322",
+      "SR 220 Art. 349",
+      "SR 220 Art. 326",
+      "SR 220 Art. 414",
+      "SR 220 Art. 324"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein: Sie bestätigt, dass bei fehlender Vereinbarung der übliche Lohn gilt (Art. 414), und erwähnt korrekt die Ausnahme für Hausgemeinschaften gemäß Art. 322. Alle Aussagen sind durch die abgerufenen Quellen belegt, es gibt keine unbelegten Behauptungen oder falschen Zitationen.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann der Lohn wie folgt bestimmt werden:\n\nDa im Vertrag kein Lohn festgesetzt ist, gilt nach **Art. 414 OR (SR 220)** der übliche Lohn als vereinbart, sofern keine Taxe besteht. Falls eine Taxe für die Branche existiert, wird diese anstelle des üblichen Lohnes angewendet.\n\nZusätzlich muss beachtet werden, dass der Arbeitgeber den Arbeitnehmer in Hausgemeinschaft mit Unterkunft und Verpflegung unterhält; dies bildet einen Teil des Lohnes, sofern nichts anderes verabredet oder üblich ist (**Art. 322 OR (SR 220)**)."
+  },
+  {
+    "id": "lab_004",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 327"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 321",
+      "SR 220 Art. 349",
+      "SR 220 Art. 327",
+      "SR 944.3 Art. 17"
+    ],
+    "recall": 1.0,
+    "mrr": 0.3333,
+    "map": 0.3333,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie verweist korrekt auf SR 220 Art. 327 (die im Kontext als 'Art. 327 a' zitiert wird, was in der Quelle auch so vorhanden ist) und führt das Nichtigkeitsprinzip für Abreden zur Selbstbeteiligung notwendiger Auslagen an. Die Schlussfolgerung, dass der Arbeitgeber die Kosten übernehmen muss, entspricht der geforderten Antwort ('Nein'). Es gibt keine unbelegten Behauptungen oder Abweichungen vom Goldstandard.",
+    "answer": "Nach den bereitgestellten Quellen gilt die Klausel im Arbeitsvertrag nicht.\n\nGemäss **Art. 327 a SR 220** hat der Arbeitgeber dem Arbeitnehmer alle durch die Ausführung der Arbeit notwendig entstehenden Auslagen zu ersetzen. Der Artikel明确规定, dass Abreden, wonach der Arbeitnehmer die notwendigen Auslagen ganz oder teilweise selbst zu tragen habe, **nichtig** sind.\n\nEin Zugbillett für einen Kundentermin fällt unter die notwendigen Auslagen für die Arbeit (insbesondere bei auswärtigen Arbeitsorten, wie in Art. 327 a erwähnt). Daher muss der Arbeitgeber diese Kosten übernehmen und nicht der Arbeitnehmer."
+  },
+  {
+    "id": "lab_005",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 329"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 329",
+      "SR 220 Art. 335",
+      "SR 822.11 Art. 21"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie zitiert korrekt SR 220 Art. 329 a (die Quelle im Kontext) und leitet daraus für eine Person unter 20 Jahren (19 Jahre alt) und ein volles Dienstjahr die Mindestanspruch von fünf Wochen Ferien ab. Die Erklärung, dass vertragliche Regelungen diese gesetzliche Mindestgrenze nicht unterschreiten dürfen, ist korrekt. Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Gemäss den bereitgestellten Quellen stehen Ihnen als 19-Jähriger, der ein ganzes Dienstjahr gearbeitet hat, **mindestens fünf Wochen** Ferien zu.\n\nBegründung:\nNach **Art. 329 a SR 220** muss dem Arbeitnehmer bis zum vollendeten 20. Altersjahr für jedes Dienstjahr wenigstens fünf Wochen Ferien gewährt werden. Da Sie ein ganzes Jahr gearbeitet haben, greift die Regel für volle Dienstjahre.\n\nHinweis: Die in Ihrem Vertrag fehlenden zusätzlichen Ferientage sind nicht relevant, da das Gesetz (Art. 329 a SR 220) bereits eine Mindestanzahl von fünf Wochen vorschreibt, die durch den Arbeitsvertrag nicht unterschritten werden darf."
+  },
+  {
+    "id": "lab_006",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 330"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 330",
+      "SR 220 Art. 353",
+      "SR 822.11 Art. 45",
+      "SR 281.1 Art. 14",
+      "SR 220 Art. 322"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Beide belegen die Aussage 'Nein' durch Art. 330 a SR 220 und führen zutreffend aus, dass bei besonderem Verlangen des Arbeitnehmers das Zeugnis sich auf Art und Dauer beschränken muss, wodurch eine Bewertung von Leistung und Verhalten ausgeschlossen ist. Die Zitation ist korrekt und vollständig.",
+    "answer": "Nein, wenn Sie ausdrücklich nur eine einfache Bestätigung über die Art und Dauer des Arbeitsverhältnisses verlangen, darf der Arbeitgeber Ihre Leistung und Ihr Verhalten nicht bewerten.\n\nGemäss **Art. 330 a SR 220** (Bundesgesetz betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches) hat sich das Zeugnis auf Verlangen des Arbeitnehmers «auf Angaben über die Art und Dauer des Arbeitsverhältnisses zu beschränken». Eine Bewertung von Leistungen oder Verhalten ist in diesem Fall nicht zulässig."
+  },
+  {
+    "id": "lab_007",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 321"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 352",
+      "SR 220 Art. 327",
+      "SR 221.112.944 Art. 1",
+      "SR 210 Art. 752",
+      "SR 220 Art. 321"
+    ],
+    "recall": 1.0,
+    "mrr": 0.2,
+    "map": 0.2,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein. Sie zitiert korrekt SR 220 Art. 321 (Haftung des Arbeitnehmers bei fahrlässigem/absichtlichem Schaden) und erläutert das Sorgfaltsmaß richtig. Die zusätzlichen Informationen zu Heimarbeitnehmern (Art. 352a) und zur Eigenausstattung (Art. 327) sind zwar nicht im Goldstandard explizit genannt, werden aber durch die abgerufenen Quellen korrekt belegt und stellen keine Abweichung vom Kern der Frage dar, sondern eine vollständige Beantwortung im Kontext des Arbeitsrechts. Es gibt keine unbelegten Behauptungen.",
+    "answer": "Ja, Sie müssen den Schaden bezahlen, wenn er fahrlässig verursacht wurde. Gemäss **Art. 321 e OR (SR 220)** ist der Arbeitnehmer für Schäden verantwortlich, die er absichtlich oder fahrlässig dem Arbeitgeber zufügt. Da ein «aus Versehen» eingetreterner Schaden als Fahrlässigkeit gewertet wird, greift diese Haftung.\n\nDas Mass der Sorgfalt und damit die Höhe der Haftung bestimmt sich nach den Umständen des Einzelfalls, unter Berücksichtigung von:\n*   dem Berufsrisiko,\n*   dem Bildungsgrad oder den Fachkenntnissen, die zu der Arbeit verlangt werden, sowie\n*   den Fähigkeiten und Eigenschaften des Arbeitnehmers, die der Arbeitgeber gekannt hat oder hätte kennen sollen (vgl. **Art. 321 e OR, SR 220**).\n\nZusätzlich gilt: Wenn Sie Material oder Geräte vom Arbeitgeber erhalten haben, müssen Sie diese mit aller Sorgfalt behandeln und bei Mängeln sofort benachrichtigen (**Art. 352 a OR, SR 220**). Ist der Schaden schuldhaft eingetreten, haftet der Heimarbeitnehmer höchstens für den Ersatz der Selbstkosten des Materials oder der Geräte (**Art. 352 a OR, SR 220**).\n\nFalls Sie das Gerät selbst zur Verfügung gestellt haben, sind Sie gemäss **Art. 327 OR (SR 220)** dafür angemessen zu entschädigen, sofern nichts anderes verabredet oder üblich ist."
+  },
+  {
+    "id": "ren_006",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 221.213.11 Art. 18",
+      "SR 210 Art. 121",
+      "SR 281.1 Art. 136",
+      "SR 220 Art. 266"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich vollständig mit dem Goldstandard überein. Sie leitet korrekt aus Art. 257 e SR 220 ab, dass höchstens drei Monatsmieten (5400 CHF) als Kaution zulässig sind und widerlegt damit die Forderung von 7200 CHF. Zudem wird korrekt festgestellt, dass eine bar abgegebene Kaution ohne Hinterlegung bei einer Bank auf den Namen des Mieters nicht zulässig ist. Die im Kontext zitierte Bestimmung über bargeldzahlungen (Art. 136 SR 281.1) wird sachgerecht als irrelevant für diesen Fall eingestuft.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann die Frage wie folgt beantwortet werden:\n\n**Höchstbetrag der Kaution:**\nDer Vermieter darf höchstens **3 Monatszinse** als Sicherheit verlangen. Bei einer Miete von 1800 Franken pro Monat entspricht dies einem Höchstbetrag von **5400 Franken**. Eine Forderung von 7200 Franken wäre somit nicht zulässig, da sie den gesetzlichen Obergrenzen von Art. 257 e SR 220 widerspricht.\n\n**Verwahrungsort des Geldes:**\nDie Sicherheit muss bei einer Bank auf einem Sparkonto oder einem Depot hinterlegt werden, das **auf den Namen des Mieters** lautet (Art. 257 e SR 220). Eine bar abgegebene Kaution ohne diese Hinterlegung ist nicht zulässig.\n\n*Hinweis: Die Quellen erwähnen zwar in Art. 136 SR 281.1, dass Zahlungen bis zu 100'000 Franken bar geleistet werden können, dies bezieht sich jedoch auf Steigerungsbedingungen im Betreibungsverfahren und nicht auf die Hinterlegung einer Mietkaution nach Art. 257 e SR 220.*"
+  },
+  {
+    "id": "ren_007",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 220 Art. 266",
+      "SR 221.214.1 Art. 17"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 0.0,
+    "relevance": 0.0,
+    "unsupported_claims": [
+      "Die Modellantwort behauptet fälschlicherweise, dass der Vermieter bei Mietrückstand in Wohn- und Geschäftsräumen 'nichts tun muss' und keine Informationen vorliegen, obwohl Quelle SR 220 Art. 257 d explizit vorschreibt, dass der Vermieter eine Zahlungsfrist setzen und die Kündigung androhen muss.",
+      "Die Modellantwort ignoriert den zentralen Teil des Goldstandards (Fristsetzung von mindestens 30 Tagen für Wohnräume), indem sie behauptet, keine Auszugstermine seien in den Quellen genannt. Quelle SR 220 Art. 257 d enthält die Information 'kündigen ... mit einer Frist von mindestens 30 Tagen auf Ende eines Monats'.",
+      "Die Modellantwort leitet aus der Nichterwähnung konkreter Daten im Kontext eine Unmöglichkeit ab, während der Goldstandard diese Informationen klar definiert."
+    ],
+    "reasoning": "Die Modellantwort ist inhaltlich falsch und rechtlich irreführend. Sie verwechselt das Szenario (bewegliche Sache vs. Wohnraum) oder interpretiert die Quellen fehlerhaft. Der Goldstandard basiert auf SR 220 Art. 257 d, der für Wohn- und Geschäftsräume eine Zahlungsfrist von mindestens 30 Tagen vorschreibt. Die Modellantwort behauptet hingegen, dass für diesen Fall keine Informationen vorliegen und der Vermieter nichts tun müsse, was direkt dem Gesetzestext widerspricht. Da die Kerninformationen des Goldstandards (Fristsetzung durch Vermieter) als nicht vorhanden oder irrelevant abgetan werden, ist die Antwort weder korrekt noch relevant.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann die Antwort nur für den Fall gegeben werden, dass Sie eine **bewegliche Sache** mieten, die Ihrem **privaten Gebrauch** dient (z. B. ein Auto oder ein Gerät), während der Vermieter dies im Rahmen seiner **gewerblichen Tätigkeit** vermietet.\n\nIn diesem spezifischen Fall muss der Vermieter nichts tun, bevor er kündigt; Sie können das Mietverhältnis mit einer Frist von mindestens **30 Tagen auf Ende einer dreimonatigen Mietdauer** kündigen (SR 220 Art. 266 k). Da es sich hier um eine Kündigung durch den Mieter handelt, ist die Frage nach dem Auszugstermin an den Vermieter gebunden: Sie müssen innerhalb dieser gesetzten Frist ausziehen.\n\nFalls Sie jedoch **Wohn- oder Geschäftsräume** mieten (was in der Regel für Mietverhältnisse mit Mieteinkünften zutrifft), liefern die Quellen keine Information darüber, was der Vermieter tun muss, bevor er wegen Rückstands kündigt, noch wie schnell Sie dann ausziehen müssen. Die Quelle SR 220 Art. 257 d beschreibt zwar das Vorgehen des Vermieters bei Rückstand (schriftliche Zahlungsfrist setzen, Androhung der Kündigung), gibt aber keine konkreten Auszugstermine für den Mieter vor, wenn dieser nicht zahlt.\n\n**Zusammenfassung:**\n*   **Für bewegliche Sachen (privater Gebrauch):** Der Vermieter muss nichts tun; Sie können mit einer Frist von mindestens 30 Tagen auf Ende einer dreimonatigen Mietdauer kündigen und müssen dann ausziehen (SR 220 Art. 266 k).\n*   **Für Wohn- und Geschäftsräume:** Die Quellen nennen keine Voraussetzungen für die Kündigung durch den Vermieter bei Rückstand und keinen zwingenden Auszugstermin für den Mieter in diesem Szenario."
+  },
+  {
+    "id": "ren_008",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 262"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 262",
+      "SR 220 Art. 291",
+      "SR 220 Art. 270",
+      "SR 220 Art. 259",
+      "SR 220 Art. 273"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie zitiert den korrekten Artikel (Art. 262 Abs. 2 OR) und führt die drei gesetzlichen Verweigerungsgründe korrekt auf, wobei sie sachgerecht feststellt, dass eine generelle Ablehnung ohne diese Gründe nicht zulässig ist. Die Behauptungen sind durch den abgerufenen Kontext vollständig belegt.",
+    "answer": "Nein, der Vermieter darf die Zustimmung nicht allein deshalb verweigern, weil er die Untermiete generell nicht mag.\n\nGemäss **Art. 262 Abs. 1 und 2 OR (SR 220)** kann der Vermieter die Zustimmung zur Untervermietung nur dann verweigern, wenn einer der folgenden drei Gründe vorliegt:\na. Der Mieter weigert sich, dem Vermieter die Bedingungen der Untermiete bekanntzugeben;\nb. Die Bedingungen der Untermiete im Vergleich zu denjenigen des Hauptmietvertrags missbräuchlich sind;\nc. Dem Vermieter aus der Untermiete wesentliche Nachteile entstehen.\n\nDa Sie angegeben haben, dass Sie alle Infos gegeben haben (kein Grund a), die Bedingungen fair sind (kein Grund b) und keine Nachteile entstehen (kein Grund c), liegt kein gesetzlicher Verweigerungsgrund vor. Eine generelle Ablehnung ohne diese Gründe ist nach **Art. 262 OR** nicht zulässig."
+  },
+  {
+    "id": "ren_009",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": false,
+    "base_article_hit": false,
+    "matched_articles": [],
+    "missing_articles": [
+      "SR 220 Art. 264"
+    ],
+    "retrieved_articles": [
+      "SR 281.1 Art. 303",
+      "SR 221.213.11 Art. 2",
+      "SR 281.1 Art. 305",
+      "SR 210 Art. 712",
+      "SR 281.1 Art. 153"
+    ],
+    "recall": 0.0,
+    "mrr": 0.0,
+    "map": 0.0,
+    "groundedness": 0.0,
+    "relevance": 0.0,
+    "unsupported_claims": [
+      "Die Behauptung, dass die Frage nicht beantwortet werden kann, ist falsch, da der Goldstandard (SR 220 Art. 264) eine klare Regelung enthält.",
+      "Die Aussage, dass keine Information darüber enthalten ist, wie viele Personen vorgeschlagen werden müssen, ignoriert den im Goldstandard zitierten Artikel SR 220 Art. 264."
+    ],
+    "reasoning": "Die Modellantwort bewertet die Frage als unbeantwortbar ('keine Information enthalten'), obwohl der Goldstandard (SR 220 Art. 264) explizit festhält, dass ein geeigneter Ersatzmieter genügt und drei Vorschläge nicht verlangt werden. Die vom Modell zitierten Quellen (SchKG, VMWG) sind thematisch irrelevant für das Mietrecht (Nachlassverfahren vs. Mietvertrag), aber die Nichtbeachtung des im Goldstandard angegebenen korrekten Artikels führt zu einer inhaltlich falschen Schlussfolgerung. Da der Goldstandard als verbindliche Wahrheit gilt und die Modellantwort ihm widerspricht, ist die Treue (groundedness) null.",
+    "answer": "Basierend auf den bereitgestellten Quellen kann Ihre Frage nicht beantwortet werden, da keine Information darüber enthalten ist, wie viele Personen als Nachmieter vorgeschlagen werden müssen oder ob eine einzelne Person ausreicht.\n\nDie Quelle **[SchKG SR 281.1 Art. 305]** regelt zwar die Annahme eines *Nachlassvertrags* durch Gläubigerversammlungen (Mehrheit der Gläubiger oder ein Viertel mit drei Vierteln des Betrags), bezieht sich aber nicht auf den Ersatz eines Mieters im laufenden Mietvertrag.\n\nDie Quelle **[VMWG SR 221.213.11 Art. 2]** erwähnt lediglich, dass für bestimmte Wohnungen (luxuriös oder gefördert) der 2. Abschnitt des Achten Titels des OR nicht gilt, enthält jedoch keine Regelungen zum Mieterauswechsel.\n\nDaher lässt sich aus den vorliegenden Dokumenten nicht ableiten, ob eine oder drei Personen vorgeschlagen werden müssen."
+  },
+  {
+    "id": "ren_010",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 266"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 266",
+      "SR 220 Art. 298",
+      "SR 221.213.11 Art. 9"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein und erweitert diese korrekt um die spezifischen Formalien aus der Quelle SR 221.213.11 Art. 9 (VMWG), die im Goldstandard implizit enthalten sind, aber explizit aufgeführt werden müssen. Alle Zitationen (Art. 266 l OR, Art. 298 OR, Art. 9 VMWG) sind durch die abgerufenen Quellen belegt und korrekt zugeordnet. Es gibt keine unbelegten Behauptungen oder Abweichungen vom Goldstandard.",
+    "answer": "Ein Vermieter muss den Mietvertrag für Geschäftsräume **schriftlich** kündigen (Art. 266 l OR). Zudem ist die Verwendung eines vom Kanton genehmigten Formulars erforderlich, das dem Mieter angibt, wie er vorgehen muss, wenn er die Kündigung anfechten oder eine Erstreckung des Mietverhältnisses verlangen will (Art. 266 l OR; Art. 298 OR).\n\nAuf diesem Formular müssen folgende Angaben enthalten sein:\n*   Die Bezeichnung des Mietgegenstandes (Art. 9 VMWG SR 221.213.11).\n*   Der Zeitpunkt, auf den die Kündigung wirksam wird (Art. 9 VMWG SR 221.213.11).\n*   Der Hinweis, dass der Vermieter die Kündigung auf Verlangen des Mieters begründen muss (Art. 9 VMWG SR 221.213.11).\n*   Die gesetzlichen Voraussetzungen für die Anfechtung der Kündigung und die Erstreckung des Mietverhältnisses (Art. 271–273 OR) (Art. 9 VMWG SR 221.213.11).\n*   Das Verzeichnis der Schlichtungsbehörden und ihre örtliche Zuständigkeit (Art. 9 VMWG SR 221.213.11).\n\nDie Kündigung ist nichtig, wenn sie diesen Anforderungen nicht entspricht (Art. 298 OR)."
+  },
+  {
+    "id": "lab_008",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 321"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 321",
+      "SR 220 Art. 38",
+      "SR 281.1 Art. 60",
+      "SR 220 Art. 409",
+      "SR 220 Art. 398"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie verneint die Zulässigkeit des Einsatzes eines Kollegen ohne Vereinbarung korrekt. Die Zitation von Art. 321 OR (SR 220) ist der primäre Beleg für den Grundsatz der persönlichen Leistungspflicht, was dem Goldstandard entspricht. Die zusätzliche Erwähnung von Art. 398 OR dient als ergänzende Bestätigung bezüglich der Haftung und des Erfordernisses einer Ermächtigung, ohne vom Kernpunkt abzuweichen. Alle Behauptungen sind durch die abgerufenen Quellen belegt.",
+    "answer": "Nein, Sie dürfen Ihren Kollegen nicht einfach schicken, um Ihre Arbeit zu erledigen, wenn keine Vertretung vereinbart wurde.\n\nGemäss **Art. 321 OR (SR 220)** hat der Arbeitnehmer die vertraglich übernommene Arbeit in eigener Person zu leisten, sofern nichts anderes verabredet ist oder sich aus den Umständen ergibt. Eine solche Abmachung fehlt laut Ihrer Frage.\n\nEine Vertretung durch einen Dritten ist nur zulässig, wenn sie übungsgemäss als erlaubt betrachtet wird (was im Arbeitsverhältnis nicht der Regelfall ist) oder wenn eine Ermächtigung vorliegt. Gemäss **Art. 398 OR (SR 220)** muss der Beauftragte das Geschäft persönlich besorgen; er darf es nur an einen Dritten übergeben, wenn er dazu ermächtigt ist oder die Umstände dies zwingen. Ohne eine solche Ermächtigung haftet er zudem für die getreue und sorgfältige Ausführung des ihm übertragenen Geschäftes."
+  },
+  {
+    "id": "lab_009",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 321"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 321",
+      "SR 220 Art. 323",
+      "SR 281.1 Art. 129",
+      "SR 220 Art. 330"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich exakt mit dem Goldstandard überein (Rechenschaft ablegen und sofort herausgeben). Die zitierte Quelle [SR 220 Art. 321] enthält den entsprechenden Paragraphen (Art. 321 b), der diese Pflicht明确规定规定。Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Gemäss **Art. 321 b SR 220** hat der Arbeitnehmer dem Arbeitgeber über alles, was er bei seiner vertraglichen Tätigkeit von Dritten erhält (wie namentlich Geldbeträge), **Rechenschaft abzulegen** und ihm das Geld **sofort herauszugeben**."
+  },
+  {
+    "id": "lab_010",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 321"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 321",
+      "SR 822.11 Art. 47",
+      "SR 220 Art. 327",
+      "SR 822.11 Art. 38",
+      "SR 822.11 Art. 45"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein. Sie zitiert korrekt SR 220 Art. 321 (d) für die allgemeinen Anordnungen und besonderen Weisungen sowie die Verpflichtung zur Befolgung nach Treu und Glauben. Die zusätzlichen Informationen zur Betriebsordnung aus SR 822.11 Art. 38 sind zwar nicht im Goldstandard enthalten, werden aber durch den abgerufenen Kontext (SR 822.11 Art. 38) korrekt belegt und stellen keine unbelegte Behauptung dar. Es gibt keine Abweichungen vom Goldstandard.",
+    "answer": "Ihr Chef kann Ihnen folgende Weisungen erteilen und Anordnungen erlassen:\n\n*   **Allgemeine Anordnungen:** Er kann über die Ausführung der Arbeit und das Verhalten der Arbeitnehmer im Betrieb oder Haushalt allgemeine Anordnungen erlassen.\n    *   *Rechtsgrundlage:* OR SR 220 Art. 321 d\n*   **Besondere Weisungen:** Er kann Ihnen besondere Weisungen erteilen.\n    *   *Rechtsgrundlage:* OR SR 220 Art. 321 d\n*   **Betriebsordnung:** Die Betriebsordnung muss Bestimmungen über den Gesundheitsschutz und die Unfallverhütung sowie, soweit notwendig, über die Ordnung im Betrieb und das Verhalten der Arbeitnehmer enthalten. Ordnungsstrafen sind nur zulässig, wenn sie in der Betriebsordnung angemessen geregelt sind. Der Inhalt darf dem zwingenden Recht und Gesamtarbeitsverträgen nicht widersprechen.\n    *   *Rechtsgrundlage:* ArG SR 822.11 Art. 38\n\n**Müssen Sie sich daran halten?**\n\nJa, Sie müssen die allgemeinen Anordnungen des Arbeitgebers und die Ihnen erteilten besonderen Weisungen nach Treu und Glauben befolgen.\n*   *Rechtsgrundlage:* OR SR 220 Art. 321 d"
+  },
+  {
+    "id": "lab_011",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 324"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 324",
+      "SR 220 Art. 329",
+      "SR 220 Art. 337",
+      "SR 220 Art. 326"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich vollständig mit dem Goldstandard überein. Alle drei Kernfragen (Lohnzahlungspflicht, keine Nachleistungspflicht, Anrechnung von Verdiensten) werden korrekt beantwortet und jeweils durch den zutreffenden Artikel SR 220 Art. 324 belegt. Die Zitation von Art. 326 Abs. 3 ist zwar im Kontext des Annahmeverzugs (Art. 324) redundant, da Art. 324 die eigentliche Rechtsgrundlage für den Verzug darstellt, aber sie widerspricht dem Goldstandard nicht und wird durch die Quelle gestützt. Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Basierend auf den bereitgestellten Quellen lässt sich Ihre Situation wie folgt beantworten:\n\n**1. Bekommen Sie trotzdem Ihren Lohn?**\nJa, der Arbeitgeber ist verpflichtet, Ihnen den Lohn zu entrichten, auch wenn er Ihnen keine Arbeit zuweisen kann.\n*   **Grund:** Gemäss **Art. 326 Abs. 3 SR 220** bleibt der Arbeitgeber gleichwohl verpflichtet, nach den Vorschriften über den Annahmeverzug den Lohn zu entrichten, den er bei Zuweisung von Zeitlohnarbeit hätte entrichten müssen. Dies gilt auch dann, wenn der Arbeitgeber ohne Verschulden ausserstande ist, vertragsgemässe Akkordlohnarbeit zuzuweisen oder die Betriebsverhältnisse eine Umstellung auf Zeitlohn erfordern.\n*   **Hinweis:** Gemäss **Art. 324 Abs. 1 SR 220** bleibt der Arbeitgeber zur Entrichtung des Lohnes verpflichtet, wenn die Arbeit infolge Verschuldens des Arbeitgebers nicht geleistet werden kann oder er aus anderen Gründen mit der Annahme der Arbeitsleistung in Verzug kommt.\n\n**2. Müssen Sie die Zeit später nacharbeiten?**\nNein, Sie sind nicht verpflichtet, die ausgefallene Arbeitszeit nachzuholen.\n*   **Grund:** Gemäss **Art. 324 Abs. 1 SR 220** bleibt der Arbeitgeber zur Entrichtung des Lohnes verpflichtet, «ohne dass der Arbeitnehmer zur Nachleistung verpflichtet ist».\n\n**3. Was passiert, wenn Sie in dieser Zeit woanders Geld verdienen?**\nSie müssen den verdienten Lohn von anderen Arbeitgebern vom erhaltenen Lohn abziehen (Anrechnung).\n*   **Grund:** Gemäss **Art. 324 Abs. 1 SR 220** muss sich der Arbeitnehmer auf den Lohn anrechnen lassen, «was er wegen Verhinderung an der Arbeitsleistung ... durch anderweitige Arbeit erworben oder zu erwerben absichtlich unterlassen hat»."
+  },
+  {
+    "id": "lab_012",
+    "question_type": "Arbeitsrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 329"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 329",
+      "SR 822.11 Art. 22",
+      "SR 822.11 Art. 11",
+      "SR 220 Art. 349"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Sie verneint die Möglichkeit der Abgeltung während des Arbeitsverhältnisses korrekt und zitiert den entscheidenden Artikel (Art. 329 d SR 220) sowie die entsprechende Verbotsnorm ('nicht ... abgegolten werden dürfen') aus dem abgerufenen Kontext. Die zusätzliche Erwähnung von Art. 349 a zur Einordnung des Handelsreisenden ist korrekt und dient der Präzisierung, ohne vom Kernpunkt abzulenken. Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Nein, Sie können Ihre Ferien nicht durch eine Geldleistung abgolten lassen.\n\nGemäss **Art. 329 d SR 220** hat der Arbeitgeber dem Arbeitnehmer für die Ferien den gesamten darauf entfallenden Lohn zu entrichten. Das Gesetz bestimmt ausdrücklich, dass die Ferien während der Dauer des Arbeitsverhältnisses **nicht durch Geldleistungen oder andere Vergünstigungen abgegolten werden dürfen**.\n\nEine Ausnahme besteht nur bei Beendigung des Arbeitsverhältnisses (was in Ihrem Fall nicht zutrifft). Auch wenn Sie als Handelsreisende tätig wären, würde dies keine Abgeltungsmöglichkeit eröffnen, da **Art. 349 a SR 220** lediglich regelt, wie der Lohn für Handelsreisende zu bestimmen ist, und keine Abfindung von Ferien vorsieht."
+  },
+  {
+    "id": "ren_011",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 257",
+      "SR 221.213.11 Art. 20",
+      "SR 221.213.11 Art. 4",
+      "SR 220 Art. 269"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich exakt mit dem Goldstandard überein (Nein, keine Zahlungspflicht ohne Vereinbarung). Die zitierte Quelle (SR 220 Art. 257 a) ist korrekt und belegt die Aussage vollständig. Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Nein, Sie müssen die zusätzlichen Nebenkosten nicht zahlen, wenn dies im Mietvertrag nicht vereinbart ist.\n\nGemäss **Art. 257 a SR 220** muss der Mieter die Nebenkosten nur bezahlen, wenn er dies mit dem Vermieter **besonders vereinbart** hat. Da in Ihrem Fall nichts davon steht, besteht keine Zahlungspflicht."
+  },
+  {
+    "id": "ren_012",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 257"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 221.213.11 Art. 8",
+      "SR 221.213.11 Art. 4",
+      "SR 281.1 Art. 73",
+      "SR 220 Art. 256",
+      "SR 220 Art. 257"
+    ],
+    "recall": 1.0,
+    "mrr": 0.2,
+    "map": 0.2,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich vollständig mit dem Goldstandard überein: Sie bestätigt das Recht auf Einsicht in Originalrechnungen und verweist korrekt auf die relevanten Artikel (Art. 8 VMWG und Art. 257 OR). Die Argumentation, dass eine bloße Übersicht nicht ausreicht, ist durch den Kontext der zitierten Artikel (insb. Art. 8 Abs. 2) gedeckt. Es gibt keine unbelegten Behauptungen oder falschen Zitationen.",
+    "answer": "Ja, Sie dürfen die Originalrechnungen (Originalunterlagen) verlangen.\n\nGemäss **Art. 8 Abs. 2 VMWG SR 221.213.11** ist der Mieter berechtigt, die sachdienlichen Originalunterlagen einzusehen, wenn er eine detaillierte Abrechnung und Aufteilung der Heizungs- und Warmwasseraufbereitungskosten erhält. Da der Vermieter nur eine grobe Übersicht liefert, hat er die Pflicht zur detaillierten Abrechnung nicht erfüllt, womit Ihnen das Recht auf Einsicht in die Originalunterlagen zustande kommt.\n\nZusätzlich bestätigt **Art. 257 Abs. 2 OR SR 220**, dass der Mieter bei Nebenkosten (die tatsächlichen Aufwendungen des Vermieters) auf Verlangen Einsicht in die Belege gewährt werden muss."
+  },
+  {
+    "id": "ren_013",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 259"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 259",
+      "SR 220 Art. 257",
+      "SR 221.213.11 Art. 8"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich exakt mit dem Goldstandard überein. Sie identifiziert korrekt den Mieter als Verantwortlichen für kleine Reinigungen/Ausbesserungen auf eigene Kosten und zitiert die richtige Rechtsgrundlage (SR 220 Art. 259), die im abgerufenen Kontext vorhanden ist. Es gibt keine unbelegten Behauptungen oder Abweichungen.",
+    "answer": "Gemäss den bereitgestellten Quellen muss der Mieter Mängel beseitigen, die durch kleine, für den gewöhnlichen Unterhalt erforderliche Reinigungen oder Ausbesserungen behoben werden können. Dies gilt nach Ortsgebrauch auf eigene Kosten des Mieters.\n\n**Rechtsgrundlage:**\n*   **SR 220 Art. 259**: «Der Mieter muss Mängel, die durch kleine, für den gewöhnlichen Unterhalt erforderliche Reinigungen oder Ausbesserungen behoben werden können, nach Ortsgebrauch auf eigene Kosten beseitigen.»"
+  },
+  {
+    "id": "ren_014",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 263"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 263",
+      "SR 220 Art. 261",
+      "SR 220 Art. 260",
+      "SR 220 Art. 262",
+      "SR 220 Art. 256"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich und rechtlich exakt mit dem Goldstandard überein. Alle drei Kernfragen (Zustimmungspflicht, Ablehnungsgründe, Haftungsdauer) werden korrekt beantwortet und durch die zitierte Quelle [SR 220 Art. 263] vollständig belegt. Es gibt keine Abweichungen oder unbelegten Behauptungen.",
+    "answer": "Basierend auf den bereitgestellten Quellen (insbesondere Art. 263 SR 220) gilt Folgendes für die Übertragung des Mietverhältnisses an einen Dritten:\n\n*   **Zustimmungspflicht:** Ja, der Mieter kann das Mietverhältnis nur mit **schriftlicher Zustimmung** des Vermieters auf einen Dritten übertragen (Art. 263 Abs. 1).\n*   **Ablehnungsgründe:** Der Vermieter kann die Zustimmung nur aus einem **wichtigen Grund** verweigern (Art. 263 Abs. 2).\n*   **Haftung nach der Übertragung:** Nach Eintritt des Dritten ist der Mieter von seinen Verpflichtungen gegenüber dem Vermieter befreit, haftet jedoch **solidarisch mit dem Dritten** bis zum Zeitpunkt, in dem das Mietverhältnis gemäss Vertrag oder Gesetz endet oder beendet werden kann, **höchstens aber für zwei Jahre** (Art. 263 Abs. 4)."
+  },
+  {
+    "id": "ren_015",
+    "question_type": "Mietrecht",
+    "has_expected_articles": true,
+    "exact_article_hit": true,
+    "base_article_hit": true,
+    "matched_articles": [
+      "SR 220 Art. 266"
+    ],
+    "missing_articles": [],
+    "retrieved_articles": [
+      "SR 220 Art. 266",
+      "SR 220 Art. 271",
+      "SR 220 Art. 272"
+    ],
+    "recall": 1.0,
+    "mrr": 1.0,
+    "map": 1.0,
+    "groundedness": 1.0,
+    "relevance": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "Die Modellantwort stimmt inhaltlich exakt mit dem Goldstandard überein. Sie zitiert korrekt SR 220 Art. 266 g (die einzige relevante Quelle für den Fall 'wichtiger Gründe') und beantwortet beide Fragen der Nutzerin präzise: 1. Kündigungsrecht auf beliebigen Zeitpunkt mit gesetzlicher Frist; 2. Kostenfestsetzung durch den Richter unter Würdigung aller Umstände. Es werden keine falschen Artikel zitiert (im Gegensatz zu Art. 266 c oder k, die für diesen Fall nicht greifen) und es gibt keine unbelegten Behauptungen.",
+    "answer": "Basierend den bereitgestellten Quellen können Sie das Mietverhältnis mit der gesetzlichen Frist auf einen beliebigen Zeitpunkt kündigen (SR 220 Art. 266 g). Die vermögensrechtlichen Folgen dieser vorzeitigen Kündigung werden vom Richter unter Würdigung aller Umstände bestimmt (SR 220 Art. 266 g)."
+  }
+]

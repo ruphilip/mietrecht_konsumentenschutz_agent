@@ -8,7 +8,7 @@ from ollama import Client as OllamaClient
 from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 
-from check_ollama_and_models import check_ollama_and_models
+from backend.check_ollama_and_models import check_ollama_and_models
 from config import (
     COLLECTION_NAME,
     DEFAULT_OLLAMA_MODEL,

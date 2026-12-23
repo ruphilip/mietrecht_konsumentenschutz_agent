@@ -6,13 +6,23 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import pandas as pd
 from bs4 import BeautifulSoup, Tag
 from fastembed import TextEmbedding
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 from tqdm import tqdm
 
-from config import COLLECTION_NAME, EMBEDDING_MODEL, HTML_DATA_DIR, QDRANT_PATH
+from config import (
+    COLLECTION_NAME,
+    EMBEDDING_MODEL,
+    EXPECTED,
+    HTML_DATA_DIR,
+    QDRANT_PATH,
+)
+
+# Load the download log CSV once at the module level
+df_download_log = pd.read_csv("data/fedlex_html/_download_log.csv", dtype={"SR_Nummer": str})
 
 
 @dataclass
@@ -166,13 +176,13 @@ def parse_html_file(file_path: Path, base_dir: Path = HTML_DATA_DIR) -> list[Law
                 text=full_text,
                 sr_nummer=preface_meta["sr_nummer"],
                 gesetz_titel=preface_meta["gesetz_titel"],
-                kurztitel=preface_meta["kurztitel"],
+                kurztitel=EXPECTED.get(preface_meta["sr_nummer"]),#preface_meta["kurztitel"],
                 erlass_und_stand=preface_meta["erlass_und_stand"],
                 sprache=sprache,
                 artikel_id=art_id,
                 artikel_nummer=art_nr,
                 artikel_titel=art_titel,
-                source_file=rel_path,
+                source_file=df_download_log[df_download_log["SR_Nummer"] == preface_meta["sr_nummer"]].url.values[0],
                 fussnoten=footnotes,
             )
         )

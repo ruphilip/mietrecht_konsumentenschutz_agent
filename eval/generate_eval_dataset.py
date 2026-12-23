@@ -171,4 +171,4 @@ def generate_dataset(
 
 
 if __name__ == "__main__":
-    generate_dataset(max_articles=10, questions_per_article=2)
+    generate_dataset(max_articles=20, questions_per_article=2, seed=42)
