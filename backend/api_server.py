@@ -132,6 +132,7 @@ def retrieve_chunks(
                 "kurztitel": payload.get("kurztitel", "") or payload.get("gesetz_titel", ""),
                 "artikel_nummer": payload.get("artikel_nummer", ""),
                 "artikel_titel": payload.get("artikel_titel", ""),
+                "artikel_id": payload.get("artikel_id", ""),
                 "source_file": payload.get("source_file", ""),
             }
         )

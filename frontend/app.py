@@ -34,6 +34,7 @@ def render_sources(hits: list[dict[str, Any]]) -> None:
                 f"**{src.get('kurztitel', '')}** (SR {src.get('sr_nummer', '')}) – "
                 f"**{src.get('artikel_nummer', '')} {src.get('artikel_titel', '')}** "
                 f"(`{float(src.get('score', 0.0)):.3f}`)"
+                f" – [Quelle]({str(src.get('source_file', ''))+'#' + str(src.get('artikel_id', ''))})"
             )
             st.caption(src.get("text", ""))
 
