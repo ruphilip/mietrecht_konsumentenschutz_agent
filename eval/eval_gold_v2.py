@@ -66,7 +66,7 @@ def _normalize_sr(sr: Any) -> str:
 
 def _normalize_article(art: Any) -> str:
     s = str(art or "").strip().lower()
-    s = re.sub(r"^(art\.?|artikel)\s*", "", s)
+    s = re.sub(r"^(artikel|art\.?)\s*", "", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip()
 
